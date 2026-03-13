@@ -7,6 +7,7 @@ import ExamplesSection from "@/components/ExamplesSection";
 import MethodSection from "@/components/MethodSection";
 import CredibilitySection from "@/components/CredibilitySection";
 import CtaSection from "@/components/CtaSection";
+import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 
 const Index = () => (
