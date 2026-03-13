@@ -23,11 +23,17 @@ const Navbar = () => {
 
         {/* Desktop */}
         <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((l) => (
-            <a key={l.label} href={l.href} className="text-sm text-gray-400 hover:text-primary-foreground transition-colors">
-              {l.label}
-            </a>
-          ))}
+          {navLinks.map((l) =>
+            l.isRoute ? (
+              <Link key={l.label} to={l.href} className="text-sm text-gray-400 hover:text-primary-foreground transition-colors">
+                {l.label}
+              </Link>
+            ) : (
+              <a key={l.label} href={l.href} className="text-sm text-gray-400 hover:text-primary-foreground transition-colors">
+                {l.label}
+              </a>
+            )
+          )}
           <Button size="sm">Audit IA gratuit</Button>
         </div>
 
