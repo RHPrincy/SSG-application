@@ -21,6 +21,7 @@ const Index = () => (
     <MethodSection />
     <CredibilitySection />
     <CtaSection />
+    <ContactForm />
     <Footer />
   </div>
 );
