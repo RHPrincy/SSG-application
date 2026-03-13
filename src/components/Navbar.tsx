@@ -1,13 +1,14 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Accueil", href: "#" },
-  { label: "Services", href: "#services" },
-  { label: "Solutions", href: "#exemples" },
-  { label: "Méthode", href: "#methode" },
-  { label: "Contact", href: "#contact" },
+  { label: "Accueil", href: "/", isRoute: true },
+  { label: "Services", href: "/services", isRoute: true },
+  { label: "Solutions", href: "/#exemples" },
+  { label: "Méthode", href: "/#methode" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 const Navbar = () => {
@@ -22,11 +23,17 @@ const Navbar = () => {
 
         {/* Desktop */}
         <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((l) => (
-            <a key={l.label} href={l.href} className="text-sm text-gray-400 hover:text-primary-foreground transition-colors">
-              {l.label}
-            </a>
-          ))}
+          {navLinks.map((l) =>
+            l.isRoute ? (
+              <Link key={l.label} to={l.href} className="text-sm text-gray-400 hover:text-primary-foreground transition-colors">
+                {l.label}
+              </Link>
+            ) : (
+              <a key={l.label} href={l.href} className="text-sm text-gray-400 hover:text-primary-foreground transition-colors">
+                {l.label}
+              </a>
+            )
+          )}
           <Button size="sm">Audit IA gratuit</Button>
         </div>
 
@@ -39,11 +46,17 @@ const Navbar = () => {
       {/* Mobile menu */}
       {open && (
         <div className="md:hidden bg-navy border-t border-navy-light px-6 pb-6 animate-fade-in">
-          {navLinks.map((l) => (
-            <a key={l.label} href={l.href} onClick={() => setOpen(false)} className="block py-3 text-sm text-gray-400 hover:text-primary-foreground transition-colors">
-              {l.label}
-            </a>
-          ))}
+          {navLinks.map((l) =>
+            l.isRoute ? (
+              <Link key={l.label} to={l.href} onClick={() => setOpen(false)} className="block py-3 text-sm text-gray-400 hover:text-primary-foreground transition-colors">
+                {l.label}
+              </Link>
+            ) : (
+              <a key={l.label} href={l.href} onClick={() => setOpen(false)} className="block py-3 text-sm text-gray-400 hover:text-primary-foreground transition-colors">
+                {l.label}
+              </a>
+            )
+          )}
           <Button size="sm" className="mt-2 w-full">Audit IA gratuit</Button>
         </div>
       )}
