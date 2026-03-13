@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ContactForm from "@/components/ContactForm";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar, Search, Cog, Bot, Database, Rocket, Puzzle } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -56,6 +57,9 @@ const Services = () => (
         </div>
       </div>
     </section>
+
+    {/* Contact Form */}
+    <ContactForm />
 
     {/* CTA */}
     <section className="py-20 gradient-hero relative overflow-hidden">
