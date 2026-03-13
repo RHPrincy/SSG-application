@@ -3,11 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Accueil", href: "#" },
-  { label: "Services", href: "#services" },
-  { label: "Solutions", href: "#exemples" },
-  { label: "Méthode", href: "#methode" },
-  { label: "Contact", href: "#contact" },
+  { label: "Accueil", href: "/", isRoute: true },
+  { label: "Services", href: "/services", isRoute: true },
+  { label: "Solutions", href: "/#exemples" },
+  { label: "Méthode", href: "/#methode" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 const Navbar = () => {
