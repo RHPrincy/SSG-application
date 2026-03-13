@@ -58,6 +58,9 @@ const Services = () => (
       </div>
     </section>
 
+    {/* Contact Form */}
+    <ContactForm />
+
     {/* CTA */}
     <section className="py-20 gradient-hero relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-blue/8 blur-[100px]" />
