@@ -34,6 +34,10 @@ const UseCases = () => {
   return (
   <div className="min-h-screen bg-background">
     <Navbar />
+
+    {/* Hero */}
+    <section className="gradient-hero pt-32 pb-16 relative overflow-hidden">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-blue/10 blur-[120px]" />
       <div className="container relative text-center max-w-3xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-extrabold text-primary-foreground leading-tight mb-5 animate-fade-in-up">
           Voyez l'IA <span className="text-gradient">travailler en direct</span>
