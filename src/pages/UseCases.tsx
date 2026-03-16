@@ -202,6 +202,7 @@ const UseCases = () => {
 
     <Footer />
   </div>
-);
+  );
+};
 
 export default UseCases;
