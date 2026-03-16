@@ -3,8 +3,35 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, MessageSquare, Mail, FileText, Send, CheckCircle, AlertCircle, Tag } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useEffect, useRef } from "react";
 
-const UseCases = () => (
+const useScrollReveal = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.classList.add("opacity-100", "translate-y-0");
+          el.classList.remove("opacity-0", "translate-y-8");
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return ref;
+};
+
+const UseCases = () => {
+  const ref1 = useScrollReveal();
+  const ref2 = useScrollReveal();
+  const ref3 = useScrollReveal();
+
+  return (
   <div className="min-h-screen bg-background">
     <Navbar />
 
@@ -26,7 +53,7 @@ const UseCases = () => (
       <div className="container max-w-6xl space-y-8">
 
         {/* Case 1 — Assistant Support Client */}
-        <div className="rounded-2xl border border-navy-light bg-navy-light/30 p-8 md:p-10 grid md:grid-cols-2 gap-8 items-center">
+        <div ref={ref1} className="opacity-0 translate-y-8 transition-all duration-700 ease-out rounded-2xl border border-navy-light bg-navy-light/30 p-8 md:p-10 grid md:grid-cols-2 gap-8 items-center">
           <div>
             <div className="w-12 h-12 rounded-xl bg-blue/10 flex items-center justify-center mb-5">
               <MessageSquare size={22} className="text-blue" />
@@ -80,7 +107,7 @@ const UseCases = () => (
         </div>
 
         {/* Case 2 — Tri Intelligent des Emails */}
-        <div className="rounded-2xl border border-navy-light bg-navy-light/30 p-8 md:p-10 grid md:grid-cols-2 gap-8 items-center">
+        <div ref={ref2} className="opacity-0 translate-y-8 transition-all duration-700 ease-out delay-150 rounded-2xl border border-navy-light bg-navy-light/30 p-8 md:p-10 grid md:grid-cols-2 gap-8 items-center">
           <div>
             <div className="w-12 h-12 rounded-xl bg-blue/10 flex items-center justify-center mb-5">
               <Mail size={22} className="text-blue" />
@@ -126,7 +153,7 @@ const UseCases = () => (
         </div>
 
         {/* Case 3 — Analyse Automatique de Factures */}
-        <div className="rounded-2xl border border-navy-light bg-navy-light/30 p-8 md:p-10 grid md:grid-cols-2 gap-8 items-center">
+        <div ref={ref3} className="opacity-0 translate-y-8 transition-all duration-700 ease-out delay-300 rounded-2xl border border-navy-light bg-navy-light/30 p-8 md:p-10 grid md:grid-cols-2 gap-8 items-center">
           <div>
             <div className="w-12 h-12 rounded-xl bg-blue/10 flex items-center justify-center mb-5">
               <FileText size={22} className="text-blue" />
@@ -179,6 +206,7 @@ const UseCases = () => (
 
     <Footer />
   </div>
-);
+  );
+};
 
 export default UseCases;
