@@ -103,7 +103,7 @@ const UseCases = () => {
         </div>
 
         {/* Case 2 — Tri Intelligent des Emails */}
-        <div className="rounded-2xl border border-navy-light bg-navy-light/30 p-8 md:p-10 grid md:grid-cols-2 gap-8 items-center">
+        <div ref={ref2} className="opacity-0 translate-y-8 transition-all duration-700 ease-out delay-150 rounded-2xl border border-navy-light bg-navy-light/30 p-8 md:p-10 grid md:grid-cols-2 gap-8 items-center">
           <div>
             <div className="w-12 h-12 rounded-xl bg-blue/10 flex items-center justify-center mb-5">
               <Mail size={22} className="text-blue" />
