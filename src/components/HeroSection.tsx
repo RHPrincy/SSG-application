@@ -25,8 +25,8 @@ const HeroSection = () => (
         <Button variant="hero" size="lg" className="text-base">
           Audit IA gratuit <ArrowRight size={18} />
         </Button>
-        <Button variant="hero-outline" size="lg" className="text-base">
-          Cas d'usage
+        <Button variant="hero-outline" size="lg" className="text-base" asChild>
+          <a href="https://www.mak.agency/cas-usage">Cas d'usage</a>
         </Button>
       </div>
     </div>
