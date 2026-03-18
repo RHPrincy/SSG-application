@@ -13,8 +13,8 @@ const CtaSection = () => (
         Réservez un audit gratuit de 30 minutes et découvrez ce que l'IA peut automatiser dans votre entreprise.
       </p>
       <div className="flex flex-col sm:flex-row gap-4 justify-center">
-        <Button variant="hero" size="lg" className="text-base">
-          Audit IA gratuit <ArrowRight size={18} />
+        <Button variant="hero" size="lg" className="text-base" asChild>
+          <a href="https://www.mak.agency/audit-ia">Audit IA gratuit <ArrowRight size={18} /></a>
         </Button>
         <Button variant="hero-outline" size="lg" className="text-base">
           <Calendar size={18} /> Prendre RDV

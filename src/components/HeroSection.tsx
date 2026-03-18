@@ -24,7 +24,7 @@ const HeroSection = () => (
       </p>
       <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
         <Button variant="hero" size="lg" className="text-base" asChild>
-          <Link to="/audit-ia">Audit IA gratuit <ArrowRight size={18} /></Link>
+          <a href="https://www.mak.agency/audit-ia">Audit IA gratuit <ArrowRight size={18} /></a>
         </Button>
         <Button variant="hero-outline" size="lg" className="text-base" asChild>
           <a href="https://www.mak.agency/cas-usage">Cas d'usage</a>
