@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -290,6 +291,7 @@ function FormSection() {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState<FormData>(initialForm);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
   const totalSteps = 5;
 
@@ -308,10 +310,49 @@ function FormSection() {
   const next = () => { if (validate()) setStep((s) => Math.min(s + 1, totalSteps)); };
   const prev = () => setStep((s) => Math.max(s - 1, 1));
 
-  const submit = () => {
+  const submit = async () => {
     if (!validate()) return;
-    console.log("Audit IA Form Data:", form);
-    setSubmitted(true);
+    setSubmitting(true);
+    setErrors([]);
+
+    try {
+      // 1. Save to database
+      const { error: dbError } = await supabase.from("audit_submissions").insert({
+        prenom: form.prenom,
+        nom: form.nom,
+        email: form.email,
+        entreprise: form.entreprise,
+        secteur: form.secteur,
+        taille: form.taille,
+        outils_ia: form.outilsIA,
+        niveau_ia: form.niveauIA,
+        base_connaissances: form.baseConnaissances,
+        tache1: form.tache1,
+        tache2: form.tache2,
+        tache3: form.tache3,
+        temps_perdu: form.tempsPerdu,
+        deleguer_ia: form.deleguerIA,
+        departements: form.departements,
+        logiciels: form.logiciels,
+        critere_reussite: form.critereReussite,
+        delai_mvp: form.delaiMVP,
+        budget: form.budget,
+      });
+
+      if (dbError) throw dbError;
+
+      // 2. Call edge function for confirmation email
+      await supabase.functions.invoke("send-audit-confirmation", {
+        body: { email: form.email, prenom: form.prenom, entreprise: form.entreprise },
+      });
+
+      setSubmitted(true);
+    } catch (err: any) {
+      console.error("Submission error:", err);
+      setErrors(["Une erreur est survenue. Veuillez réessayer."]);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -530,8 +571,8 @@ function FormSection() {
                   Suivant <ArrowRight size={16} />
                 </Button>
               ) : (
-                <Button variant="hero" className="px-8" onClick={submit}>
-                  📤 Envoyer mon Audit IA Gratuit <ArrowRight size={16} />
+                <Button variant="hero" className="px-8" onClick={submit} disabled={submitting}>
+                  {submitting ? "Envoi en cours..." : "📤 Envoyer mon Audit IA Gratuit"} <ArrowRight size={16} />
                 </Button>
               )}
             </div>
