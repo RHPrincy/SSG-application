@@ -34,7 +34,7 @@ const Navbar = () => {
               </a>
             )
           )}
-          <Button size="sm">Audit IA gratuit</Button>
+          <Button size="sm" asChild><Link to="/audit-ia">Audit IA gratuit</Link></Button>
         </div>
 
         {/* Mobile toggle */}
