@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const CtaSection = () => (
   <section id="contact" className="py-20 gradient-hero relative overflow-hidden">
