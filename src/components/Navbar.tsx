@@ -34,7 +34,7 @@ const Navbar = () => {
               </a>
             )
           )}
-          <Button size="sm" asChild><Link to="/audit-ia">Audit IA gratuit</Link></Button>
+          <Button size="sm" asChild><a href="https://www.mak.agency/audit-ia">Audit IA gratuit</a></Button>
         </div>
 
         {/* Mobile toggle */}
@@ -57,7 +57,7 @@ const Navbar = () => {
               </a>
             )
           )}
-          <Button size="sm" className="mt-2 w-full" asChild><Link to="/audit-ia" onClick={() => setOpen(false)}>Audit IA gratuit</Link></Button>
+          <Button size="sm" className="mt-2 w-full" asChild><a href="https://www.mak.agency/audit-ia" onClick={() => setOpen(false)}>Audit IA gratuit</a></Button>
         </div>
       )}
     </nav>
