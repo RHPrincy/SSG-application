@@ -14,7 +14,78 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      audit_submissions: {
+        Row: {
+          base_connaissances: string | null
+          budget: string | null
+          created_at: string
+          critere_reussite: string | null
+          delai_mvp: string | null
+          deleguer_ia: string | null
+          departements: string[] | null
+          email: string
+          entreprise: string
+          id: string
+          logiciels: string[] | null
+          niveau_ia: number | null
+          nom: string | null
+          outils_ia: string[] | null
+          prenom: string | null
+          secteur: string | null
+          tache1: string | null
+          tache2: string | null
+          tache3: string | null
+          taille: string | null
+          temps_perdu: string | null
+        }
+        Insert: {
+          base_connaissances?: string | null
+          budget?: string | null
+          created_at?: string
+          critere_reussite?: string | null
+          delai_mvp?: string | null
+          deleguer_ia?: string | null
+          departements?: string[] | null
+          email: string
+          entreprise: string
+          id?: string
+          logiciels?: string[] | null
+          niveau_ia?: number | null
+          nom?: string | null
+          outils_ia?: string[] | null
+          prenom?: string | null
+          secteur?: string | null
+          tache1?: string | null
+          tache2?: string | null
+          tache3?: string | null
+          taille?: string | null
+          temps_perdu?: string | null
+        }
+        Update: {
+          base_connaissances?: string | null
+          budget?: string | null
+          created_at?: string
+          critere_reussite?: string | null
+          delai_mvp?: string | null
+          deleguer_ia?: string | null
+          departements?: string[] | null
+          email?: string
+          entreprise?: string
+          id?: string
+          logiciels?: string[] | null
+          niveau_ia?: number | null
+          nom?: string | null
+          outils_ia?: string[] | null
+          prenom?: string | null
+          secteur?: string | null
+          tache1?: string | null
+          tache2?: string | null
+          tache3?: string | null
+          taille?: string | null
+          temps_perdu?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
