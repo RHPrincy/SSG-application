@@ -571,8 +571,8 @@ function FormSection() {
                   Suivant <ArrowRight size={16} />
                 </Button>
               ) : (
-                <Button variant="hero" className="px-8" onClick={submit}>
-                  📤 Envoyer mon Audit IA Gratuit <ArrowRight size={16} />
+                <Button variant="hero" className="px-8" onClick={submit} disabled={submitting}>
+                  {submitting ? "Envoi en cours..." : "📤 Envoyer mon Audit IA Gratuit"} <ArrowRight size={16} />
                 </Button>
               )}
             </div>
