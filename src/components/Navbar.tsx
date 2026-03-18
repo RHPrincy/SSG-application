@@ -57,7 +57,7 @@ const Navbar = () => {
               </a>
             )
           )}
-          <Button size="sm" className="mt-2 w-full">Audit IA gratuit</Button>
+          <Button size="sm" className="mt-2 w-full" asChild><Link to="/audit-ia" onClick={() => setOpen(false)}>Audit IA gratuit</Link></Button>
         </div>
       )}
     </nav>

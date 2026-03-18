@@ -23,8 +23,8 @@ const HeroSection = () => (
         Mak.Agency déploie automatisations, agents IA et workflows pour gagner du temps et booster la productivité.
       </p>
       <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
-        <Button variant="hero" size="lg" className="text-base">
-          Audit IA gratuit <ArrowRight size={18} />
+        <Button variant="hero" size="lg" className="text-base" asChild>
+          <Link to="/audit-ia">Audit IA gratuit <ArrowRight size={18} /></Link>
         </Button>
         <Button variant="hero-outline" size="lg" className="text-base" asChild>
           <a href="https://www.mak.agency/cas-usage">Cas d'usage</a>
