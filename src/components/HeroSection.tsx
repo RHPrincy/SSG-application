@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const HeroSection = () => (
   <section className="gradient-hero pt-32 pb-20 lg:pb-32 relative overflow-hidden">
