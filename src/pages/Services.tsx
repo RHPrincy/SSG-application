@@ -2,7 +2,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Calendar, Search, Cog, Bot, Database, Rocket, Puzzle } from "lucide-react";
+import { ArrowRight, Calendar, Search, Cog, Bot, Database, Rocket, Puzzle, Layers } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const services = [
