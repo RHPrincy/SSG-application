@@ -341,9 +341,35 @@ function FormSection() {
 
       if (dbError) throw dbError;
 
-      // 2. Call edge function for confirmation email
-      await supabase.functions.invoke("send-audit-confirmation", {
-        body: { email: form.email, prenom: form.prenom, entreprise: form.entreprise },
+      // 2. Send notification email to mak@madatours.com
+      const submissionId = crypto.randomUUID();
+      await supabase.functions.invoke("send-transactional-email", {
+        body: {
+          templateName: "audit-notification",
+          recipientEmail: "mak@madatours.com",
+          idempotencyKey: `audit-notif-${submissionId}`,
+          templateData: {
+            prenom: form.prenom,
+            nom: form.nom,
+            email: form.email,
+            entreprise: form.entreprise,
+            secteur: form.secteur,
+            taille: form.taille,
+            outilsIA: form.outilsIA,
+            niveauIA: form.niveauIA,
+            baseConnaissances: form.baseConnaissances,
+            tache1: form.tache1,
+            tache2: form.tache2,
+            tache3: form.tache3,
+            tempsPerdu: form.tempsPerdu,
+            deleguerIA: form.deleguerIA,
+            departements: form.departements,
+            logiciels: form.logiciels,
+            critereReussite: form.critereReussite,
+            delaiMVP: form.delaiMVP,
+            budget: form.budget,
+          },
+        },
       });
 
       setSubmitted(true);
