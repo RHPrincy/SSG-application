@@ -15,6 +15,7 @@ import ServiceRAG from "./pages/ServiceRAG.tsx";
 import ServiceMVP from "./pages/ServiceMVP.tsx";
 import ServiceIntegrations from "./pages/ServiceIntegrations.tsx";
 import OnboardIA from "./pages/OnboardIA.tsx";
+import ServiceAuditIA from "./pages/ServiceAuditIA.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -35,6 +36,7 @@ const App = () => (
             <Route path="/services/base-connaissance-ia" element={<ServiceRAG />} />
             <Route path="/services/mvp-ia" element={<ServiceMVP />} />
             <Route path="/services/integrations" element={<ServiceIntegrations />} />
+            <Route path="/services/audit-ia" element={<ServiceAuditIA />} />
             <Route path="/cas-usage" element={<UseCases />} />
             <Route path="/onboardia" element={<OnboardIA />} />
             <Route path="/audit-ia" element={<AuditIA />} />
