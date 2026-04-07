@@ -29,6 +29,11 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/services" element={<Services />} />
             <Route path="/services/architecture-digitale-ia" element={<ServiceArchitectureDigitale />} />
+            <Route path="/services/automatisation-processus" element={<ServiceAutomatisation />} />
+            <Route path="/services/agents-ia" element={<ServiceAgentsIA />} />
+            <Route path="/services/base-connaissance-ia" element={<ServiceRAG />} />
+            <Route path="/services/mvp-ia" element={<ServiceMVP />} />
+            <Route path="/services/integrations" element={<ServiceIntegrations />} />
             <Route path="/cas-usage" element={<UseCases />} />
             <Route path="/audit-ia" element={<AuditIA />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
