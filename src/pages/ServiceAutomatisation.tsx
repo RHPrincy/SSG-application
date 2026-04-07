@@ -1,3 +1,4 @@
+import { ScrollReveal } from "@/hooks/use-scroll-reveal";
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -82,7 +83,8 @@ const ServiceAutomatisation = () => (
     </section>
 
     {/* Problème */}
-    <section className="py-20 bg-secondary">
+    <ScrollReveal>
+      <section className="py-20 bg-secondary">
       <div className="container max-w-4xl">
         <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12 leading-snug">
           Vos équipes passent trop de temps sur des tâches{" "}
@@ -98,9 +100,11 @@ const ServiceAutomatisation = () => (
         </div>
       </div>
     </section>
+      </ScrollReveal>
 
     {/* Approche */}
-    <section className="py-20 bg-background">
+    <ScrollReveal>
+      <section className="py-20 bg-background">
       <div className="container max-w-6xl">
         <div className="text-center mb-14">
           <p className="text-sm font-semibold text-blue uppercase tracking-wider mb-3">Notre approche</p>
@@ -121,9 +125,11 @@ const ServiceAutomatisation = () => (
         </div>
       </div>
     </section>
+      </ScrollReveal>
 
     {/* Bénéfices */}
-    <section className="py-20 bg-secondary">
+    <ScrollReveal>
+      <section className="py-20 bg-secondary">
       <div className="container max-w-3xl text-center">
         <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-10">
           Ce que vous <span className="text-gradient">gagnez concrètement</span>
@@ -138,9 +144,11 @@ const ServiceAutomatisation = () => (
         </div>
       </div>
     </section>
+      </ScrollReveal>
 
     {/* Cas d'usage */}
-    <section className="py-20 bg-background">
+    <ScrollReveal>
+      <section className="py-20 bg-background">
       <div className="container max-w-6xl">
         <div className="text-center mb-14">
           <p className="text-sm font-semibold text-blue uppercase tracking-wider mb-3">Exemples concrets</p>
@@ -159,9 +167,11 @@ const ServiceAutomatisation = () => (
         </div>
       </div>
     </section>
+      </ScrollReveal>
 
     {/* Méthode */}
-    <section className="py-20 bg-secondary">
+    <ScrollReveal>
+      <section className="py-20 bg-secondary">
       <div className="container max-w-5xl">
         <div className="text-center mb-14">
           <p className="text-sm font-semibold text-blue uppercase tracking-wider mb-3">Processus</p>
@@ -180,9 +190,11 @@ const ServiceAutomatisation = () => (
         </div>
       </div>
     </section>
+      </ScrollReveal>
 
     {/* Pour qui */}
-    <section className="py-20 bg-background">
+    <ScrollReveal>
+      <section className="py-20 bg-background">
       <div className="container max-w-3xl">
         <div className="text-center mb-12">
           <p className="text-sm font-semibold text-blue uppercase tracking-wider mb-3">Audience</p>
@@ -200,9 +212,11 @@ const ServiceAutomatisation = () => (
         </div>
       </div>
     </section>
+      </ScrollReveal>
 
     {/* CTA */}
-    <section className="py-20 gradient-hero relative overflow-hidden">
+    <ScrollReveal>
+      <section className="py-20 gradient-hero relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-blue/8 blur-[100px]" />
       <div className="container relative text-center max-w-3xl">
         <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
@@ -214,6 +228,7 @@ const ServiceAutomatisation = () => (
         </Button>
       </div>
     </section>
+      </ScrollReveal>
 
     <Footer />
   </div>
