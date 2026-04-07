@@ -10,11 +10,11 @@ import {
 } from "lucide-react";
 
 const problemItems = [
-  "des documents dispersés dans des dossiers, emails et outils différents",
-  "des collaborateurs qui perdent du temps à chercher l'information",
-  "une connaissance métier qui repose sur quelques personnes clés",
-  "des réponses incohérentes selon l'interlocuteur",
-  "aucun système centralisé pour exploiter votre savoir-faire",
+  "Des documents dispersés dans des dossiers, emails et outils différents",
+  "Des collaborateurs qui perdent du temps à chercher l'information",
+  "Une connaissance métier qui repose sur quelques personnes clés",
+  "Des réponses incohérentes selon l'interlocuteur",
+  "Aucun système centralisé pour exploiter votre savoir-faire",
 ];
 
 const approachBlocks = [
@@ -25,10 +25,10 @@ const approachBlocks = [
 ];
 
 const benefits = [
-  "un accès instantané à toute votre connaissance métier",
-  "des réponses fiables avec sources citées",
-  "une réduction du temps de recherche de 80%",
-  "une mémoire d'entreprise qui ne part pas avec les collaborateurs",
+  "Un accès instantané à toute votre connaissance métier",
+  "Des réponses fiables avec sources citées",
+  "Une réduction du temps de recherche de 80%",
+  "Une mémoire d'entreprise qui ne part pas avec les collaborateurs",
 ];
 
 const useCases = [

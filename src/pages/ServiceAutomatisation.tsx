@@ -10,11 +10,11 @@ import {
 } from "lucide-react";
 
 const problemItems = [
-  "des heures perdues sur des tâches répétitives",
-  "des données ressaisies manuellement entre outils",
-  "des processus métier non documentés ni optimisés",
-  "des erreurs humaines récurrentes",
-  "un manque de visibilité sur les flux internes",
+  "Des heures perdues sur des tâches répétitives",
+  "Des données ressaisies manuellement entre outils",
+  "Des processus métier non documentés ni optimisés",
+  "Des erreurs humaines récurrentes",
+  "Un manque de visibilité sur les flux internes",
 ];
 
 const approachBlocks = [
@@ -25,10 +25,10 @@ const approachBlocks = [
 ];
 
 const benefits = [
-  "des heures de travail manuel économisées chaque semaine",
-  "zéro ressaisie de données entre vos outils",
-  "des processus fiables et traçables",
-  "une équipe recentrée sur les tâches à forte valeur ajoutée",
+  "Des heures de travail manuel économisées chaque semaine",
+  "Zéro ressaisie de données entre vos outils",
+  "Des processus fiables et traçables",
+  "Une équipe recentrée sur les tâches à forte valeur ajoutée",
 ];
 
 const useCases = [

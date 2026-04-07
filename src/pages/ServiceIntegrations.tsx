@@ -11,11 +11,11 @@ import {
 } from "lucide-react";
 
 const problemItems = [
-  "des outils qui ne communiquent pas entre eux",
-  "des données en double dans plusieurs systèmes",
-  "des exports/imports manuels entre CRM, ERP et tableurs",
-  "une perte de temps à basculer d'un outil à l'autre",
-  "aucune vue unifiée de votre activité",
+  "Des outils qui ne communiquent pas entre eux",
+  "Des données en double dans plusieurs systèmes",
+  "Des exports/imports manuels entre CRM, ERP et tableurs",
+  "Une perte de temps à basculer d'un outil à l'autre",
+  "Aucune vue unifiée de votre activité",
 ];
 
 const approachBlocks = [
@@ -26,10 +26,10 @@ const approachBlocks = [
 ];
 
 const benefits = [
-  "un écosystème d'outils unifié et synchronisé",
-  "zéro ressaisie manuelle entre vos systèmes",
-  "une vue consolidée de vos données",
-  "des flux fiables et traçables en temps réel",
+  "Un écosystème d'outils unifié et synchronisé",
+  "Zéro ressaisie manuelle entre vos systèmes",
+  "Une vue consolidée de vos données",
+  "Des flux fiables et traçables en temps réel",
 ];
 
 const useCases = [
