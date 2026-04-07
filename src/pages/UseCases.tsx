@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, MessageSquare, Mail, FileText, Send, CheckCircle, AlertCircle, Tag } from "lucide-react";
+import { ArrowRight, MessageSquare, Mail, FileText, Send, CheckCircle, AlertCircle, Tag, Users, ListChecks, Bot, BarChart3 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect, useRef } from "react";
 
