@@ -30,6 +30,7 @@ const UseCases = () => {
   const ref1 = useScrollReveal();
   const ref2 = useScrollReveal();
   const ref3 = useScrollReveal();
+  const ref4 = useScrollReveal();
 
   return (
   <div className="min-h-screen bg-background">
