@@ -1,5 +1,5 @@
 import { ScrollReveal } from "@/hooks/use-scroll-reveal";
-import { Helmet } from "React-helmet-async";
+import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -7,14 +7,14 @@ import {
   ArrowRight, Sparkles, XCircle, CheckCircle2,
   Database, Brain, Search, FileText, BookOpen, Shield,
   PenTool, Play, Rocket, Building2, Layers, Users,
-} from "Lucide-react";
+} from "lucide-react";
 
 const problemItems = [
-  "Des documents dispersés dans des dossiers, emails et outils différents",
-  "Des collaborateurs qui perdent du temps à chercher l'information",
-  "Une connaissance métier qui repose sur quelques personnes clés",
-  "Des réponses incohérentes selon l'interlocuteur",
-  "Aucun système centralisé pour exploiter votre savoir-faire",
+  "des documents dispersés dans des dossiers, emails et outils différents",
+  "des collaborateurs qui perdent du temps à chercher l'information",
+  "une connaissance métier qui repose sur quelques personnes clés",
+  "des réponses incohérentes selon l'interlocuteur",
+  "aucun système centralisé pour exploiter votre savoir-faire",
 ];
 
 const approachBlocks = [
@@ -25,10 +25,10 @@ const approachBlocks = [
 ];
 
 const benefits = [
-  "Un accès instantané à toute votre connaissance métier",
-  "Des réponses fiables avec sources citées",
-  "Une réduction du temps de recherche de 80%",
-  "Une mémoire d'entreprise qui ne part pas avec les collaborateurs",
+  "un accès instantané à toute votre connaissance métier",
+  "des réponses fiables avec sources citées",
+  "une réduction du temps de recherche de 80%",
+  "une mémoire d'entreprise qui ne part pas avec les collaborateurs",
 ];
 
 const useCases = [
@@ -51,48 +51,48 @@ const audiences = [
 ];
 
 const ServiceRAG = () => (
-  <div className="Min-h-screen bg-background">
+  <div className="min-h-screen bg-background">
     <Navbar />
     <Helmet>
       <title>Base de connaissances IA (RAG) | mak.agency</title>
-      <meta name="Description" content="Créez une base de connaissances intelligente avec RAG. Recherche en langage naturel, réponses sourcées, accès instantané à votre savoir-faire." />
+      <meta name="description" content="Créez une base de connaissances intelligente avec RAG. Recherche en langage naturel, réponses sourcées, accès instantané à votre savoir-faire." />
     </Helmet>
 
-    <section className="Gradient-hero pt-32 pb-20 lg:pb-28 relative overflow-hidden">
-      <div className="Absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "Url(\"Data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" }} />
-      <div className="Absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-blue/10 blur-[120px]" />
-      <div className="Container relative text-center max-w-4xl mx-auto">
-        <div className="Inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue/30 bg-blue/10 text-blue-light text-sm mb-8 animate-fade-in">
+    <section className="gradient-hero pt-32 pb-20 lg:pb-28 relative overflow-hidden">
+      <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" }} />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-blue/10 blur-[120px]" />
+      <div className="container relative text-center max-w-4xl mx-auto">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue/30 bg-blue/10 text-blue-light text-sm mb-8 animate-fade-in">
           <Sparkles size={14} /> Base de connaissances (RAG)
         </div>
-        <h1 className="Text-4xl md:text-5xl lg:text-6xl font-extrabold text-primary-foreground leading-tight mb-6 animate-fade-in-up">
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-primary-foreground leading-tight mb-6 animate-fade-in-up">
           Exploitez votre savoir-faire avec{" "}
-          <span className="Text-gradient">l'IA</span>
+          <span className="text-gradient">l'IA</span>
         </h1>
-        <p className="Text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-4 animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
+        <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto mb-4 animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
           Centralisez vos documents, procédures et connaissances dans une base intelligente interrogeable en langage naturel.
         </p>
-        <p className="Text-base text-blue-light font-medium mb-10 animate-fade-in-up" style={{ animationDelay: "0.15s" }}>
+        <p className="text-base text-blue-light font-medium mb-10 animate-fade-in-up" style={{ animationDelay: "0.15s" }}>
           👉 Retrieval-Augmented Generation : des réponses précises, sourcées, en temps réel.
         </p>
-        <Button variant="Hero" size="Lg" className="Text-base animate-fade-in-up" style={{ animationDelay: "0.25s" }} asChild>
-          <a href="Https://www.mak.agency/audit-ia">Demander un audit gratuit <ArrowRight size={18} /></a>
+        <Button variant="hero" size="lg" className="text-base animate-fade-in-up" style={{ animationDelay: "0.25s" }} asChild>
+          <a href="https://www.mak.agency/audit-ia">Demander un audit gratuit <ArrowRight size={18} /></a>
         </Button>
       </div>
     </section>
 
     <ScrollReveal>
-      <section className="Py-20 bg-secondary">
-      <div className="Container max-w-4xl">
-        <h2 className="Text-2xl md:text-3xl font-bold text-foreground text-center mb-12 leading-snug">
+      <section className="py-20 bg-secondary">
+      <div className="container max-w-4xl">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground text-center mb-12 leading-snug">
           Votre connaissance d'entreprise est{" "}
-          <span className="Text-destructive">dispersée et sous-exploitée.</span>
+          <span className="text-destructive">dispersée et sous-exploitée.</span>
         </h2>
-        <div className="Space-y-4 max-w-2xl mx-auto">
+        <div className="space-y-4 max-w-2xl mx-auto">
           {problemItems.map((item) => (
-            <div key={item} className="Flex items-start gap-3 p-4 rounded-xl bg-card border border-border shadow-card">
-              <XCircle size={20} className="Text-destructive mt-0.5 flex-shrink-0" />
-              <span className="Text-sm font-medium text-foreground">{item}</span>
+            <div key={item} className="flex items-start gap-3 p-4 rounded-xl bg-card border border-border shadow-card">
+              <XCircle size={20} className="text-destructive mt-0.5 flex-shrink-0" />
+              <span className="text-sm font-medium text-foreground">{item}</span>
             </div>
           ))}
         </div>
@@ -101,22 +101,22 @@ const ServiceRAG = () => (
       </ScrollReveal>
 
     <ScrollReveal>
-      <section className="Py-20 bg-background">
-      <div className="Container max-w-6xl">
-        <div className="Text-center mb-14">
-          <p className="Text-sm font-semibold text-blue uppercase tracking-wider mb-3">Notre approche</p>
-          <h2 className="Text-2xl md:text-3xl lg:text-4xl font-bold text-foreground max-w-4xl mx-auto leading-snug">
-            Une base de connaissances <span className="Text-gradient">vivante et intelligente</span>
+      <section className="py-20 bg-background">
+      <div className="container max-w-6xl">
+        <div className="text-center mb-14">
+          <p className="text-sm font-semibold text-blue uppercase tracking-wider mb-3">Notre approche</p>
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground max-w-4xl mx-auto leading-snug">
+            Une base de connaissances <span className="text-gradient">vivante et intelligente</span>
           </h2>
         </div>
-        <div className="Grid sm:grid-cols-2 gap-6">
+        <div className="grid sm:grid-cols-2 gap-6">
           {approachBlocks.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="P-7 rounded-2xl bg-card border border-border shadow-card hover:shadow-card-hover hover:border-blue/20 transition-all duration-300">
-              <div className="W-12 h-12 rounded-xl gradient-blue flex items-center justify-center mb-5">
-                <Icon size={22} className="Text-primary-foreground" />
+            <div key={title} className="p-7 rounded-2xl bg-card border border-border shadow-card hover:shadow-card-hover hover:border-blue/20 transition-all duration-300">
+              <div className="w-12 h-12 rounded-xl gradient-blue flex items-center justify-center mb-5">
+                <Icon size={22} className="text-primary-foreground" />
               </div>
-              <h3 className="Text-lg font-semibold text-foreground mb-2">{title}</h3>
-              <p className="Text-sm text-muted-foreground leading-relaxed">{desc}</p>
+              <h3 className="text-lg font-semibold text-foreground mb-2">{title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
             </div>
           ))}
         </div>
@@ -125,16 +125,16 @@ const ServiceRAG = () => (
       </ScrollReveal>
 
     <ScrollReveal>
-      <section className="Py-20 bg-secondary">
-      <div className="Container max-w-3xl text-center">
-        <h2 className="Text-2xl md:text-3xl font-bold text-foreground mb-10">
-          Ce que vous <span className="Text-gradient">gagnez concrètement</span>
+      <section className="py-20 bg-secondary">
+      <div className="container max-w-3xl text-center">
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-10">
+          Ce que vous <span className="text-gradient">gagnez concrètement</span>
         </h2>
-        <div className="Grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+        <div className="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
           {benefits.map((b) => (
-            <div key={b} className="Flex items-center gap-3 p-5 rounded-xl bg-card border border-border shadow-card">
-              <CheckCircle2 size={20} className="Text-blue flex-shrink-0" />
-              <span className="Text-sm font-medium text-foreground text-left">{b}</span>
+            <div key={b} className="flex items-center gap-3 p-5 rounded-xl bg-card border border-border shadow-card">
+              <CheckCircle2 size={20} className="text-blue flex-shrink-0" />
+              <span className="text-sm font-medium text-foreground text-left">{b}</span>
             </div>
           ))}
         </div>
@@ -143,20 +143,20 @@ const ServiceRAG = () => (
       </ScrollReveal>
 
     <ScrollReveal>
-      <section className="Py-20 bg-background">
-      <div className="Container max-w-6xl">
-        <div className="Text-center mb-14">
-          <p className="Text-sm font-semibold text-blue uppercase tracking-wider mb-3">Exemples concrets</p>
-          <h2 className="Text-3xl md:text-4xl font-bold text-foreground">Cas d'usage</h2>
+      <section className="py-20 bg-background">
+      <div className="container max-w-6xl">
+        <div className="text-center mb-14">
+          <p className="text-sm font-semibold text-blue uppercase tracking-wider mb-3">Exemples concrets</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground">Cas d'usage</h2>
         </div>
-        <div className="Grid sm:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-3 gap-6">
           {useCases.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="P-7 rounded-2xl bg-card border border-border shadow-card hover:shadow-card-hover transition-all duration-300">
-              <div className="W-12 h-12 rounded-xl gradient-blue flex items-center justify-center mb-5">
-                <Icon size={22} className="Text-primary-foreground" />
+            <div key={title} className="p-7 rounded-2xl bg-card border border-border shadow-card hover:shadow-card-hover transition-all duration-300">
+              <div className="w-12 h-12 rounded-xl gradient-blue flex items-center justify-center mb-5">
+                <Icon size={22} className="text-primary-foreground" />
               </div>
-              <h3 className="Text-lg font-semibold text-foreground mb-2">{title}</h3>
-              <p className="Text-sm text-muted-foreground leading-relaxed">{desc}</p>
+              <h3 className="text-lg font-semibold text-foreground mb-2">{title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
             </div>
           ))}
         </div>
@@ -165,20 +165,20 @@ const ServiceRAG = () => (
       </ScrollReveal>
 
     <ScrollReveal>
-      <section className="Py-20 bg-secondary">
-      <div className="Container max-w-5xl">
-        <div className="Text-center mb-14">
-          <p className="Text-sm font-semibold text-blue uppercase tracking-wider mb-3">Processus</p>
-          <h2 className="Text-3xl md:text-4xl font-bold text-foreground">Notre méthode</h2>
+      <section className="py-20 bg-secondary">
+      <div className="container max-w-5xl">
+        <div className="text-center mb-14">
+          <p className="text-sm font-semibold text-blue uppercase tracking-wider mb-3">Processus</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground">Notre méthode</h2>
         </div>
-        <div className="Grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {methodSteps.map(({ icon: Icon, num, title }) => (
-            <div key={num} className="Relative p-6 rounded-2xl bg-card border border-border shadow-card text-center hover:shadow-card-hover transition-all duration-300">
-              <span className="Text-4xl font-extrabold text-blue/15 absolute top-4 right-4">{num}</span>
-              <div className="W-12 h-12 rounded-xl bg-blue/10 flex items-center justify-center mx-auto mb-4">
-                <Icon size={22} className="Text-blue" />
+            <div key={num} className="relative p-6 rounded-2xl bg-card border border-border shadow-card text-center hover:shadow-card-hover transition-all duration-300">
+              <span className="text-4xl font-extrabold text-blue/15 absolute top-4 right-4">{num}</span>
+              <div className="w-12 h-12 rounded-xl bg-blue/10 flex items-center justify-center mx-auto mb-4">
+                <Icon size={22} className="text-blue" />
               </div>
-              <h3 className="Text-base font-semibold text-foreground">{title}</h3>
+              <h3 className="text-base font-semibold text-foreground">{title}</h3>
             </div>
           ))}
         </div>
@@ -187,19 +187,19 @@ const ServiceRAG = () => (
       </ScrollReveal>
 
     <ScrollReveal>
-      <section className="Py-20 bg-background">
-      <div className="Container max-w-3xl">
-        <div className="Text-center mb-12">
-          <p className="Text-sm font-semibold text-blue uppercase tracking-wider mb-3">Audience</p>
-          <h2 className="Text-3xl md:text-4xl font-bold text-foreground">Pour qui ?</h2>
+      <section className="py-20 bg-background">
+      <div className="container max-w-3xl">
+        <div className="text-center mb-12">
+          <p className="text-sm font-semibold text-blue uppercase tracking-wider mb-3">Audience</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground">Pour qui ?</h2>
         </div>
-        <div className="Space-y-4">
+        <div className="space-y-4">
           {audiences.map(({ icon: Icon, label }) => (
-            <div key={label} className="Flex items-center gap-4 p-5 rounded-xl bg-card border border-border shadow-card">
-              <div className="Flex-shrink-0 w-10 h-10 rounded-lg bg-blue/10 flex items-center justify-center">
-                <Icon size={20} className="Text-blue" />
+            <div key={label} className="flex items-center gap-4 p-5 rounded-xl bg-card border border-border shadow-card">
+              <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-blue/10 flex items-center justify-center">
+                <Icon size={20} className="text-blue" />
               </div>
-              <span className="Text-sm font-medium text-foreground">{label}</span>
+              <span className="text-sm font-medium text-foreground">{label}</span>
             </div>
           ))}
         </div>
@@ -208,15 +208,15 @@ const ServiceRAG = () => (
       </ScrollReveal>
 
     <ScrollReveal>
-      <section className="Py-20 gradient-hero relative overflow-hidden">
-      <div className="Absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-blue/8 blur-[100px]" />
-      <div className="Container relative text-center max-w-3xl">
-        <h2 className="Text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
-          Transformez vos données en <span className="Text-gradient">avantage compétitif</span>
+      <section className="py-20 gradient-hero relative overflow-hidden">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-blue/8 blur-[100px]" />
+      <div className="container relative text-center max-w-3xl">
+        <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4">
+          Transformez vos données en <span className="text-gradient">avantage compétitif</span>
         </h2>
-        <p className="Text-lg text-gray-400 mb-10">Créons ensemble votre base de connaissances intelligente.</p>
-        <Button variant="Hero" size="Lg" className="Text-base" asChild>
-          <a href="Https://www.mak.agency/audit-ia">Demander un audit gratuit <ArrowRight size={18} /></a>
+        <p className="text-lg text-gray-400 mb-10">Créons ensemble votre base de connaissances intelligente.</p>
+        <Button variant="hero" size="lg" className="text-base" asChild>
+          <a href="https://www.mak.agency/audit-ia">Demander un audit gratuit <ArrowRight size={18} /></a>
         </Button>
       </div>
     </section>
