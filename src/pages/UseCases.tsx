@@ -202,6 +202,61 @@ const UseCases = () => {
           </div>
         </div>
 
+        {/* Case 4 — OnboardIA */}
+        <div ref={ref4} className="opacity-0 translate-y-8 transition-all duration-700 ease-out delay-[450ms] rounded-2xl border border-navy-light bg-navy-light/30 p-8 md:p-10 grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <div className="w-12 h-12 rounded-xl bg-blue/10 flex items-center justify-center mb-5">
+              <Users size={22} className="text-blue" />
+            </div>
+            <h2 className="text-2xl font-bold text-primary-foreground mb-3">OnboardIA — Onboarding Automatisé</h2>
+            <p className="text-gray-400 leading-relaxed mb-6">
+              Un assistant IA connecté à vos procédures internes qui guide vos nouveaux collaborateurs 24/7. Parcours structuré, checklist automatique et suivi en temps réel.
+            </p>
+            <Link to="/onboardia" className="inline-flex items-center gap-1 text-sm font-medium text-blue hover:gap-2 transition-all">
+              Découvrir OnboardIA <ArrowRight size={14} />
+            </Link>
+          </div>
+          {/* Mock Onboarding UI */}
+          <div className="rounded-xl border border-navy-light bg-navy p-4 text-sm">
+            <div className="flex items-center justify-between border-b border-navy-light pb-3 mb-3">
+              <div className="flex items-center gap-2">
+                <Bot size={14} className="text-blue" />
+                <span className="text-gray-400 text-xs font-medium">OnboardIA · Parcours d'intégration</span>
+              </div>
+              <span className="text-xs text-green-400">75% complété</span>
+            </div>
+            <div className="space-y-2 mb-4">
+              {[
+                { label: "Signer le contrat de travail", done: true },
+                { label: "Compléter la fiche RH", done: true },
+                { label: "Lire le guide d'accueil", done: true },
+                { label: "Configurer les accès IT", done: false },
+                { label: "Rencontre avec le manager", done: false },
+              ].map((task) => (
+                <div key={task.label} className="flex items-center gap-3 bg-navy-light/50 rounded-lg px-3 py-2.5">
+                  {task.done ? (
+                    <CheckCircle size={14} className="text-green-400 shrink-0" />
+                  ) : (
+                    <div className="w-3.5 h-3.5 rounded-full border border-gray-600 shrink-0" />
+                  )}
+                  <span className={`text-xs ${task.done ? "text-gray-400 line-through" : "text-primary-foreground"}`}>
+                    {task.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div className="bg-navy-light/50 rounded-lg p-3 flex items-start gap-3">
+              <Bot size={16} className="text-blue shrink-0 mt-0.5" />
+              <div>
+                <p className="text-primary-foreground text-xs font-medium mb-1">Assistant IA</p>
+                <p className="text-gray-400 text-xs leading-relaxed">
+                  Bonjour Marie ! Il vous reste 2 étapes. Souhaitez-vous que je vous guide pour configurer vos accès IT ? 🚀
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
