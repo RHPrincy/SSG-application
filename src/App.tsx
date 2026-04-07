@@ -36,6 +36,7 @@ const App = () => (
             <Route path="/services/mvp-ia" element={<ServiceMVP />} />
             <Route path="/services/integrations" element={<ServiceIntegrations />} />
             <Route path="/cas-usage" element={<UseCases />} />
+            <Route path="/onboardia" element={<OnboardIA />} />
             <Route path="/audit-ia" element={<AuditIA />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
