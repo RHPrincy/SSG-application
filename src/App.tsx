@@ -14,6 +14,7 @@ import ServiceAgentsIA from "./pages/ServiceAgentsIA.tsx";
 import ServiceRAG from "./pages/ServiceRAG.tsx";
 import ServiceMVP from "./pages/ServiceMVP.tsx";
 import ServiceIntegrations from "./pages/ServiceIntegrations.tsx";
+import OnboardIA from "./pages/OnboardIA.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
