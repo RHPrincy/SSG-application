@@ -16,6 +16,7 @@ import ServiceMVP from "./pages/ServiceMVP.tsx";
 import ServiceIntegrations from "./pages/ServiceIntegrations.tsx";
 import OnboardIA from "./pages/OnboardIA.tsx";
 import ServiceAuditIA from "./pages/ServiceAuditIA.tsx";
+import Unsubscribe from "./pages/Unsubscribe.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -40,6 +41,7 @@ const App = () => (
             <Route path="/cas-usage" element={<UseCases />} />
             <Route path="/onboardia" element={<OnboardIA />} />
             <Route path="/audit-ia" element={<AuditIA />} />
+            <Route path="/unsubscribe" element={<Unsubscribe />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
