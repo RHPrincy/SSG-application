@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 
 const services = [
   { icon: Layers, title: "Architecture Digitale & IA", desc: "Conception de systèmes digitaux intelligents : site, UX, SEO, automatisation et IA connectés.", link: "/services/architecture-digitale-ia" },
-  { icon: Search, title: "Audit IA", desc: "Identification précise des processus automatisables + roadmap claire.", link: "/services/audit-ia" },
+  { icon: Search, title: "Audit IA", desc: "Identification précise des processus automatisables + roadmap claire.", link: "/audit-ia" },
   { icon: Cog, title: "Automatisation de processus", desc: "Transformation de tâches répétitives en workflows 100% automatisés.", link: "/services/automatisation-processus" },
   { icon: Bot, title: "Agents IA métier", desc: "Assistants intelligents spécialisés (support, commercial, RH, etc.).", link: "/services/agents-ia" },
   { icon: Database, title: "Base de connaissances intelligente (RAG)", desc: "IA connectée à vos documents internes pour réponses instantanées.", link: "/services/base-connaissance-ia" },
