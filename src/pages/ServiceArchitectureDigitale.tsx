@@ -28,11 +28,11 @@ import {
 } from "lucide-react";
 
 const problemItems = [
-  "un site web qui ne convertit pas",
-  "un SEO sans vision globale",
-  "des outils non connectés entre eux",
-  "des tâches répétitives chronophages",
-  "des données sous-exploitées",
+  "Un site web qui ne convertit pas",
+  "Un SEO sans vision globale",
+  "Des outils non connectés entre eux",
+  "Des tâches répétitives chronophages",
+  "Des données sous-exploitées",
 ];
 
 const approachBlocks = [
@@ -59,10 +59,10 @@ const approachBlocks = [
 ];
 
 const benefits = [
-  "une machine d'acquisition cohérente",
-  "un parcours utilisateur optimisé",
-  "des processus automatisés",
-  "une base prête à évoluer et scaler",
+  "Une machine d'acquisition cohérente",
+  "Un parcours utilisateur optimisé",
+  "Des processus automatisés",
+  "Une base prête à évoluer et scaler",
 ];
 
 const useCases = [

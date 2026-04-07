@@ -10,11 +10,11 @@ import {
 } from "lucide-react";
 
 const problemItems = [
-  "un support client débordé par les demandes récurrentes",
-  "des réponses lentes qui frustrent vos clients",
-  "des commerciaux qui passent trop de temps sur la qualification",
-  "des processus internes non assistés",
-  "un manque de disponibilité 24/7",
+  "Un support client débordé par les demandes récurrentes",
+  "Des réponses lentes qui frustrent vos clients",
+  "Des commerciaux qui passent trop de temps sur la qualification",
+  "Des processus internes non assistés",
+  "Un manque de disponibilité 24/7",
 ];
 
 const approachBlocks = [
@@ -25,10 +25,10 @@ const approachBlocks = [
 ];
 
 const benefits = [
-  "un support disponible 24h/24, 7j/7",
-  "une qualification automatique des prospects",
-  "des réponses cohérentes et instantanées",
-  "une équipe déchargée des questions répétitives",
+  "Un support disponible 24h/24, 7j/7",
+  "Une qualification automatique des prospects",
+  "Des réponses cohérentes et instantanées",
+  "Une équipe déchargée des questions répétitives",
 ];
 
 const useCases = [

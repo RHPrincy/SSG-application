@@ -11,11 +11,11 @@ import {
 } from "lucide-react";
 
 const problemItems = [
-  "une idée d'outil IA mais pas de ressources techniques en interne",
-  "des mois de développement avant d'avoir un premier retour utilisateur",
-  "un budget R&D limité pour valider un concept",
-  "une incertitude sur la faisabilité technique",
-  "un time-to-market trop long face à la concurrence",
+  "Une idée d'outil IA mais pas de ressources techniques en interne",
+  "Des mois de développement avant d'avoir un premier retour utilisateur",
+  "Un budget R&D limité pour valider un concept",
+  "Une incertitude sur la faisabilité technique",
+  "Un time-to-market trop long face à la concurrence",
 ];
 
 const approachBlocks = [
@@ -26,10 +26,10 @@ const approachBlocks = [
 ];
 
 const benefits = [
-  "un prototype fonctionnel en quelques semaines",
-  "une validation terrain avant d'investir massivement",
-  "un socle technique solide et scalable",
-  "une réduction drastique du time-to-market",
+  "Un prototype fonctionnel en quelques semaines",
+  "Une validation terrain avant d'investir massivement",
+  "Un socle technique solide et scalable",
+  "Une réduction drastique du time-to-market",
 ];
 
 const useCases = [
