@@ -109,9 +109,9 @@ function HeroSection() {
           <Button variant="hero" size="lg" className="text-base px-8 py-4" onClick={scrollToForm}>
             🚀 Démarrer mon Audit Gratuit
           </Button>
-          <button onClick={scrollToForm} className="text-blue-light underline-offset-4 hover:underline text-base font-medium">
+          <a href="/services/audit-ia/exemple-pme" className="text-blue-light underline-offset-4 hover:underline text-base font-medium">
             Voir un exemple d'audit →
-          </button>
+          </a>
         </div>
         {/* Stats */}
         <div className="grid grid-cols-3 gap-6 max-w-xl mx-auto mt-14 animate-fade-in-up" style={{ animationDelay: "0.45s" }}>
