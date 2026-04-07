@@ -16,6 +16,7 @@ import ServiceMVP from "./pages/ServiceMVP.tsx";
 import ServiceIntegrations from "./pages/ServiceIntegrations.tsx";
 import OnboardIA from "./pages/OnboardIA.tsx";
 import ServiceAuditIA from "./pages/ServiceAuditIA.tsx";
+import ExempleAuditPME from "./pages/ExempleAuditPME.tsx";
 import Unsubscribe from "./pages/Unsubscribe.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -38,6 +39,7 @@ const App = () => (
             <Route path="/services/mvp-ia" element={<ServiceMVP />} />
             <Route path="/services/integrations" element={<ServiceIntegrations />} />
             <Route path="/services/audit-ia" element={<ServiceAuditIA />} />
+            <Route path="/services/audit-ia/exemple-pme" element={<ExempleAuditPME />} />
             <Route path="/cas-usage" element={<UseCases />} />
             <Route path="/onboardia" element={<OnboardIA />} />
             <Route path="/audit-ia" element={<AuditIA />} />
