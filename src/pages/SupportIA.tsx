@@ -1,0 +1,429 @@
+import { useEffect, useRef } from "react";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import {
+  MessageSquare, Headphones, Clock, Globe, TicketCheck, Mail,
+  Brain, ArrowRight, CheckCircle, Star, Zap, Shield, BookOpen,
+  ChevronDown, Bot, Users, BarChart3
+} from "lucide-react";
+
+const useScrollReveal = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.classList.add("opacity-100", "translate-y-0");
+          el.classList.remove("opacity-0", "translate-y-8");
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return ref;
+};
+
+const navItems = [
+  { label: "Démo", href: "#demo" },
+  { label: "Comment ça marche", href: "#workflow" },
+  { label: "Avantages", href: "#avantages" },
+  { label: "Contact", href: "#contact" },
+];
+
+const SupportIA = () => {
+  const refWorkflow = useScrollReveal();
+  const refAdvantages = useScrollReveal();
+  const refTestimonials = useScrollReveal();
+  const refCta = useScrollReveal();
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Navbar */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100">
+        <div className="container flex items-center justify-between h-16">
+          <a href="#" className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center">
+              <Headphones className="text-white" size={18} />
+            </div>
+            <span className="text-lg font-bold text-gray-900 tracking-tight">
+              Support<span className="text-blue-600">IA</span>
+            </span>
+            <span className="hidden sm:inline text-xs text-gray-400 ml-1 border-l border-gray-200 pl-2">by Mak.Agency</span>
+          </a>
+          <div className="hidden md:flex items-center gap-8">
+            {navItems.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="text-sm text-gray-500 hover:text-gray-900 transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+            <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white shadow-none">
+              <a href="#contact">Nous contacter</a>
+            </Button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero */}
+      <section className="pt-28 pb-20 md:pt-36 md:pb-28 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-blue-50 blur-[100px] -translate-y-1/2 translate-x-1/3" />
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-teal-50 blur-[80px] translate-y-1/2 -translate-x-1/3" />
+
+        <div className="container relative max-w-4xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 text-blue-700 text-sm font-medium mb-8">
+            <Bot size={16} />
+            Assistant Support Client IA
+          </div>
+
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 leading-[1.1] mb-6 tracking-tight">
+            L'assistant support client IA qui répond{" "}
+            <span className="bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent">
+              24/7
+            </span>{" "}
+            et réduit vos tickets de{" "}
+            <span className="bg-gradient-to-r from-teal-500 to-blue-600 bg-clip-text text-transparent">
+              70%
+            </span>
+          </h1>
+
+          <p className="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto mb-10 leading-relaxed">
+            Il connaît votre base de connaissances, répond instantanément et crée un ticket uniquement quand c'est nécessaire.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button
+              size="lg"
+              className="bg-blue-600 hover:bg-blue-700 text-white text-base px-8 py-6 rounded-xl shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all"
+              asChild
+            >
+              <a href="#demo">
+                Tester la démo en direct <ArrowRight size={18} className="ml-1" />
+              </a>
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="text-base px-8 py-6 rounded-xl border-gray-200 text-gray-600 hover:bg-gray-50"
+              asChild
+            >
+              <a href="#workflow">Comment ça marche</a>
+            </Button>
+          </div>
+
+          {/* Stats */}
+          <div className="mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto">
+            {[
+              { value: "70%", label: "Tickets en moins" },
+              { value: "< 3s", label: "Temps de réponse" },
+              { value: "24/7", label: "Disponibilité" },
+            ].map((stat) => (
+              <div key={stat.label} className="text-center">
+                <div className="text-2xl md:text-3xl font-bold text-gray-900">{stat.value}</div>
+                <div className="text-xs md:text-sm text-gray-400 mt-1">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Demo Section */}
+      <section id="demo" className="py-20 bg-gray-50/70">
+        <div className="container max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Essayez notre Assistant Support Client{" "}
+              <span className="bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent">en live</span>
+            </h2>
+            <p className="text-gray-500 max-w-xl mx-auto">
+              Posez une question comme le ferait un de vos clients. L'IA répond en temps réel à partir de la base de connaissances.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden max-w-3xl mx-auto">
+            <div className="bg-gradient-to-r from-blue-600 to-teal-500 px-6 py-4 flex items-center gap-3">
+              <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+                <MessageSquare className="text-white" size={16} />
+              </div>
+              <div>
+                <div className="text-white font-semibold text-sm">SupportIA – Assistant en direct</div>
+                <div className="text-white/70 text-xs">Propulsé par l'IA • Répond en quelques secondes</div>
+              </div>
+              <div className="ml-auto flex gap-1.5">
+                <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                <span className="text-white/80 text-xs">En ligne</span>
+              </div>
+            </div>
+            <div className="relative" style={{ minHeight: 500 }}>
+              <iframe
+                src="https://www.botia.ai/chatbot-iframe/cmbk3p8yb000dl70cjpnkfwzq"
+                style={{ width: "100%", height: 500, border: "none" }}
+                title="SupportIA Demo Chatbot"
+                allow="microphone"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Workflow Section */}
+      <section id="workflow" className="py-20">
+        <div
+          ref={refWorkflow}
+          className="container max-w-5xl mx-auto opacity-0 translate-y-8 transition-all duration-700"
+        >
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Comment ça marche ?
+            </h2>
+            <p className="text-gray-500 max-w-xl mx-auto">
+              Un flux intelligent en 4 étapes, entièrement automatisé.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-4 gap-6">
+            {[
+              {
+                icon: MessageSquare,
+                color: "bg-blue-100 text-blue-600",
+                step: "01",
+                title: "Le client pose une question",
+                desc: "Via le chat intégré sur votre site, votre app ou vos réseaux sociaux.",
+              },
+              {
+                icon: Brain,
+                color: "bg-teal-100 text-teal-600",
+                step: "02",
+                title: "L'IA consulte votre base de connaissances",
+                desc: "Elle analyse vos documents, FAQ, et procédures pour trouver la meilleure réponse.",
+              },
+              {
+                icon: TicketCheck,
+                color: "bg-amber-100 text-amber-600",
+                step: "03",
+                title: "Si nécessaire, un ticket est créé",
+                desc: "Quand l'IA ne peut pas résoudre avec certitude, elle propose de créer un ticket automatiquement.",
+              },
+              {
+                icon: Mail,
+                color: "bg-purple-100 text-purple-600",
+                step: "04",
+                title: "Email envoyé au client et à l'équipe",
+                desc: "Le client reçoit une confirmation et votre équipe est notifiée instantanément.",
+              },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="relative bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg hover:shadow-gray-100/80 transition-all group"
+              >
+                <div className="text-xs font-bold text-gray-300 mb-4">{item.step}</div>
+                <div className={`w-11 h-11 rounded-xl ${item.color} flex items-center justify-center mb-4`}>
+                  <item.icon size={20} />
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-2 text-sm">{item.title}</h3>
+                <p className="text-gray-400 text-sm leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Advantages */}
+      <section id="avantages" className="py-20 bg-gray-50/70">
+        <div
+          ref={refAdvantages}
+          className="container max-w-5xl mx-auto opacity-0 translate-y-8 transition-all duration-700"
+        >
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Pourquoi choisir SupportIA ?
+            </h2>
+            <p className="text-gray-500 max-w-xl mx-auto">
+              Une solution complète pour transformer votre support client.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              {
+                icon: BarChart3,
+                title: "Réduction de 70% des tickets",
+                desc: "L'IA résout la majorité des demandes courantes sans intervention humaine.",
+              },
+              {
+                icon: Clock,
+                title: "Disponible 24h/24, 7j/7",
+                desc: "Vos clients obtiennent une réponse immédiate, même à 3h du matin.",
+              },
+              {
+                icon: Headphones,
+                title: "Ton empathique et professionnel",
+                desc: "L'assistant adopte le ton de votre marque et fait preuve d'empathie.",
+              },
+              {
+                icon: Globe,
+                title: "Multi-langues natif",
+                desc: "Répond en français, anglais, espagnol, et dans plus de 50 langues.",
+              },
+              {
+                icon: BookOpen,
+                title: "Connecté à votre base de connaissances",
+                desc: "Il apprend de vos FAQ, documents et procédures internes.",
+              },
+              {
+                icon: Shield,
+                title: "Escalade intelligente",
+                desc: "Crée un ticket uniquement quand c'est nécessaire, avec tout le contexte.",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg hover:shadow-gray-100/80 transition-all"
+              >
+                <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                  <item.icon size={20} />
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-2">{item.title}</h3>
+                <p className="text-gray-400 text-sm leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20">
+        <div
+          ref={refTestimonials}
+          className="container max-w-5xl mx-auto opacity-0 translate-y-8 transition-all duration-700"
+        >
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Ce que nos clients en disent
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                name: "Sophie Laurent",
+                role: "Directrice Support, TechFlow SaaS",
+                quote: "Nos tickets ont baissé de 65% en 3 semaines. L'IA répond avec une précision qui impressionne même nos agents seniors.",
+                avatar: "SL",
+              },
+              {
+                name: "Marc Dupont",
+                role: "CEO, E-commerce Premium",
+                quote: "Le chatbot gère 80% des demandes la nuit et le week-end. On a pu réduire notre astreinte sans sacrifier la qualité.",
+                avatar: "MD",
+              },
+              {
+                name: "Claire Moreau",
+                role: "Responsable CX, FinTech Plus",
+                quote: "L'escalade intelligente est bluffante. Les tickets créés automatiquement sont mieux qualifiés que ceux de nos formulaires.",
+                avatar: "CM",
+              },
+            ].map((t) => (
+              <div
+                key={t.name}
+                className="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg hover:shadow-gray-100/80 transition-all"
+              >
+                <div className="flex gap-1 mb-4">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} size={16} className="text-amber-400 fill-amber-400" />
+                  ))}
+                </div>
+                <p className="text-gray-600 text-sm leading-relaxed mb-6 italic">"{t.quote}"</p>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center text-white text-xs font-bold">
+                    {t.avatar}
+                  </div>
+                  <div>
+                    <div className="font-semibold text-gray-900 text-sm">{t.name}</div>
+                    <div className="text-gray-400 text-xs">{t.role}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section id="contact" className="py-20">
+        <div
+          ref={refCta}
+          className="container max-w-3xl mx-auto opacity-0 translate-y-8 transition-all duration-700"
+        >
+          <div className="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-10 md:p-16 text-center relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-[300px] h-[300px] rounded-full bg-blue-600/10 blur-[80px]" />
+            <div className="absolute bottom-0 left-0 w-[200px] h-[200px] rounded-full bg-teal-500/10 blur-[60px]" />
+
+            <div className="relative">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+                Je veux cet assistant pour mon entreprise
+              </h2>
+              <p className="text-gray-400 max-w-lg mx-auto mb-8">
+                Discutons de votre projet. Nous configurons votre assistant IA en moins d'une semaine.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button
+                  size="lg"
+                  className="bg-blue-600 hover:bg-blue-700 text-white text-base px-8 py-6 rounded-xl shadow-lg shadow-blue-600/20"
+                  asChild
+                >
+                  <a href="https://www.mak.agency/#contact">
+                    Prendre rendez-vous <ArrowRight size={18} className="ml-1" />
+                  </a>
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="text-base px-8 py-6 rounded-xl border-gray-600 text-gray-300 hover:bg-gray-700/50"
+                  asChild
+                >
+                  <a href="https://www.mak.agency/audit-ia">Audit IA gratuit</a>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-gray-100 py-10">
+        <div className="container max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 rounded-md bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center">
+              <Headphones className="text-white" size={12} />
+            </div>
+            <span className="text-sm font-semibold text-gray-900">
+              Support<span className="text-blue-600">IA</span>
+            </span>
+            <span className="text-xs text-gray-400 border-l border-gray-200 pl-2">by Mak.Agency</span>
+          </div>
+          <p className="text-xs text-gray-400">
+            © {new Date().getFullYear()} Mak.Agency — Tous droits réservés
+          </p>
+          <a
+            href="https://www.mak.agency"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs text-blue-600 hover:underline"
+          >
+            www.mak.agency
+          </a>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default SupportIA;
