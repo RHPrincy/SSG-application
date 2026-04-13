@@ -63,7 +63,7 @@ const UseCases = () => {
             <p className="text-gray-400 leading-relaxed mb-6">
               Chatbot intelligent qui répond aux questions clients, résolution auto des tickets courants et escalade automatique vers un humain.
             </p>
-            <Link to="/#contact" className="inline-flex items-center gap-1 text-sm font-medium text-blue hover:gap-2 transition-all">
+            <Link to="/support-ia" className="inline-flex items-center gap-1 text-sm font-medium text-blue hover:gap-2 transition-all">
               Tester la démo <ArrowRight size={14} />
             </Link>
           </div>
