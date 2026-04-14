@@ -54,15 +54,15 @@ const UseCases = () => {
     <section className="py-20 bg-navy">
       <div className="container max-w-6xl space-y-8">
 
-        {/* Case 1 — Assistant Support Client */}
+        {/* Case 1 — Support et conseil client - Luminéa Beauty */}
         <div ref={ref1} className="opacity-0 translate-y-8 transition-all duration-700 ease-out rounded-2xl border border-navy-light bg-navy-light/30 p-8 md:p-10 grid md:grid-cols-2 gap-8 items-center">
           <div>
             <div className="w-12 h-12 rounded-xl bg-blue/10 flex items-center justify-center mb-5">
               <MessageSquare size={22} className="text-blue" />
             </div>
-            <h2 className="text-2xl font-bold text-primary-foreground mb-3">Assistant Support Client</h2>
+            <h2 className="text-2xl font-bold text-primary-foreground mb-3">Support et conseil client — Luminéa Beauty</h2>
             <p className="text-gray-400 leading-relaxed mb-6">
-              Chatbot intelligent qui répond aux questions clients, résolution auto des tickets courants et escalade automatique vers un humain.
+              Un assistant beauté intelligent qui conseille les clientes sur les produits adaptés à leur peau, suit leurs commandes et escalade vers un conseiller humain si besoin.
             </p>
             <Link to="/support-ia" className="inline-flex items-center gap-1 text-sm font-medium text-blue hover:gap-2 transition-all">
               Tester la démo <ArrowRight size={14} />
@@ -73,29 +73,29 @@ const UseCases = () => {
             <div className="flex items-center justify-between border-b border-navy-light pb-3">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-green-400" />
-                <span className="text-gray-400 text-xs">mak-support · Chat en direct</span>
+                <span className="text-gray-400 text-xs">Luminéa Beauty · Conseillère en ligne</span>
               </div>
-              <span className="text-xs text-gray-600">il y a 2 min</span>
+              <span className="text-xs text-gray-600">en ligne</span>
             </div>
             <div className="space-y-3 py-2">
               <div className="flex justify-start">
                 <div className="bg-navy-light rounded-lg rounded-tl-none px-4 py-2 max-w-[80%] text-gray-400">
-                  Bonjour, j'aimerais savoir où en est ma commande #4829
+                  Bonjour, j'ai la peau sensible et je cherche une crème hydratante adaptée
                 </div>
               </div>
               <div className="flex justify-end">
                 <div className="gradient-blue rounded-lg rounded-tr-none px-4 py-2 max-w-[80%] text-primary-foreground">
-                  Votre commande #4829 est en cours de livraison. Arrivée estimée : demain avant 18h. 📦
+                  Je vous recommande notre Crème Douceur Sensitive, formulée sans parfum pour les peaux réactives. Souhaitez-vous l'ajouter au panier ? 🌿
                 </div>
               </div>
               <div className="flex justify-start">
                 <div className="bg-navy-light rounded-lg rounded-tl-none px-4 py-2 max-w-[80%] text-gray-400">
-                  Et si je veux modifier l'adresse ?
+                  Oui ! Et où en est ma commande #LB-7721 ?
                 </div>
               </div>
               <div className="flex justify-end">
                 <div className="gradient-blue rounded-lg rounded-tr-none px-4 py-2 max-w-[80%] text-primary-foreground">
-                  Je transfère votre demande à un conseiller. Temps d'attente : ~2 min ⏱️
+                  Votre commande #LB-7721 a été expédiée hier. Livraison prévue demain avant 14h 📦✨
                 </div>
               </div>
             </div>
