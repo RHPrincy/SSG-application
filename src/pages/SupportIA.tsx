@@ -253,7 +253,7 @@ const SupportIA = () => {
 <link rel="stylesheet" href="https://chat.botia.ai/assets/chat-widget.css">
 <style>body{margin:0;padding:0;min-height:600px;}</style>
 </head><body>
-<script>var CHATBOT_ID="cmfr33w6d005zqdw90kiclx6w";</script>
+<script>var CHATBOT_ID="cmnz4g98i0002yzqd7tbbdqi6";</script>
 <script src="https://chat.botia.ai/assets/chat-widget.js"></script>
 </body></html>`}
                   style={{ width: "100%", height: 600, border: "none", borderRadius: 12 }}
