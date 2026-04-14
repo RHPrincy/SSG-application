@@ -247,7 +247,7 @@ const AssistantIA = () => {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://chat.botia.ai/assets/chat-widget.css">
-<style>body{margin:0;padding:0;min-height:600px;}</style>
+<style>body{margin:0;padding:0;min-height:600px;}@media(max-width:480px){#botia-chat-widget,#botia-chat-button,.botia-chat-widget,.botia-chat-button,[class*="chat-widget"],[class*="chat-button"]{right:8px!important;left:auto!important;max-width:calc(100vw - 16px)!important;}}</style>
 </head><body>
 <script>var CHATBOT_ID="cmfr33w6d005zqdw90kiclx6w";</script>
 <script src="https://chat.botia.ai/assets/chat-widget.js"></script>
