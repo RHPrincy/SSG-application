@@ -225,7 +225,19 @@ const SupportIA = () => {
             </div>
             <div className="relative" style={{ minHeight: 720 }}>
               <iframe
-                src="https://chat.botia.ai/chatbot-iframe/cmfr33w6d005zqdw90kiclx6w"
+                srcDoc={`<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://chat.botia.ai/assets/chat-widget.css">
+  <style>body{margin:0;padding:0;background:#fff;min-height:100vh;}</style>
+</head>
+<body>
+  <script>var CHATBOT_ID="cmfr33w6d005zqdw90kiclx6w";</script>
+  <script src="https://chat.botia.ai/assets/chat-widget.js"></script>
+</body>
+</html>`}
                 style={{ width: "100%", height: 720, border: "none" }}
                 title="SupportIA Demo Chatbot"
                 allow="microphone"
