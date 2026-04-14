@@ -225,21 +225,23 @@ const SupportIA = () => {
             </div>
             <div className="p-8 md:p-10">
               <h3 className="text-xl font-bold text-gray-900 mb-4">
-                Un agent conversationnel conçu comme une réception digitale de l'hôtel Libertalia
+                Un agent conversationnel conçu comme un conseiller beauté digital pour Luminéa Beauty
               </h3>
               <p className="text-gray-600 leading-relaxed mb-6">
-                Pensé comme une extension naturelle de l'accueil, l'agent conversationnel incarne une réception digitale accessible 24h/24 et 7j/7.
+                Pensé comme une extension naturelle du service client, l'agent conversationnel incarne un conseiller digital disponible 24h/24 et 7j/7, capable d'accompagner chaque cliente tout au long de son parcours, de la découverte jusqu'au service après-vente.
               </p>
               <p className="text-gray-700 font-medium mb-3">Il permet de :</p>
               <ul className="space-y-3 text-gray-600 text-sm leading-relaxed mb-8">
-                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>répondre instantanément aux questions fréquentes (horaires, services, accès, équipements, conditions de séjour)</li>
-                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>orienter les clients vers la réservation de chambres ou de prestations</li>
-                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>offrir une première interaction fluide et rassurante, à l'image de l'accueil sur place</li>
-                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>qualifier les demandes spécifiques pour mieux préparer le séjour</li>
-                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>réduire significativement les appels et sollicitations répétitives</li>
+                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>répondre instantanément aux questions les plus fréquentes (commandes, livraison, retours, paiements)</li>
+                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>fournir un suivi en temps réel des commandes et rassurer les clientes à chaque étape</li>
+                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>orienter les utilisatrices vers les produits adaptés à leurs besoins (type de peau, problématiques beauté)</li>
+                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>gérer efficacement les demandes courantes du service après-vente (retours, produits endommagés, erreurs de commande)</li>
+                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>transférer intelligemment vers un conseiller humain lorsque la situation le nécessite</li>
+                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>instaurer une relation de confiance dès le premier échange grâce à une réponse rapide, claire et personnalisée</li>
+                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>réduire significativement le volume de sollicitations traitées manuellement par les équipes</li>
               </ul>
               <p className="text-gray-600 leading-relaxed mb-8">
-                En automatisant ce premier niveau d'interaction, les équipes peuvent se concentrer pleinement sur l'essentiel : offrir une expérience d'accueil fluide, humaine et qualitative sur place.
+                En automatisant ce premier niveau d'interaction, les équipes peuvent se concentrer sur des demandes à plus forte valeur ajoutée, tout en offrant une expérience client fluide, réactive et qualitative à grande échelle.
               </p>
               <div className="border-t border-gray-200 pt-6">
                 <p className="text-sm font-medium text-gray-700 mb-4">💬 Testez l'assistant en direct :</p>
