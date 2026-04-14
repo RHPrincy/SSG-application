@@ -28,6 +28,7 @@ const useScrollReveal = () => {
 
 const UseCases = () => {
   const ref1 = useScrollReveal();
+  const refAssistant = useScrollReveal();
   const ref2 = useScrollReveal();
   const ref3 = useScrollReveal();
   const ref4 = useScrollReveal();
@@ -95,6 +96,60 @@ const UseCases = () => {
               <div className="flex justify-end">
                 <div className="gradient-blue rounded-lg rounded-tr-none px-4 py-2 max-w-[80%] text-primary-foreground">
                   Je transfère votre demande à un conseiller. Temps d'attente : ~2 min ⏱️
+                </div>
+              </div>
+            </div>
+            <div className="flex gap-2 pt-2 border-t border-navy-light">
+              <div className="flex-1 bg-navy-light rounded-lg px-3 py-2 text-gray-600 text-xs">Écrivez votre message…</div>
+              <div className="w-8 h-8 rounded-lg gradient-blue flex items-center justify-center">
+                <Send size={14} className="text-primary-foreground" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Case — Assistant IA Luminéa Beauty */}
+        <div ref={refAssistant} className="opacity-0 translate-y-8 transition-all duration-700 ease-out delay-75 rounded-2xl border border-navy-light bg-navy-light/30 p-8 md:p-10 grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <div className="w-12 h-12 rounded-xl bg-blue/10 flex items-center justify-center mb-5">
+              <Bot size={22} className="text-blue" />
+            </div>
+            <h2 className="text-2xl font-bold text-primary-foreground mb-3">Assistant IA — Conseiller Beauté Digital</h2>
+            <p className="text-gray-400 leading-relaxed mb-6">
+              Un agent conversationnel disponible 24/7 qui accompagne chaque cliente : suivi de commande, conseil produit personnalisé, gestion SAV et transfert intelligent vers un humain.
+            </p>
+            <Link to="/assistant-ia" className="inline-flex items-center gap-1 text-sm font-medium text-blue hover:gap-2 transition-all">
+              Tester la démo <ArrowRight size={14} />
+            </Link>
+          </div>
+          {/* Mock Beauty Advisor Chat */}
+          <div className="rounded-xl border border-navy-light bg-navy p-4 space-y-3 text-sm">
+            <div className="flex items-center justify-between border-b border-navy-light pb-3">
+              <div className="flex items-center gap-2">
+                <div className="w-2 h-2 rounded-full bg-green-400" />
+                <span className="text-gray-400 text-xs">Luminéa Beauty · Conseiller digital</span>
+              </div>
+              <span className="text-xs text-gray-600">en ligne</span>
+            </div>
+            <div className="space-y-3 py-2">
+              <div className="flex justify-start">
+                <div className="bg-navy-light rounded-lg rounded-tl-none px-4 py-2 max-w-[80%] text-gray-400">
+                  Bonjour, ma commande #LB-3892 est en retard, pouvez-vous m'aider ?
+                </div>
+              </div>
+              <div className="flex justify-end">
+                <div className="gradient-blue rounded-lg rounded-tr-none px-4 py-2 max-w-[80%] text-primary-foreground">
+                  Votre commande est en transit, livraison prévue demain avant 14h. Je vous envoie le suivi par email 📦
+                </div>
+              </div>
+              <div className="flex justify-start">
+                <div className="bg-navy-light rounded-lg rounded-tl-none px-4 py-2 max-w-[80%] text-gray-400">
+                  Merci ! Et quel sérum pour peau sensible ?
+                </div>
+              </div>
+              <div className="flex justify-end">
+                <div className="gradient-blue rounded-lg rounded-tr-none px-4 py-2 max-w-[80%] text-primary-foreground">
+                  Je vous recommande le Sérum Apaisant Rose — parfait pour les peaux réactives ✨
                 </div>
               </div>
             </div>
