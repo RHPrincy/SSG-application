@@ -82,21 +82,21 @@ const SupportIA = () => {
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5 }}
-        className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100"
+        className="fixed top-0 left-0 right-0 z-50 bg-[#0f172a]/95 backdrop-blur-md border-b border-white/10"
       >
         <div className="container flex items-center justify-between h-16">
           <a href="#" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-teal-400 flex items-center justify-center">
               <Headphones className="text-white" size={18} />
             </div>
-            <span className="text-lg font-bold text-gray-900 tracking-tight">
-              Support<span className="text-blue-600">IA</span>
+            <span className="text-lg font-bold text-white tracking-tight">
+              Support<span className="text-blue-400">IA</span>
             </span>
-            <span className="hidden sm:inline text-xs text-gray-400 ml-1 border-l border-gray-200 pl-2">by Mak.Agency</span>
+            <span className="hidden sm:inline text-xs text-gray-400 ml-1 border-l border-white/20 pl-2">by Mak.Agency</span>
           </a>
           <div className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
-              <a key={item.label} href={item.href} className="text-sm text-gray-500 hover:text-gray-900 transition-colors">
+              <a key={item.label} href={item.href} className="text-sm text-gray-400 hover:text-white transition-colors">
                 {item.label}
               </a>
             ))}
@@ -107,17 +107,17 @@ const SupportIA = () => {
         </div>
       </motion.nav>
 
-      {/* Hero */}
-      <section className="pt-28 pb-20 md:pt-36 md:pb-28 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-blue-50 blur-[100px] -translate-y-1/2 translate-x-1/3" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-teal-50 blur-[80px] translate-y-1/2 -translate-x-1/3" />
+      {/* Hero – Dark mode */}
+      <section className="pt-28 pb-20 md:pt-36 md:pb-28 relative overflow-hidden bg-[#0f172a]">
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-blue-600/10 blur-[120px] -translate-y-1/2 translate-x-1/3" />
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-teal-500/10 blur-[100px] translate-y-1/2 -translate-x-1/3" />
 
         <div className="container relative max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 text-blue-700 text-sm font-medium mb-8"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-blue-300 text-sm font-medium mb-8 border border-white/10"
           >
             <Bot size={16} />
             Assistant Support Client IA
@@ -127,19 +127,19 @@ const SupportIA = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.35 }}
-            className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 leading-[1.1] mb-6 tracking-tight"
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-[1.1] mb-6 tracking-tight"
           >
             L'assistant support client IA qui répond{" "}
-            <span className="bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent">24/7</span>{" "}
+            <span className="bg-gradient-to-r from-blue-400 to-teal-400 bg-clip-text text-transparent">24/7</span>{" "}
             et réduit vos tickets de{" "}
-            <span className="bg-gradient-to-r from-teal-500 to-blue-600 bg-clip-text text-transparent">70%</span>
+            <span className="bg-gradient-to-r from-teal-400 to-blue-400 bg-clip-text text-transparent">70%</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.5 }}
-            className="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto mb-10 leading-relaxed"
+            className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed"
           >
             Il connaît votre base de connaissances, répond instantanément et crée un ticket uniquement quand c'est nécessaire.
           </motion.p>
@@ -153,7 +153,7 @@ const SupportIA = () => {
             <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white text-base px-8 py-6 rounded-xl shadow-lg shadow-blue-600/20 hover:shadow-xl hover:shadow-blue-600/30 transition-all" asChild>
               <a href="#demo">Tester la démo en direct <ArrowRight size={18} className="ml-1" /></a>
             </Button>
-            <Button size="lg" variant="outline" className="text-base px-8 py-6 rounded-xl border-gray-200 text-gray-600 hover:bg-gray-50" asChild>
+            <Button size="lg" variant="outline" className="text-base px-8 py-6 rounded-xl border-white/20 text-gray-300 hover:bg-white/10 hover:text-white" asChild>
               <a href="#workflow">Comment ça marche</a>
             </Button>
           </motion.div>
@@ -174,8 +174,8 @@ const SupportIA = () => {
                 variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 0.8 } } }}
                 className="text-center"
               >
-                <div className="text-2xl md:text-3xl font-bold text-gray-900">{stat.value}</div>
-                <div className="text-xs md:text-sm text-gray-400 mt-1">{stat.label}</div>
+                <div className="text-2xl md:text-3xl font-bold text-white">{stat.value}</div>
+                <div className="text-xs md:text-sm text-gray-500 mt-1">{stat.label}</div>
               </motion.div>
             ))}
           </motion.div>
