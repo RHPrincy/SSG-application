@@ -47,6 +47,7 @@ const App = () => (
             <Route path="/audit-ia" element={<AuditIA />} />
             <Route path="/unsubscribe" element={<Unsubscribe />} />
             <Route path="/support-ia" element={<SupportIA />} />
+            <Route path="/assistant-ia" element={<AssistantIA />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
