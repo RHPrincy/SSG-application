@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Send, Loader2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Le nom est requis").max(100, "100 caractères maximum"),
@@ -33,14 +34,37 @@ const ContactForm = () => {
 
   const onSubmit = async (data: ContactFormData) => {
     setSending(true);
-    // Simulate sending delay
-    await new Promise((resolve) => setTimeout(resolve, 1200));
-    setSending(false);
-    toast({
-      title: "Message envoyé ✓",
-      description: `Merci ${data.name}, nous vous répondrons sous 24h.`,
-    });
-    reset();
+    try {
+      const id = crypto.randomUUID();
+      const { error } = await supabase.functions.invoke('send-transactional-email', {
+        body: {
+          templateName: 'contact-notification',
+          recipientEmail: data.email,
+          idempotencyKey: `contact-${id}`,
+          templateData: {
+            name: data.name,
+            email: data.email,
+            company: data.company || '',
+            message: data.message,
+          },
+        },
+      });
+      if (error) throw error;
+      toast({
+        title: "Message envoyé ✓",
+        description: `Merci ${data.name}, nous vous répondrons sous 24h.`,
+      });
+      reset();
+    } catch (err) {
+      console.error('Contact form error:', err);
+      toast({
+        title: "Erreur",
+        description: "Une erreur est survenue. Veuillez réessayer.",
+        variant: "destructive",
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
