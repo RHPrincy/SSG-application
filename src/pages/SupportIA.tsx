@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { Button } from "@/components/ui/button";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import {
@@ -76,34 +76,6 @@ const testimonials = [
 ];
 
 const SupportIA = () => {
-  const chatRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const container = chatRef.current;
-    if (!container) return;
-
-    // Set chatbot ID globally
-    (window as any).CHATBOT_ID = "cmfr33w6d005zqdw90kiclx6w";
-
-    // Load CSS
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = "https://chat.botia.ai/assets/chat-widget.css";
-    document.head.appendChild(link);
-
-    // Load JS
-    const script = document.createElement("script");
-    script.src = "https://chat.botia.ai/assets/chat-widget.js";
-    script.async = true;
-    container.appendChild(script);
-
-    return () => {
-      link.remove();
-      script.remove();
-      delete (window as any).CHATBOT_ID;
-    };
-  }, []);
-
   return (
     <div className="min-h-screen bg-white">
       {/* Navbar */}
@@ -252,7 +224,14 @@ const SupportIA = () => {
                 <span className="text-white/80 text-xs">En ligne</span>
               </div>
             </div>
-            <div ref={chatRef} className="relative" style={{ minHeight: 720 }} />
+            <div className="relative" style={{ minHeight: 720 }}>
+              <iframe
+                src="https://www.botia.ai/chatbot-iframe/cmfr33w6d005zqdw90kiclx6w"
+                style={{ width: "100%", height: 720, border: "none" }}
+                title="SupportIA Demo Chatbot"
+                allow="microphone"
+              />
+            </div>
           </motion.div>
         </div>
       </section>
