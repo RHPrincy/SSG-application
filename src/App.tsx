@@ -19,6 +19,7 @@ import ServiceAuditIA from "./pages/ServiceAuditIA.tsx";
 import ExempleAuditPME from "./pages/ExempleAuditPME.tsx";
 import Unsubscribe from "./pages/Unsubscribe.tsx";
 import SupportIA from "./pages/SupportIA.tsx";
+import AssistantIA from "./pages/AssistantIA.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
