@@ -232,11 +232,11 @@ const SupportIA = () => {
               </p>
               <p className="text-gray-700 font-medium mb-3">Il permet de :</p>
               <ul className="space-y-3 text-gray-600 text-sm leading-relaxed mb-8">
-                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>répondre instantanément aux questions les plus fréquentes (horaires, tarifs, accès, privatisation)</li>
-                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>orienter les utilisatrices vers la réservation en toute simplicité</li>
-                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>instaurer un climat de confiance dès le premier échange</li>
-                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>qualifier et filtrer certaines demandes, notamment dans le cadre d'un espace 100 % féminin</li>
-                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>alléger significativement le volume d'appels entrants</li>
+                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>répondre instantanément aux questions fréquentes (horaires, services, accès, équipements, conditions de séjour)</li>
+                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>orienter les clients vers la réservation de chambres ou de prestations</li>
+                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>offrir une première interaction fluide et rassurante, à l'image de l'accueil sur place</li>
+                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>qualifier les demandes spécifiques pour mieux préparer le séjour</li>
+                <li className="flex items-start gap-2"><span className="text-blue-500 mt-0.5">•</span>réduire significativement les appels et sollicitations répétitives</li>
               </ul>
               <p className="text-gray-600 leading-relaxed mb-8">
                 En automatisant ce premier niveau d'interaction, les équipes peuvent se concentrer pleinement sur l'essentiel : offrir une expérience d'accueil fluide, humaine et qualitative sur place.
