@@ -223,25 +223,39 @@ const SupportIA = () => {
                 <span className="text-white/80 text-xs">En ligne</span>
               </div>
             </div>
-            <div className="relative" style={{ minHeight: 720 }}>
-              <iframe
-                srcDoc={`<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://chat.botia.ai/assets/chat-widget.css">
-  <style>body{margin:0;padding:0;background:#fff;min-height:100vh;}</style>
-</head>
-<body>
-  <script>var CHATBOT_ID="cmfr33w6d005zqdw90kiclx6w";</script>
-  <script src="https://chat.botia.ai/assets/chat-widget.js"></script>
-</body>
-</html>`}
-                style={{ width: "100%", height: 720, border: "none" }}
-                title="SupportIA Demo Chatbot"
-                allow="microphone"
-              />
+            <div className="p-8 md:p-10">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">
+                Un agent conversationnel conçu comme une réception digitale de l'hôtel Libertalia
+              </h3>
+              <p className="text-gray-600 leading-relaxed mb-6">
+                Pensé comme une extension naturelle de l'accueil, l'agent conversationnel incarne une réception digitale accessible 24h/24 et 7j/7.
+              </p>
+              <p className="text-gray-700 font-medium mb-3">Il permet de :</p>
+              <ul className="space-y-3 text-gray-600 text-sm leading-relaxed mb-8">
+                <li className="flex items-start gap-2">
+                  <span className="text-blue-500 mt-0.5">•</span>
+                  répondre instantanément aux questions les plus fréquentes (horaires, tarifs, accès, privatisation)
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-blue-500 mt-0.5">•</span>
+                  orienter les utilisatrices vers la réservation en toute simplicité
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-blue-500 mt-0.5">•</span>
+                  instaurer un climat de confiance dès le premier échange
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-blue-500 mt-0.5">•</span>
+                  qualifier et filtrer certaines demandes, notamment dans le cadre d'un espace 100 % féminin
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-blue-500 mt-0.5">•</span>
+                  alléger significativement le volume d'appels entrants
+                </li>
+              </ul>
+              <p className="text-gray-600 leading-relaxed">
+                En automatisant ce premier niveau d'interaction, les équipes peuvent se concentrer pleinement sur l'essentiel : offrir une expérience d'accueil fluide, humaine et qualitative sur place.
+              </p>
             </div>
           </motion.div>
         </div>
