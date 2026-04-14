@@ -45,7 +45,7 @@ const UseCases = () => {
           Voyez l'IA <span className="text-gradient">travailler en direct</span>
         </h1>
         <p className="text-lg text-gray-400 max-w-2xl mx-auto animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
-          Trois cas concrets déployés pour nos clients. Pas de powerpoints — des résultats.
+          Quatre cas concrets déployés pour nos clients. Pas de powerpoints — des résultats.
         </p>
       </div>
     </section>
