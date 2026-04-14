@@ -223,7 +223,7 @@ const SupportIA = () => {
                 <span className="text-white/80 text-xs">En ligne</span>
               </div>
             </div>
-            <div className="p-8 md:p-10">
+            <div className="p-4 sm:p-8 md:p-10">
               <h3 className="text-xl font-bold text-gray-900 mb-4">
                 Un agent conversationnel conçu comme un conseiller beauté digital pour Luminéa Beauty
               </h3>
@@ -251,7 +251,7 @@ const SupportIA = () => {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://chat.botia.ai/assets/chat-widget.css">
-<style>body{margin:0;padding:0;min-height:600px;}</style>
+<style>body{margin:0;padding:0;min-height:600px;overflow-x:hidden;}*{max-width:100vw!important;box-sizing:border-box;}[style*="position: fixed"],[style*="position:fixed"]{right:8px!important;left:auto!important;max-width:calc(100vw - 16px)!important;}</style>
 </head><body>
 <script>var CHATBOT_ID="cmnz4g98i0002yzqd7tbbdqi6";</script>
 <script src="https://chat.botia.ai/assets/chat-widget.js"></script>
