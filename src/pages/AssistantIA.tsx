@@ -34,44 +34,44 @@ const workflowSteps = [
     color: "bg-blue-100 text-blue-600",
     step: "01",
     title: "Le client pose une question",
-    desc: "Via le chat intégré sur votre site, votre app ou vos réseaux sociaux.",
+    desc: "Via le chat intégré sur le site de l'hôtel, disponible 24h/24.",
   },
   {
     icon: Brain,
     color: "bg-teal-100 text-teal-600",
     step: "02",
-    title: "L'IA consulte votre base de connaissances",
-    desc: "Elle analyse vos documents, FAQ, et procédures pour trouver la meilleure réponse.",
+    title: "L'IA consulte les informations de l'hôtel",
+    desc: "Elle analyse les données : chambres, tarifs, équipements, services et conditions de séjour.",
   },
   {
     icon: TicketCheck,
     color: "bg-amber-100 text-amber-600",
     step: "03",
-    title: "Si nécessaire, un ticket est créé",
-    desc: "Quand l'IA ne peut pas résoudre avec certitude, elle propose de créer un ticket automatiquement.",
+    title: "Orientation vers la réservation",
+    desc: "L'assistant guide le client vers la réservation de chambre ou de prestation adaptée.",
   },
   {
     icon: Mail,
     color: "bg-purple-100 text-purple-600",
     step: "04",
-    title: "Email envoyé au client et à l'équipe",
-    desc: "Le client reçoit une confirmation et votre équipe est notifiée instantanément.",
+    title: "Transfert à la réception si nécessaire",
+    desc: "Pour les demandes complexes, l'assistant transfère au réceptionniste avec tout le contexte.",
   },
 ];
 
 const advantages = [
-  { icon: BarChart3, title: "Réduction de 70% des tickets", desc: "L'IA résout la majorité des demandes courantes sans intervention humaine." },
-  { icon: Clock, title: "Disponible 24h/24, 7j/7", desc: "Vos clients obtiennent une réponse immédiate, même à 3h du matin." },
-  { icon: Headphones, title: "Ton empathique et professionnel", desc: "L'assistant adopte le ton de votre marque et fait preuve d'empathie." },
-  { icon: Globe, title: "Multi-langues natif", desc: "Répond en français, anglais, espagnol, et dans plus de 50 langues." },
-  { icon: BookOpen, title: "Connecté à votre base de connaissances", desc: "Il apprend de vos FAQ, documents et procédures internes." },
-  { icon: Shield, title: "Escalade intelligente", desc: "Crée un ticket uniquement quand c'est nécessaire, avec tout le contexte." },
+  { icon: BarChart3, title: "Réduction des appels entrants", desc: "L'IA répond aux questions fréquentes et réduit significativement les sollicitations répétitives." },
+  { icon: Clock, title: "Disponible 24h/24, 7j/7", desc: "Les clients obtiennent une réponse immédiate, même en dehors des heures de réception." },
+  { icon: Headphones, title: "Accueil chaleureux et professionnel", desc: "L'assistant reflète l'image de l'hôtel avec un ton rassurant et personnalisé." },
+  { icon: Globe, title: "Multi-langues natif", desc: "Accueille les clients internationaux en français, anglais, et plus de 50 langues." },
+  { icon: BookOpen, title: "Connaissance complète de l'hôtel", desc: "Il connaît les chambres, tarifs, équipements, restaurants et activités à proximité." },
+  { icon: Shield, title: "Qualification des demandes", desc: "Qualifie les demandes spécifiques pour mieux préparer le séjour de chaque client." },
 ];
 
 const testimonials = [
-  { name: "Sophie Laurent", role: "Directrice Support, TechFlow SaaS", quote: "Nos tickets ont baissé de 65% en 3 semaines. L'IA répond avec une précision qui impressionne même nos agents seniors.", avatar: "SL" },
-  { name: "Marc Dupont", role: "CEO, E-commerce Premium", quote: "Le chatbot gère 80% des demandes la nuit et le week-end. On a pu réduire notre astreinte sans sacrifier la qualité.", avatar: "MD" },
-  { name: "Claire Moreau", role: "Responsable CX, FinTech Plus", quote: "L'escalade intelligente est bluffante. Les tickets créés automatiquement sont mieux qualifiés que ceux de nos formulaires.", avatar: "CM" },
+  { name: "Sophie Laurent", role: "Directrice d'hôtel, Côte d'Azur", quote: "Les appels à la réception ont baissé de 60%. Les clients trouvent leurs réponses instantanément via le chat.", avatar: "SL" },
+  { name: "Marc Dupont", role: "Gérant, Boutique Hôtel Paris", quote: "L'assistant gère les demandes la nuit et le week-end. Notre équipe peut se concentrer sur l'accueil sur place.", avatar: "MD" },
+  { name: "Claire Moreau", role: "Responsable Réservations, Resort & Spa", quote: "Les clients réservent plus facilement grâce aux réponses immédiates sur les disponibilités et les prestations.", avatar: "CM" },
 ];
 
 const AssistantIA = () => {
@@ -90,9 +90,9 @@ const AssistantIA = () => {
               <Headphones className="text-white" size={18} />
             </div>
             <span className="text-lg font-bold text-white tracking-tight">
-              Support<span className="text-blue-400">IA</span>
+              Assistant<span className="text-blue-400">IA</span>
             </span>
-            <span className="hidden sm:inline text-xs text-gray-400 ml-1 border-l border-white/20 pl-2">by Mak.Agency</span>
+            <span className="hidden sm:inline text-xs text-gray-400 ml-1 border-l border-white/20 pl-2">Hôtel Libertalia</span>
           </a>
           <div className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
@@ -120,7 +120,7 @@ const AssistantIA = () => {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-blue-300 text-sm font-medium mb-8 border border-white/10"
           >
             <Bot size={16} />
-            Assistant Support Client IA
+            Assistant Conversationnel — Hôtel Libertalia
           </motion.div>
 
           <motion.h1
@@ -129,10 +129,8 @@ const AssistantIA = () => {
             transition={{ duration: 0.6, delay: 0.35 }}
             className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-[1.1] mb-6 tracking-tight"
           >
-            L'assistant support client IA qui répond{" "}
-            <span className="bg-gradient-to-r from-blue-400 to-teal-400 bg-clip-text text-transparent">24/7</span>{" "}
-            et réduit vos tickets de{" "}
-            <span className="bg-gradient-to-r from-teal-400 to-blue-400 bg-clip-text text-transparent">70%</span>
+            La réception digitale de l'hôtel Libertalia,{" "}
+            <span className="bg-gradient-to-r from-blue-400 to-teal-400 bg-clip-text text-transparent">disponible 24/7</span>
           </motion.h1>
 
           <motion.p
@@ -141,7 +139,7 @@ const AssistantIA = () => {
             transition={{ duration: 0.5, delay: 0.5 }}
             className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed"
           >
-            Il connaît votre base de connaissances, répond instantanément et crée un ticket uniquement quand c'est nécessaire.
+            Un assistant qui connaît l'hôtel, répond instantanément aux questions des clients et les oriente vers la réservation.
           </motion.p>
 
           <motion.div
@@ -165,7 +163,7 @@ const AssistantIA = () => {
             className="mt-16 grid grid-cols-3 gap-8 max-w-lg mx-auto"
           >
             {[
-              { value: "70%", label: "Tickets en moins" },
+              { value: "−60%", label: "Appels à la réception" },
               { value: "< 3s", label: "Temps de réponse" },
               { value: "24/7", label: "Disponibilité" },
             ].map((stat) => (
@@ -194,11 +192,11 @@ const AssistantIA = () => {
             className="text-center mb-12"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Essayez notre Assistant Support Client{" "}
+              Testez l'assistant de l'hôtel Libertalia{" "}
               <span className="bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent">en live</span>
             </h2>
             <p className="text-gray-500 max-w-xl mx-auto">
-              Posez une question comme le ferait un de vos clients. L'IA répond en temps réel à partir de la base de connaissances.
+              Posez une question comme le ferait un client de l'hôtel. L'IA répond en temps réel.
             </p>
           </motion.div>
 
@@ -215,8 +213,8 @@ const AssistantIA = () => {
                 <MessageSquare className="text-white" size={16} />
               </div>
               <div>
-                <div className="text-white font-semibold text-sm">SupportIA – Assistant en direct</div>
-                <div className="text-white/70 text-xs">Propulsé par l'IA • Répond en quelques secondes</div>
+                <div className="text-white font-semibold text-sm">Hôtel Libertalia – Réception digitale</div>
+                <div className="text-white/70 text-xs">Assistant IA • Répond en quelques secondes</div>
               </div>
               <div className="ml-auto flex gap-1.5">
                 <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
@@ -317,8 +315,8 @@ const AssistantIA = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Pourquoi choisir SupportIA ?</h2>
-            <p className="text-gray-500 max-w-xl mx-auto">Une solution complète pour transformer votre support client.</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Pourquoi choisir cet assistant ?</h2>
+            <p className="text-gray-500 max-w-xl mx-auto">Une solution complète pour moderniser l'accueil de votre hôtel.</p>
           </motion.div>
 
           <motion.div
