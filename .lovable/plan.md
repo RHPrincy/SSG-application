@@ -1,21 +1,15 @@
 
 
-## Plan: Replace demo chatbot with new BotIA widget script
+## Plan : Supprimer le chatbot BotIA de /assistant-ia
 
-### What changes
-Replace the current iframe (`botia.ai/chatbot-iframe/...`) in the demo section of `src/pages/SupportIA.tsx` with the new BotIA chat widget (script-based, ID `cmfr33w6d005zqdw90kiclx6w`).
+### Modification unique
 
-### Implementation
+**Fichier : `src/pages/AssistantIA.tsx`**
 
-**File: `src/pages/SupportIA.tsx`**
-- Remove the iframe element from the demo section
-- Replace it with a `div` container that loads the BotIA widget via `useEffect`:
-  - Inject the CSS link (`https://chat.botia.ai/assets/chat-widget.css`)
-  - Set `window.CHATBOT_ID = "cmfr33w6d005zqdw90kiclx6w"`
-  - Inject the script (`https://chat.botia.ai/assets/chat-widget.js`)
-- Keep the existing gradient header bar ("SupportIA – Assistant en direct") above the widget
-- Set container height to ~720px to match the provided markup
+Supprimer le bloc chatbot (lignes 242-258) qui contient :
+- Le texte "💬 Testez l'assistant en direct :"
+- L'iframe avec le `srcDoc` (CSS BotIA, script, `CHATBOT_ID="cmfr33w6d005zqdw90kiclx6w"`)
+- Le conteneur `border-t` qui entoure le tout
 
-### Technical note
-Since React doesn't execute `<script>` tags in JSX, the scripts will be loaded dynamically via a `useEffect` hook that appends them to the widget container DOM node.
+Le reste de la page (hero, description, workflow, avantages, témoignages, contact) reste intact.
 
