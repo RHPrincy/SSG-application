@@ -19,6 +19,7 @@ import ServiceAuditIA from "./pages/ServiceAuditIA.tsx";
 import ExempleAuditPME from "./pages/ExempleAuditPME.tsx";
 import Unsubscribe from "./pages/Unsubscribe.tsx";
 import SupportIA from "./pages/SupportIA.tsx";
+import SupportIA1 from "./pages/SupportIA1.tsx";
 import AssistantIA from "./pages/AssistantIA.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -47,6 +48,7 @@ const App = () => (
             <Route path="/audit-ia" element={<AuditIA />} />
             <Route path="/unsubscribe" element={<Unsubscribe />} />
             <Route path="/support-ia" element={<SupportIA />} />
+            <Route path="/support-ia-1" element={<SupportIA1 />} />
             <Route path="/assistant-ia" element={<AssistantIA />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
