@@ -256,7 +256,7 @@ const SupportIA = () => {
 <script>var CHATBOT_ID="cmnz4g98i0002yzqd7tbbdqi6";</script>
 <script src="https://chat.botia.ai/assets/chat-widget.js"></script>
 </body></html>`}
-                  style={{ width: "100%", height: 720, border: "none", borderRadius: 20, boxShadow: "0 20px 40px rgba(10,37,64,0.12)", border: "1px solid #e5e7eb" }}
+                  style={{ width: "100%", height: 720, border: "1px solid #e5e7eb", borderRadius: 20, boxShadow: "0 20px 40px rgba(10,37,64,0.12)" }}
                   sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
                   title="Assistant BotIA"
                 />
