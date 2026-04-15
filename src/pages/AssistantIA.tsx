@@ -239,24 +239,6 @@ const AssistantIA = () => {
               <p className="text-gray-600 leading-relaxed mb-8">
                 En automatisant ce premier niveau d'interaction, les équipes peuvent se concentrer pleinement sur l'essentiel : offrir une expérience d'accueil fluide, humaine et qualitative sur place.
               </p>
-              <div className="border-t border-gray-200 pt-6">
-                <p className="text-sm font-medium text-gray-700 mb-4">💬 Testez l'assistant en direct :</p>
-                <iframe
-                  srcDoc={`<!DOCTYPE html>
-<html><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://chat.botia.ai/assets/chat-widget.css">
-<style>body{margin:0;padding:0;min-height:600px;overflow-x:hidden;}*{max-width:100vw!important;box-sizing:border-box;}[style*="position: fixed"],[style*="position:fixed"]{right:8px!important;left:auto!important;max-width:calc(100vw - 16px)!important;}</style>
-</head><body>
-<script>var CHATBOT_ID="cmfr33w6d005zqdw90kiclx6w";</script>
-<script src="https://chat.botia.ai/assets/chat-widget.js"></script>
-</body></html>`}
-                  style={{ width: "100%", height: 600, border: "none", borderRadius: 12 }}
-                  sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-                  title="Assistant BotIA"
-                />
-              </div>
             </div>
           </motion.div>
         </div>
