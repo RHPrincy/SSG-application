@@ -253,7 +253,7 @@ const SupportIA1 = () => {
 <style>body{margin:0;padding:0;min-height:720px;overflow-x:hidden;background:white;}*{max-width:100vw!important;box-sizing:border-box;}[style*="position: fixed"],[style*="position:fixed"]{right:8px!important;left:auto!important;max-width:calc(100vw - 16px)!important;}</style>
 </head><body>
 <h2 style="text-align:center;margin:24px 0;font-family:system-ui,sans-serif;font-size:1.25rem;font-weight:700;color:#1e293b;">Essayez notre Assistant Support Client en direct</h2>
-<script>var CHATBOT_ID="cmnz4g98i0002yzqd7tbbdqi6";</script>
+<script>var CHATBOT_ID="cmo0f5yba000cyzqd0ah0ny8l";</script>
 <script src="https://chat.botia.ai/assets/chat-widget.js"></script>
 </body></html>`}
                   style={{ width: "100%", height: 720, border: "1px solid #e5e7eb", borderRadius: 20, boxShadow: "0 20px 40px rgba(10,37,64,0.12)" }}
