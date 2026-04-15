@@ -64,7 +64,7 @@ const UseCases = () => {
             <p className="text-gray-400 leading-relaxed mb-6">
               Un assistant beauté intelligent qui conseille les clientes sur les produits adaptés à leur peau, suit leurs commandes et escalade vers un conseiller humain si besoin.
             </p>
-            <Link to="/support-ia" className="inline-flex items-center gap-1 text-sm font-medium text-blue hover:gap-2 transition-all">
+            <Link to="/support-ia-1" className="inline-flex items-center gap-1 text-sm font-medium text-blue hover:gap-2 transition-all">
               Tester la démo <ArrowRight size={14} />
             </Link>
           </div>
