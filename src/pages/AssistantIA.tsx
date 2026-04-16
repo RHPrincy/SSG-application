@@ -241,6 +241,19 @@ const AssistantIA = () => {
               </p>
               <div className="border-t border-gray-200 pt-6">
                 <p className="text-sm font-medium text-gray-700 mb-4">💬 Testez l'assistant en direct :</p>
+                <div style={{ marginBottom: 24 }}>
+                  <p style={{ fontWeight: 600, fontSize: 15, color: '#1e293b', marginBottom: 12 }}>Quelques pistes de questions à poser</p>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <li><span style={{ fontWeight: 600, fontSize: 14, color: '#334155' }}>📅 Réservation &amp; disponibilité :</span><br/><span style={{ fontStyle: 'italic', fontSize: 14, color: '#64748b' }}>"Avez-vous des chambres disponibles du 12 au 18 août ?"</span></li>
+                    <li><span style={{ fontWeight: 600, fontSize: 14, color: '#334155' }}>🏝️ Informations sur l'hôtel :</span><br/><span style={{ fontStyle: 'italic', fontSize: 14, color: '#64748b' }}>"Où est situé l'hôtel exactement ?"</span></li>
+                    <li><span style={{ fontWeight: 600, fontSize: 14, color: '#334155' }}>🚗 Accès &amp; transport :</span><br/><span style={{ fontStyle: 'italic', fontSize: 14, color: '#64748b' }}>"Proposez-vous un transfert depuis l'aéroport ?"</span></li>
+                    <li><span style={{ fontWeight: 600, fontSize: 14, color: '#334155' }}>🧳 Services &amp; équipements :</span><br/><span style={{ fontStyle: 'italic', fontSize: 14, color: '#64748b' }}>"Y a-t-il le Wi-Fi dans les chambres ?"</span></li>
+                    <li><span style={{ fontWeight: 600, fontSize: 14, color: '#334155' }}>🌊 Activités &amp; expérience locale :</span><br/><span style={{ fontStyle: 'italic', fontSize: 14, color: '#64748b' }}>"Quelles activités peut-on faire autour de l'hôtel ?"</span></li>
+                    <li><span style={{ fontWeight: 600, fontSize: 14, color: '#334155' }}>🔁 Annulation &amp; modification :</span><br/><span style={{ fontStyle: 'italic', fontSize: 14, color: '#64748b' }}>"Quelles sont vos conditions d'annulation ?"</span></li>
+                    <li><span style={{ fontWeight: 600, fontSize: 14, color: '#334155' }}>👨‍💼 Escalade humaine :</span><br/><span style={{ fontStyle: 'italic', fontSize: 14, color: '#64748b' }}>"Je veux parler à la réception"</span></li>
+                    <li><span style={{ fontWeight: 600, fontSize: 14, color: '#334155' }}>💬 Questions sensibles / attentes clients :</span><br/><span style={{ fontStyle: 'italic', fontSize: 14, color: '#64748b' }}>"L'hôtel est-il sécurisé ?"</span></li>
+                  </ul>
+                </div>
                 <iframe
                   srcDoc={`<!DOCTYPE html>
 <html><head>
