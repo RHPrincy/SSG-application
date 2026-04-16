@@ -253,6 +253,23 @@ const SupportIA1 = () => {
 <style>body{margin:0;padding:0;min-height:720px;overflow-x:hidden;background:white;}*{max-width:100vw!important;box-sizing:border-box;}[style*="position: fixed"],[style*="position:fixed"]{right:8px!important;left:auto!important;max-width:calc(100vw - 16px)!important;}</style>
 </head><body>
 <h2 style="text-align:center;margin:24px 0;font-family:system-ui,sans-serif;font-size:1.25rem;font-weight:700;color:#1e293b;">Essayez notre Assistant Support Client en direct</h2>
+<div style="max-width:520px;margin:0 auto 24px;font-family:system-ui,sans-serif;color:#334155;font-size:0.92rem;line-height:1.7;">
+<p style="font-weight:700;margin:0 0 12px;color:#1e293b;">Quelques pistes de questions à poser</p>
+<p style="margin:0 0 2px;font-weight:600;color:#1e293b;">- Suivi de commande :</p>
+<p style="margin:0 0 10px;color:#475569;font-style:italic;">&quot;Où en est ma commande #4829 ?&quot;</p>
+<p style="margin:0 0 2px;font-weight:600;color:#1e293b;">- Modification / problème commande :</p>
+<p style="margin:0 0 10px;color:#475569;font-style:italic;">&quot;Je veux changer mon adresse de livraison&quot;</p>
+<p style="margin:0 0 2px;font-weight:600;color:#1e293b;">- Retours &amp; remboursements :</p>
+<p style="margin:0 0 10px;color:#475569;font-style:italic;">&quot;Comment retourner un produit ?&quot;</p>
+<p style="margin:0 0 2px;font-weight:600;color:#1e293b;">- Problème / réclamation :</p>
+<p style="margin:0 0 10px;color:#475569;font-style:italic;">&quot;J'ai reçu un produit cassé&quot;</p>
+<p style="margin:0 0 2px;font-weight:600;color:#1e293b;">- Recommandation produit :</p>
+<p style="margin:0 0 10px;color:#475569;font-style:italic;">&quot;J'ai la peau sèche, vous me conseillez quoi ?&quot;</p>
+<p style="margin:0 0 2px;font-weight:600;color:#1e293b;">- Escalade humaine :</p>
+<p style="margin:0 0 10px;color:#475569;font-style:italic;">&quot;Je veux parler à un conseiller&quot;</p>
+<p style="margin:0 0 2px;font-weight:600;color:#1e293b;">- Autres :</p>
+<p style="margin:0 0 0;color:#475569;font-style:italic;">&quot;Est-ce que ce produit soigne l'eczéma ?&quot;</p>
+</div>
 <script>var CHATBOT_ID="cmo0f5yba000cyzqd0ah0ny8l";</script>
 <script src="https://chat.botia.ai/assets/chat-widget.js"></script>
 </body></html>`}
