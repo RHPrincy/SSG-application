@@ -250,6 +250,7 @@ const AssistantIA = () => {
 <style>body{margin:0;padding:0;min-height:720px;overflow-x:hidden;background:white;}*{max-width:100vw!important;box-sizing:border-box;}[style*="position: fixed"],[style*="position:fixed"]{right:8px!important;left:auto!important;max-width:calc(100vw - 16px)!important;}</style>
 </head><body>
 <div style="max-width:520px;margin:24px auto;font-family:system-ui,sans-serif;color:#334155;font-size:0.92rem;line-height:1.7;">
+<p style="margin:0 0 16px;padding:10px 16px;background:#FEF3C7;border-left:4px solid #F59E0B;color:#92400E;font-weight:600;font-size:0.88rem;border-radius:4px;">⚠️ Ceci est une démonstration fictive à partir d'informations publiques</p>
 <p style="font-weight:700;margin:0 0 12px;color:#1e293b;">Quelques pistes de questions à poser</p>
 <p style="margin:0 0 2px;font-weight:600;color:#1e293b;">📅 Réservation &amp; disponibilité :</p>
 <p style="margin:0 0 10px;color:#475569;font-style:italic;">&quot;Avez-vous des chambres disponibles du 12 au 18 août ?&quot;</p>
