@@ -241,27 +241,33 @@ const AssistantIA = () => {
               </p>
               <div className="border-t border-gray-200 pt-6">
                 <p className="text-sm font-medium text-gray-700 mb-4">💬 Testez l'assistant en direct :</p>
-                <div style={{ marginBottom: 24 }}>
-                  <p style={{ fontWeight: 600, fontSize: 15, color: '#1e293b', marginBottom: 12 }}>Quelques pistes de questions à poser</p>
-                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
-                    <li><span style={{ fontWeight: 600, fontSize: 14, color: '#334155' }}>📅 Réservation &amp; disponibilité :</span><br/><span style={{ fontStyle: 'italic', fontSize: 14, color: '#64748b' }}>"Avez-vous des chambres disponibles du 12 au 18 août ?"</span></li>
-                    <li><span style={{ fontWeight: 600, fontSize: 14, color: '#334155' }}>🏝️ Informations sur l'hôtel :</span><br/><span style={{ fontStyle: 'italic', fontSize: 14, color: '#64748b' }}>"Où est situé l'hôtel exactement ?"</span></li>
-                    <li><span style={{ fontWeight: 600, fontSize: 14, color: '#334155' }}>🚗 Accès &amp; transport :</span><br/><span style={{ fontStyle: 'italic', fontSize: 14, color: '#64748b' }}>"Proposez-vous un transfert depuis l'aéroport ?"</span></li>
-                    <li><span style={{ fontWeight: 600, fontSize: 14, color: '#334155' }}>🧳 Services &amp; équipements :</span><br/><span style={{ fontStyle: 'italic', fontSize: 14, color: '#64748b' }}>"Y a-t-il le Wi-Fi dans les chambres ?"</span></li>
-                    <li><span style={{ fontWeight: 600, fontSize: 14, color: '#334155' }}>🌊 Activités &amp; expérience locale :</span><br/><span style={{ fontStyle: 'italic', fontSize: 14, color: '#64748b' }}>"Quelles activités peut-on faire autour de l'hôtel ?"</span></li>
-                    <li><span style={{ fontWeight: 600, fontSize: 14, color: '#334155' }}>🔁 Annulation &amp; modification :</span><br/><span style={{ fontStyle: 'italic', fontSize: 14, color: '#64748b' }}>"Quelles sont vos conditions d'annulation ?"</span></li>
-                    <li><span style={{ fontWeight: 600, fontSize: 14, color: '#334155' }}>👨‍💼 Escalade humaine :</span><br/><span style={{ fontStyle: 'italic', fontSize: 14, color: '#64748b' }}>"Je veux parler à la réception"</span></li>
-                    <li><span style={{ fontWeight: 600, fontSize: 14, color: '#334155' }}>💬 Questions sensibles / attentes clients :</span><br/><span style={{ fontStyle: 'italic', fontSize: 14, color: '#64748b' }}>"L'hôtel est-il sécurisé ?"</span></li>
-                  </ul>
-                </div>
                 <iframe
                   srcDoc={`<!DOCTYPE html>
 <html><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://chat.botia.ai/assets/chat-widget.css">
-<style>body{margin:0;padding:0;min-height:720px;overflow-x:hidden;}*{max-width:100vw!important;box-sizing:border-box;}[style*="position: fixed"],[style*="position:fixed"]{right:8px!important;left:auto!important;max-width:calc(100vw - 16px)!important;}</style>
+<style>body{margin:0;padding:0;min-height:720px;overflow-x:hidden;background:white;}*{max-width:100vw!important;box-sizing:border-box;}[style*="position: fixed"],[style*="position:fixed"]{right:8px!important;left:auto!important;max-width:calc(100vw - 16px)!important;}</style>
 </head><body>
+<div style="max-width:520px;margin:24px auto;font-family:system-ui,sans-serif;color:#334155;font-size:0.92rem;line-height:1.7;">
+<p style="font-weight:700;margin:0 0 12px;color:#1e293b;">Quelques pistes de questions à poser</p>
+<p style="margin:0 0 2px;font-weight:600;color:#1e293b;">📅 Réservation &amp; disponibilité :</p>
+<p style="margin:0 0 10px;color:#475569;font-style:italic;">&quot;Avez-vous des chambres disponibles du 12 au 18 août ?&quot;</p>
+<p style="margin:0 0 2px;font-weight:600;color:#1e293b;">🏝️ Informations sur l'hôtel :</p>
+<p style="margin:0 0 10px;color:#475569;font-style:italic;">&quot;Où est situé l'hôtel exactement ?&quot;</p>
+<p style="margin:0 0 2px;font-weight:600;color:#1e293b;">🚗 Accès &amp; transport :</p>
+<p style="margin:0 0 10px;color:#475569;font-style:italic;">&quot;Proposez-vous un transfert depuis l'aéroport ?&quot;</p>
+<p style="margin:0 0 2px;font-weight:600;color:#1e293b;">🧳 Services &amp; équipements :</p>
+<p style="margin:0 0 10px;color:#475569;font-style:italic;">&quot;Y a-t-il le Wi-Fi dans les chambres ?&quot;</p>
+<p style="margin:0 0 2px;font-weight:600;color:#1e293b;">🌊 Activités &amp; expérience locale :</p>
+<p style="margin:0 0 10px;color:#475569;font-style:italic;">&quot;Quelles activités peut-on faire autour de l'hôtel ?&quot;</p>
+<p style="margin:0 0 2px;font-weight:600;color:#1e293b;">🔁 Annulation &amp; modification :</p>
+<p style="margin:0 0 10px;color:#475569;font-style:italic;">&quot;Quelles sont vos conditions d'annulation ?&quot;</p>
+<p style="margin:0 0 2px;font-weight:600;color:#1e293b;">👨‍💼 Escalade humaine :</p>
+<p style="margin:0 0 10px;color:#475569;font-style:italic;">&quot;Je veux parler à la réception&quot;</p>
+<p style="margin:0 0 2px;font-weight:600;color:#1e293b;">💬 Questions sensibles / attentes clients :</p>
+<p style="margin:0 0 0;color:#475569;font-style:italic;">&quot;L'hôtel est-il sécurisé ?&quot;</p>
+</div>
 <script>var CHATBOT_ID="cmfr33w6d005zqdw90kiclx6w";</script>
 <script src="https://chat.botia.ai/assets/chat-widget.js"></script>
 </body></html>`}
