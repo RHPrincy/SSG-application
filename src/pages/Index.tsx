@@ -54,7 +54,6 @@ const Index = () => (
           .
         </p>
       </div>
-      </div>
     </section>
     
     <Footer />
