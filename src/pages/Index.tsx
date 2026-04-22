@@ -41,6 +41,18 @@ const Index = () => (
           title="Formulaire de contact"
           className="rounded-2xl bg-card shadow-card border border-border"
         />
+        <p className="text-center text-sm text-muted-foreground mt-4">
+          Si le formulaire ne s'affiche pas,{' '}
+          <a 
+            href="https://tally.so/r/ODBpAM" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-blue hover:underline"
+          >
+            cliquez ici pour y accéder directement
+          </a>
+          .
+        </p>
       </div>
     </section>
     
