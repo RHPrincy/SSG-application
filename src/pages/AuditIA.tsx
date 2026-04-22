@@ -1,9 +1,6 @@
-import { useState, useRef, useEffect } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { useRef, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Accordion,
@@ -12,8 +9,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import {
-  ArrowRight,
-  ArrowLeft,
   Sparkles,
   CheckCircle2,
   XCircle,
@@ -26,7 +21,6 @@ import {
   FileText,
   Megaphone,
   Lock,
-  Rocket,
 } from "lucide-react";
 
 /* ─── Intersection Observer animation hook ─── */
@@ -54,37 +48,6 @@ function RevealSection({ children, className = "" }: { children: React.ReactNode
     </div>
   );
 }
-
-/* ─── Multi-step form types ─── */
-interface FormData {
-  prenom: string;
-  nom: string;
-  email: string;
-  entreprise: string;
-  secteur: string;
-  taille: string;
-  outilsIA: string[];
-  niveauIA: number;
-  baseConnaissances: string;
-  tache1: string;
-  tache2: string;
-  tache3: string;
-  tempsPerdu: string;
-  deleguerIA: string;
-  departements: string[];
-  logiciels: string[];
-  critereReussite: string;
-  delaiMVP: string;
-  budget: string;
-}
-
-const initialForm: FormData = {
-  prenom: "", nom: "", email: "", entreprise: "", secteur: "", taille: "",
-  outilsIA: [], niveauIA: 3, baseConnaissances: "",
-  tache1: "", tache2: "", tache3: "", tempsPerdu: "", deleguerIA: "", departements: [],
-  logiciels: [],
-  critereReussite: "", delaiMVP: "", budget: "",
-};
 
 /* ─── SECTION: Hero ─── */
 function HeroSection() {
