@@ -1,8 +1,5 @@
 project_id = "mdqbsajasprobbfnwood"
 
-[functions.send-audit-confirmation]
-verify_jwt = false
-
 [functions.process-email-queue]
 verify_jwt = true
 
