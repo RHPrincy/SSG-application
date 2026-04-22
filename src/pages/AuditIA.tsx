@@ -1,6 +1,7 @@
-import { useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
   Accordion,
@@ -21,6 +22,7 @@ import {
   FileText,
   Megaphone,
   Lock,
+  ArrowRight,
 } from "lucide-react";
 
 /* ─── Intersection Observer animation hook ─── */
