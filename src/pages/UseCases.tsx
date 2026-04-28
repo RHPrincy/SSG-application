@@ -108,13 +108,13 @@ const UseCases = () => {
           </div>
         </div>
 
-        {/* Case — Assistant conversationnel Hôtel Libertalia */}
+        {/* Case — Assistant conversationnel Hôtel Bamboo */}
         <div ref={refAssistant} className="opacity-0 translate-y-8 transition-all duration-700 ease-out delay-75 rounded-2xl border border-navy-light bg-navy-light/30 p-8 md:p-10 grid md:grid-cols-2 gap-8 items-center">
           <div>
             <div className="w-12 h-12 rounded-xl bg-blue/10 flex items-center justify-center mb-5">
               <Bot size={22} className="text-blue" />
             </div>
-            <h2 className="text-2xl font-bold text-primary-foreground mb-3">Assistant conversationnel — Hôtel Libertalia</h2>
+            <h2 className="text-2xl font-bold text-primary-foreground mb-3">Assistant conversationnel — Hôtel Bamboo</h2>
             <p className="text-gray-400 leading-relaxed mb-6">
               Un réceptionniste digital disponible 24/7 qui accueille les clients, répond aux questions fréquentes et oriente vers la réservation en toute simplicité.
             </p>
@@ -127,7 +127,7 @@ const UseCases = () => {
             <div className="flex items-center justify-between border-b border-navy-light pb-3">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-green-400" />
-                <span className="text-gray-400 text-xs">Hôtel Libertalia · Réception</span>
+                <span className="text-gray-400 text-xs">Hôtel Bamboo · Réception</span>
               </div>
               <span className="text-xs text-gray-600">en ligne</span>
             </div>

@@ -92,7 +92,7 @@ const AssistantIA = () => {
             <span className="text-lg font-bold text-white tracking-tight">
               Assistant<span className="text-blue-400">IA</span>
             </span>
-            <span className="hidden sm:inline text-xs text-gray-400 ml-1 border-l border-white/20 pl-2">Hôtel Libertalia</span>
+            <span className="hidden sm:inline text-xs text-gray-400 ml-1 border-l border-white/20 pl-2">Hôtel Bamboo</span>
           </a>
           <div className="hidden md:flex items-center gap-8">
             {navItems.map((item) => (
@@ -120,7 +120,7 @@ const AssistantIA = () => {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-blue-300 text-sm font-medium mb-8 border border-white/10"
           >
             <Bot size={16} />
-            Assistant Conversationnel — Hôtel Libertalia
+            Assistant Conversationnel — Hôtel Bamboo
           </motion.div>
 
           <motion.h1
@@ -129,7 +129,7 @@ const AssistantIA = () => {
             transition={{ duration: 0.6, delay: 0.35 }}
             className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-[1.1] mb-6 tracking-tight"
           >
-            La réception digitale de l'hôtel Libertalia,{" "}
+            La réception digitale de l'hôtel Bamboo,{" "}
             <span className="bg-gradient-to-r from-blue-400 to-teal-400 bg-clip-text text-transparent">disponible 24/7</span>
           </motion.h1>
 
@@ -192,7 +192,7 @@ const AssistantIA = () => {
             className="text-center mb-12"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Testez l'assistant de l'hôtel Libertalia{" "}
+              Testez l'assistant de l'hôtel Bamboo{" "}
               <span className="bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent">en live</span>
             </h2>
             <p className="text-gray-500 max-w-xl mx-auto">
@@ -213,7 +213,7 @@ const AssistantIA = () => {
                 <MessageSquare className="text-white" size={16} />
               </div>
               <div>
-                <div className="text-white font-semibold text-sm">Hôtel Libertalia – Réception digitale</div>
+                <div className="text-white font-semibold text-sm">Hôtel Bamboo – Réception digitale</div>
                 <div className="text-white/70 text-xs">Assistant IA • Répond en quelques secondes</div>
               </div>
               <div className="ml-auto flex gap-1.5">
@@ -223,7 +223,7 @@ const AssistantIA = () => {
             </div>
             <div className="p-4 sm:p-8 md:p-10">
               <h3 className="text-xl font-bold text-gray-900 mb-4">
-                Un agent conversationnel conçu comme une réception digitale de l'hôtel Libertalia
+                Un agent conversationnel conçu comme une réception digitale de l'hôtel Bamboo
               </h3>
               <p className="text-gray-600 leading-relaxed mb-6">
                 Pensé comme une extension naturelle de l'accueil, l'agent conversationnel incarne une réception digitale accessible 24h/24 et 7j/7.
