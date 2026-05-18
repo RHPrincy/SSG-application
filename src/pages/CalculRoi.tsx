@@ -693,4 +693,86 @@ const BulletItem = ({ children }: { children: React.ReactNode }) => (
   </li>
 );
 
+type BeforeAfterRow = {
+  label: string;
+  value: string;
+  ratio: number;
+  highlight?: boolean;
+};
+
+const BeforeAfterCard = ({
+  variant,
+  title,
+  subtitle,
+  badge,
+  rows,
+}: {
+  variant: "before" | "after";
+  title: string;
+  subtitle: string;
+  badge?: string;
+  rows: BeforeAfterRow[];
+}) => {
+  const isAfter = variant === "after";
+  return (
+    <div
+      className={`relative rounded-2xl p-6 md:p-7 border transition-all duration-300 ${
+        isAfter
+          ? "bg-gradient-to-br from-blue to-blue/80 text-primary-foreground border-blue shadow-lg shadow-blue/20"
+          : "bg-card text-foreground border-border shadow-card"
+      }`}
+    >
+      {badge && (
+        <div className="absolute -top-3 right-5 bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+          {badge}
+        </div>
+      )}
+      <div className="mb-5">
+        <h3 className={`text-lg font-bold ${isAfter ? "text-white" : "text-foreground"}`}>
+          {title}
+        </h3>
+        <p className={`text-sm mt-1 ${isAfter ? "text-white/80" : "text-muted-foreground"}`}>
+          {subtitle}
+        </p>
+      </div>
+      <ul className="space-y-4">
+        {rows.map((row) => {
+          const pct = Math.max(0, Math.min(100, Math.round(row.ratio * 100)));
+          const barBg = isAfter ? "bg-white/15" : "bg-muted";
+          const barFg = isAfter
+            ? row.highlight
+              ? "bg-emerald-300"
+              : "bg-white/70"
+            : "bg-foreground/40";
+          const valueColor = isAfter
+            ? row.highlight
+              ? "text-emerald-300"
+              : "text-white"
+            : "text-foreground";
+          const labelColor = isAfter ? "text-white/80" : "text-muted-foreground";
+          return (
+            <li key={row.label}>
+              <div className="flex items-baseline justify-between gap-3 mb-1.5">
+                <span className={`text-sm ${labelColor}`}>{row.label}</span>
+                <span
+                  className={`font-bold tabular-nums whitespace-nowrap ${valueColor}`}
+                  key={row.value}
+                >
+                  {row.value}
+                </span>
+              </div>
+              <div className={`h-1.5 w-full rounded-full overflow-hidden ${barBg}`}>
+                <div
+                  className={`h-full rounded-full transition-all duration-500 ${barFg}`}
+                  style={{ width: `${pct}%` }}
+                />
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+};
+
 export default CalculRoi;
