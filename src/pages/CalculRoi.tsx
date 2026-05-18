@@ -96,6 +96,16 @@ const CalculRoi = () => {
     }
   };
 
+  const generateQr = async () => {
+    try {
+      const url = await QRCode.toDataURL(window.location.href, { width: 200, margin: 2 });
+      setQrDataUrl(url);
+      setShowQr(true);
+    } catch {
+      // fallback silencieux
+    }
+  };
+
   const results = useMemo(() => {
     const totalHoursYear = employees * hours * 52;
     const automatedHours = totalHoursYear * (automation / 100);
