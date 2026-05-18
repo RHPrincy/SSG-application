@@ -126,6 +126,10 @@ const CalculRoi = () => {
       1,
       Math.round((PROJECT_COST / grossSavings) * 12)
     );
+    const currentCost = totalHoursYear * hourlyCost;
+    const newHours = totalHoursYear - automatedHours;
+    const newCost = newHours * hourlyCost;
+    const reductionPct = automation;
     return {
       totalHoursYear,
       automatedHours,
@@ -133,6 +137,10 @@ const CalculRoi = () => {
       monthlySavings,
       roi,
       paybackMonths,
+      currentCost,
+      newHours,
+      newCost,
+      reductionPct,
     };
   }, [employees, hours, hourlyCost, automation]);
 
