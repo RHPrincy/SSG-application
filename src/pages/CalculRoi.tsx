@@ -257,6 +257,16 @@ const CalculRoi = () => {
                 </div>
 
                 <Button
+                  variant="outline"
+                  size="lg"
+                  className="w-full text-base border-border hover:bg-accent"
+                  onClick={handleShare}
+                >
+                  {copied ? <Check size={18} className="text-emerald-500" /> : <Link size={18} />}
+                  {copied ? "Lien copié !" : "Partager ce calcul"}
+                </Button>
+
+                <Button
                   size="lg"
                   className="w-full text-base shadow-lg"
                   asChild
