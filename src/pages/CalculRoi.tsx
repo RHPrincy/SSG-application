@@ -50,7 +50,7 @@ const fmtNum = (n: number) =>
   );
 
 const ROI_MULTIPLIER = 5.2; // moyenne constatée entre 3x et 8x
-const PROJECT_COST = 12000; // coût moyen d'un déploiement Lovable accompagné
+const PROJECT_COST = 12000; // coût moyen d'un projet IA accompagné
 
 const CalculRoi = () => {
   const [employees, setEmployees] = useState(10);
@@ -132,7 +132,7 @@ const CalculRoi = () => {
         <title>Calculateur de ROI | Mak.Agency</title>
         <meta
           name="description"
-          content="Estimez en quelques clics les économies et le retour sur investissement de vos automatisations IA et de vos applications internes développées avec Lovable."
+          content="Estimez en quelques clics les économies et le retour sur investissement de vos automatisations IA et de vos applications internes développées avec l'IA générative."
         />
         <link rel="canonical" href="https://www.mak.agency/calcul-roi" />
       </Helmet>
@@ -152,12 +152,13 @@ const CalculRoi = () => {
               </Badge>
               <h1 className="text-4xl md:text-6xl font-bold text-primary-foreground mb-6 tracking-tight">
                 Calculateur de ROI{" "}
-                <span className="text-blue">Lovable</span>
+                <span className="text-blue">IA</span>
               </h1>
               <p className="text-lg md:text-xl text-gray-300 leading-relaxed">
                 Estimez en quelques clics les économies et le retour sur
                 investissement que votre équipe peut réaliser en créant des
-                applications et outils internes avec Lovable.
+                applications et outils internes avec l'IA générative et
+                Mak.Agency.
               </p>
             </div>
           </ScrollReveal>
@@ -224,8 +225,8 @@ const CalculRoi = () => {
 
                       <SliderField
                         icon={Zap}
-                        label="Pourcentage de tâches automatisables avec Lovable"
-                        tooltip="Part des tâches actuelles qui peuvent être remplacées ou accélérées par des apps créées avec Lovable."
+                        label="Pourcentage de tâches automatisables avec l'IA"
+                        tooltip="Part des tâches actuelles qui peuvent être remplacées ou accélérées par des apps créées avec l'IA générative."
                         value={automation}
                         min={30}
                         max={90}
@@ -332,8 +333,8 @@ const CalculRoi = () => {
               Comment ces chiffres sont calculés
             </h2>
             <p className="text-center text-muted-foreground mb-10">
-              Basé sur des observations réelles d'équipes utilisant Lovable et
-              accompagnées par Mak.Agency.
+              Basé sur des observations réelles d'équipes accompagnées par
+              Mak.Agency.
             </p>
           </ScrollReveal>
 
@@ -383,7 +384,7 @@ const CalculRoi = () => {
               <AccordionContent className="text-muted-foreground space-y-3 pt-2">
                 <p>
                   Les ordres de grandeur s'appuient sur les observations
-                  faites chez nos clients qui utilisent Lovable pour bâtir
+                  faites chez nos clients qui utilisent notre approche IA pour bâtir
                   leurs apps internes et automatisations IA :
                 </p>
                 <ul className="space-y-2 pl-1">
@@ -397,7 +398,7 @@ const CalculRoi = () => {
                     accélérées.
                   </BulletItem>
                   <BulletItem>
-                    Le coût moyen d'un déploiement Lovable accompagné par
+                    Le coût moyen d'un projet IA accompagné par
                     Mak.Agency est intégré dans le calcul du temps de retour
                     (≈ {fmtEur(PROJECT_COST)}).
                   </BulletItem>
