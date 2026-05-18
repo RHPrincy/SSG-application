@@ -96,15 +96,15 @@ const CalculRoi = () => {
     }
   };
 
-  const generateQr = async () => {
-    try {
-      const url = await QRCode.toDataURL(window.location.href, { width: 200, margin: 2 });
-      setQrDataUrl(url);
-      setShowQr(true);
-    } catch {
-      // fallback silencieux
-    }
-  };
+  // Génère / régénère le QR code automatiquement quand il est visible
+  useEffect(() => {
+    if (!showQr) return;
+    let cancelled = false;
+    QRCode.toDataURL(window.location.href, { width: 200, margin: 2 })
+      .then((url) => { if (!cancelled) setQrDataUrl(url); })
+      .catch(() => { /* fallback silencieux */ });
+    return () => { cancelled = true; };
+  }, [employees, hours, hourlyCost, automation, showQr]);
 
   const results = useMemo(() => {
     const totalHoursYear = employees * hours * 52;
