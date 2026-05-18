@@ -315,6 +315,21 @@ const UseCases = () => {
       </div>
     </section>
 
+    {/* Liens discrets démos internes */}
+    <section className="py-8 bg-navy border-t border-navy-light">
+      <div className="container max-w-6xl flex flex-wrap gap-x-6 gap-y-2 justify-center">
+        <a href="http://69.62.108.121:3000/" className="text-xs text-gray-500 hover:text-gray-400 transition-colors">
+          Tri Email :
+        </a>
+        <a href="http://69.62.108.121:3001/" className="text-xs text-gray-500 hover:text-gray-400 transition-colors">
+          RH , traitement CV :
+        </a>
+        <a href="http://69.62.108.121:3002/" className="text-xs text-gray-500 hover:text-gray-400 transition-colors">
+          Traitement Facture :
+        </a>
+      </div>
+    </section>
+
     <Footer />
   </div>
   );
