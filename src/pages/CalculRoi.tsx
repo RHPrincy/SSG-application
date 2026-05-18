@@ -53,10 +53,10 @@ const ROI_MULTIPLIER = 5.2; // moyenne constatée entre 3x et 8x
 const PROJECT_COST = 12000; // coût moyen d'un projet IA accompagné
 
 const CalculRoi = () => {
-  const [employees, setEmployees] = useState(10);
-  const [hours, setHours] = useState(15);
-  const [hourlyCost, setHourlyCost] = useState(65);
-  const [automation, setAutomation] = useState(70);
+  const [employees, setEmployees] = useState(5);
+  const [hours, setHours] = useState(10);
+  const [hourlyCost, setHourlyCost] = useState(25);
+  const [automation, setAutomation] = useState(45);
   const [copied, setCopied] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
@@ -68,19 +68,19 @@ const CalculRoi = () => {
     const pHours = params.get("h");
     const pCost = params.get("c");
     const pAuto = params.get("a");
-    if (pEmp) setEmployees(Math.max(1, Math.min(100, parseInt(pEmp, 10) || 10)));
-    if (pHours) setHours(Math.max(5, Math.min(40, parseInt(pHours, 10) || 15)));
-    if (pCost) setHourlyCost(Math.max(15, Math.min(150, parseInt(pCost, 10) || 65)));
-    if (pAuto) setAutomation(Math.max(30, Math.min(90, parseInt(pAuto, 10) || 70)));
+    if (pEmp) setEmployees(Math.max(1, Math.min(100, parseInt(pEmp, 10) || 5)));
+    if (pHours) setHours(Math.max(5, Math.min(40, parseInt(pHours, 10) || 10)));
+    if (pCost) setHourlyCost(Math.max(15, Math.min(150, parseInt(pCost, 10) || 25)));
+    if (pAuto) setAutomation(Math.max(30, Math.min(90, parseInt(pAuto, 10) || 45)));
   }, []);
 
   // Met à jour l'URL quand les valeurs changent
   useEffect(() => {
     const params = new URLSearchParams();
-    if (employees !== 10) params.set("e", String(employees));
-    if (hours !== 15) params.set("h", String(hours));
-    if (hourlyCost !== 65) params.set("c", String(hourlyCost));
-    if (automation !== 70) params.set("a", String(automation));
+    if (employees !== 5) params.set("e", String(employees));
+    if (hours !== 10) params.set("h", String(hours));
+    if (hourlyCost !== 25) params.set("c", String(hourlyCost));
+    if (automation !== 45) params.set("a", String(automation));
     const query = params.toString();
     const url = `${window.location.pathname}${query ? "?" + query : ""}`;
     window.history.replaceState({}, "", url);
