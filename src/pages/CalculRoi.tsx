@@ -215,7 +215,7 @@ const CalculRoi = () => {
                         label="Coût horaire chargé moyen"
                         tooltip="Salaire brut + charges patronales divisé par le temps de travail. En France : 50–90 €/h pour un développeur."
                         value={hourlyCost}
-                        min={30}
+                        min={15}
                         max={150}
                         step={5}
                         unit="€/h"
