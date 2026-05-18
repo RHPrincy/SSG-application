@@ -333,8 +333,8 @@ const CalculRoi = () => {
               Comment ces chiffres sont calculés
             </h2>
             <p className="text-center text-muted-foreground mb-10">
-              Basé sur des observations réelles d'équipes utilisant Lovable et
-              accompagnées par Mak.Agency.
+              Basé sur des observations réelles d'équipes accompagnées par
+              Mak.Agency.
             </p>
           </ScrollReveal>
 
@@ -384,7 +384,7 @@ const CalculRoi = () => {
               <AccordionContent className="text-muted-foreground space-y-3 pt-2">
                 <p>
                   Les ordres de grandeur s'appuient sur les observations
-                  faites chez nos clients qui utilisent Lovable pour bâtir
+                  faites chez nos clients qui utilisent notre approche IA pour bâtir
                   leurs apps internes et automatisations IA :
                 </p>
                 <ul className="space-y-2 pl-1">
@@ -398,7 +398,7 @@ const CalculRoi = () => {
                     accélérées.
                   </BulletItem>
                   <BulletItem>
-                    Le coût moyen d'un déploiement Lovable accompagné par
+                    Le coût moyen d'un projet IA accompagné par
                     Mak.Agency est intégré dans le calcul du temps de retour
                     (≈ {fmtEur(PROJECT_COST)}).
                   </BulletItem>
