@@ -280,6 +280,32 @@ const CalculRoi = () => {
                 </Button>
 
                 <Button
+                  variant="outline"
+                  size="lg"
+                  className="w-full text-base border-border hover:bg-accent"
+                  onClick={generateQr}
+                >
+                  <Link size={18} />
+                  Générer un QR code
+                </Button>
+
+                {showQr && qrDataUrl && (
+                  <div className="bg-white rounded-xl p-4 border border-border flex flex-col items-center gap-2">
+                    <img src={qrDataUrl} alt="QR code du calculateur de ROI" className="w-48 h-48" />
+                    <p className="text-xs text-muted-foreground text-center">
+                      Scannez ce QR code pour ouvrir ce calcul sur mobile
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setShowQr(false)}
+                      className="text-xs text-blue hover:underline"
+                    >
+                      Masquer le QR code
+                    </button>
+                  </div>
+                )}
+
+                <Button
                   size="lg"
                   className="w-full text-base shadow-lg"
                   asChild
