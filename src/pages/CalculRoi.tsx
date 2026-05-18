@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
+import QRCode from "qrcode";
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
