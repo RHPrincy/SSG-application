@@ -353,6 +353,82 @@ const CalculRoi = () => {
         </div>
       </section>
 
+      {/* AVANT / APRÈS IA */}
+      <section className="py-16 md:py-20 bg-background">
+        <div className="container max-w-6xl">
+          <ScrollReveal>
+            <div className="text-center mb-10">
+              <Badge className="mb-4 bg-blue/10 text-blue border border-blue/30 hover:bg-blue/15">
+                <Sparkles size={14} className="mr-1.5" /> Comparaison
+              </Badge>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
+                Avant / Après l'IA
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Visualisez l'impact concret de l'automatisation IA sur votre équipe,
+                en temps et en budget.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <BeforeAfterCard
+              variant="before"
+              title="Aujourd'hui — sans IA"
+              subtitle="Vos coûts et heures actuels"
+              rows={[
+                { label: "Heures travaillées / an", value: `${fmtNum(results.totalHoursYear)} h`, ratio: 1 },
+                { label: "Coût annuel", value: fmtEur(results.currentCost), ratio: 1 },
+                { label: "Coût mensuel", value: fmtEur(results.currentCost / 12), ratio: 1 },
+                { label: "Heures libérées / an", value: "0 h", ratio: 0 },
+              ]}
+            />
+            <BeforeAfterCard
+              variant="after"
+              title="Avec Mak.Agency — avec IA"
+              subtitle={`Réduction de ${results.reductionPct}% du temps répétitif`}
+              badge={`−${results.reductionPct}%`}
+              rows={[
+                {
+                  label: "Heures travaillées / an",
+                  value: `${fmtNum(results.newHours)} h`,
+                  ratio: results.totalHoursYear ? results.newHours / results.totalHoursYear : 0,
+                },
+                {
+                  label: "Coût annuel",
+                  value: fmtEur(results.newCost),
+                  ratio: results.currentCost ? results.newCost / results.currentCost : 0,
+                },
+                {
+                  label: "Coût mensuel",
+                  value: fmtEur(results.newCost / 12),
+                  ratio: results.currentCost ? results.newCost / results.currentCost : 0,
+                },
+                {
+                  label: "Heures libérées / an",
+                  value: `${fmtNum(results.automatedHours)} h`,
+                  ratio: 1,
+                  highlight: true,
+                },
+              ]}
+            />
+          </div>
+
+          <div className="mt-6 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-blue/10 border border-emerald-500/30 p-6 text-center">
+            <p className="text-base md:text-lg text-foreground">
+              <span className="font-bold text-emerald-600">
+                Vous économisez {fmtEur(results.grossSavings)} / an
+              </span>{" "}
+              et libérez{" "}
+              <span className="font-bold text-blue">
+                {fmtNum(results.automatedHours)} h
+              </span>{" "}
+              de temps utile pour vos équipes.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* MÉTHODOLOGIE & DÉTAIL */}
       <section className="py-16 md:py-20 bg-background">
         <div className="container max-w-4xl">
