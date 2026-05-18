@@ -12,7 +12,10 @@ const CtaSection = () => (
       <p className="text-lg text-gray-400 mb-10">
         Réservez un audit gratuit de 30 minutes et découvrez ce que l'IA peut automatiser dans votre entreprise.
       </p>
-      <div className="flex flex-col sm:flex-row gap-4 justify-center">
+      <div className="flex flex-col sm:flex-row gap-4 justify-center flex-wrap">
+        <Button variant="hero" size="lg" className="text-base" asChild>
+          <a href="https://www.mak.agency/calcul-roi"><Calculator size={18} /> Calculez votre ROI</a>
+        </Button>
         <Button variant="hero" size="lg" className="text-base" asChild>
           <a href="https://www.mak.agency/audit-ia">Audit IA gratuit <ArrowRight size={18} /></a>
         </Button>
