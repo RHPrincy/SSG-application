@@ -32,6 +32,8 @@ import {
   ArrowRight,
   CheckCircle2,
   Rocket,
+  Link,
+  Check,
 } from "lucide-react";
 
 const fmtEur = (n: number) =>
