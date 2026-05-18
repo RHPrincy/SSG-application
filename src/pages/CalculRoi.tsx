@@ -56,6 +56,42 @@ const CalculRoi = () => {
   const [hours, setHours] = useState(15);
   const [hourlyCost, setHourlyCost] = useState(65);
   const [automation, setAutomation] = useState(70);
+  const [copied, setCopied] = useState(false);
+
+  // Initialise les valeurs depuis l'URL
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const pEmp = params.get("e");
+    const pHours = params.get("h");
+    const pCost = params.get("c");
+    const pAuto = params.get("a");
+    if (pEmp) setEmployees(Math.max(1, Math.min(100, parseInt(pEmp, 10) || 10)));
+    if (pHours) setHours(Math.max(5, Math.min(40, parseInt(pHours, 10) || 15)));
+    if (pCost) setHourlyCost(Math.max(30, Math.min(150, parseInt(pCost, 10) || 65)));
+    if (pAuto) setAutomation(Math.max(30, Math.min(90, parseInt(pAuto, 10) || 70)));
+  }, []);
+
+  // Met à jour l'URL quand les valeurs changent
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (employees !== 10) params.set("e", String(employees));
+    if (hours !== 15) params.set("h", String(hours));
+    if (hourlyCost !== 65) params.set("c", String(hourlyCost));
+    if (automation !== 70) params.set("a", String(automation));
+    const query = params.toString();
+    const url = `${window.location.pathname}${query ? "?" + query : ""}`;
+    window.history.replaceState({}, "", url);
+  }, [employees, hours, hourlyCost, automation]);
+
+  const handleShare = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // fallback silencieux
+    }
+  };
 
   const results = useMemo(() => {
     const totalHoursYear = employees * hours * 52;
