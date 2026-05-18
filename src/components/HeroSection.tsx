@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles, Calculator } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const HeroSection = () => (
