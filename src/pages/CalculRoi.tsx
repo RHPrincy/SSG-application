@@ -53,10 +53,10 @@ const ROI_MULTIPLIER = 5.2; // moyenne constatée entre 3x et 8x
 const PROJECT_COST = 12000; // coût moyen d'un projet IA accompagné
 
 const CalculRoi = () => {
-  const [employees, setEmployees] = useState(10);
-  const [hours, setHours] = useState(15);
-  const [hourlyCost, setHourlyCost] = useState(65);
-  const [automation, setAutomation] = useState(70);
+  const [employees, setEmployees] = useState(5);
+  const [hours, setHours] = useState(10);
+  const [hourlyCost, setHourlyCost] = useState(25);
+  const [automation, setAutomation] = useState(45);
   const [copied, setCopied] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
