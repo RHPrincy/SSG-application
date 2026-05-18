@@ -70,7 +70,7 @@ const CalculRoi = () => {
     const pAuto = params.get("a");
     if (pEmp) setEmployees(Math.max(1, Math.min(100, parseInt(pEmp, 10) || 10)));
     if (pHours) setHours(Math.max(5, Math.min(40, parseInt(pHours, 10) || 15)));
-    if (pCost) setHourlyCost(Math.max(30, Math.min(150, parseInt(pCost, 10) || 65)));
+    if (pCost) setHourlyCost(Math.max(15, Math.min(150, parseInt(pCost, 10) || 65)));
     if (pAuto) setAutomation(Math.max(30, Math.min(90, parseInt(pAuto, 10) || 70)));
   }, []);
 
@@ -215,7 +215,7 @@ const CalculRoi = () => {
                         label="Coût horaire chargé moyen"
                         tooltip="Salaire brut + charges patronales divisé par le temps de travail. En France : 50–90 €/h pour un développeur."
                         value={hourlyCost}
-                        min={30}
+                        min={15}
                         max={150}
                         step={5}
                         unit="€/h"
