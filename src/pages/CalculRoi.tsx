@@ -283,7 +283,7 @@ const CalculRoi = () => {
                   variant="outline"
                   size="lg"
                   className="w-full text-base border-border hover:bg-accent"
-                  onClick={generateQr}
+                  onClick={() => setShowQr(true)}
                 >
                   <Link size={18} />
                   Générer un QR code
