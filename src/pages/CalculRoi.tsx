@@ -68,10 +68,10 @@ const CalculRoi = () => {
     const pHours = params.get("h");
     const pCost = params.get("c");
     const pAuto = params.get("a");
-    if (pEmp) setEmployees(Math.max(1, Math.min(100, parseInt(pEmp, 10) || 10)));
-    if (pHours) setHours(Math.max(5, Math.min(40, parseInt(pHours, 10) || 15)));
-    if (pCost) setHourlyCost(Math.max(15, Math.min(150, parseInt(pCost, 10) || 65)));
-    if (pAuto) setAutomation(Math.max(30, Math.min(90, parseInt(pAuto, 10) || 70)));
+    if (pEmp) setEmployees(Math.max(1, Math.min(100, parseInt(pEmp, 10) || 5)));
+    if (pHours) setHours(Math.max(5, Math.min(40, parseInt(pHours, 10) || 10)));
+    if (pCost) setHourlyCost(Math.max(15, Math.min(150, parseInt(pCost, 10) || 25)));
+    if (pAuto) setAutomation(Math.max(30, Math.min(90, parseInt(pAuto, 10) || 45)));
   }, []);
 
   // Met à jour l'URL quand les valeurs changent
