@@ -77,10 +77,10 @@ const CalculRoi = () => {
   // Met à jour l'URL quand les valeurs changent
   useEffect(() => {
     const params = new URLSearchParams();
-    if (employees !== 10) params.set("e", String(employees));
-    if (hours !== 15) params.set("h", String(hours));
-    if (hourlyCost !== 65) params.set("c", String(hourlyCost));
-    if (automation !== 70) params.set("a", String(automation));
+    if (employees !== 5) params.set("e", String(employees));
+    if (hours !== 10) params.set("h", String(hours));
+    if (hourlyCost !== 25) params.set("c", String(hourlyCost));
+    if (automation !== 45) params.set("a", String(automation));
     const query = params.toString();
     const url = `${window.location.pathname}${query ? "?" + query : ""}`;
     window.history.replaceState({}, "", url);
