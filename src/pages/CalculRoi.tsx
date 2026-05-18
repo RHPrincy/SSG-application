@@ -97,6 +97,15 @@ const CalculRoi = () => {
     }
   };
 
+  const handleReset = () => {
+    setEmployees(5);
+    setHours(10);
+    setHourlyCost(25);
+    setAutomation(45);
+    setShowQr(false);
+    setQrDataUrl(null);
+  };
+
   // Génère / régénère le QR code automatiquement quand il est visible
   useEffect(() => {
     if (!showQr) return;
