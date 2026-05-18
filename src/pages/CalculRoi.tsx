@@ -284,6 +284,16 @@ const CalculRoi = () => {
                   variant="outline"
                   size="lg"
                   className="w-full text-base border-border hover:bg-accent"
+                  onClick={handleReset}
+                >
+                  <RotateCcw size={18} />
+                  Réinitialiser
+                </Button>
+
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="w-full text-base border-border hover:bg-accent"
                   onClick={handleShare}
                 >
                   {copied ? <Check size={18} className="text-emerald-500" /> : <Link size={18} />}
