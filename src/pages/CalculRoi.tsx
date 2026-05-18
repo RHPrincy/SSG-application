@@ -58,6 +58,8 @@ const CalculRoi = () => {
   const [hourlyCost, setHourlyCost] = useState(65);
   const [automation, setAutomation] = useState(70);
   const [copied, setCopied] = useState(false);
+  const [showQr, setShowQr] = useState(false);
+  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
 
   // Initialise les valeurs depuis l'URL
   useEffect(() => {
