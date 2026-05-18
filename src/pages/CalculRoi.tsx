@@ -35,6 +35,7 @@ import {
   Rocket,
   Link,
   Check,
+  RotateCcw,
 } from "lucide-react";
 
 const fmtEur = (n: number) =>
@@ -94,6 +95,15 @@ const CalculRoi = () => {
     } catch {
       // fallback silencieux
     }
+  };
+
+  const handleReset = () => {
+    setEmployees(5);
+    setHours(10);
+    setHourlyCost(25);
+    setAutomation(45);
+    setShowQr(false);
+    setQrDataUrl(null);
   };
 
   // Génère / régénère le QR code automatiquement quand il est visible
@@ -269,6 +279,16 @@ const CalculRoi = () => {
                     value={`${results.paybackMonths} mois`}
                   />
                 </div>
+
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="w-full text-base border-border hover:bg-accent"
+                  onClick={handleReset}
+                >
+                  <RotateCcw size={18} />
+                  Réinitialiser
+                </Button>
 
                 <Button
                   variant="outline"
