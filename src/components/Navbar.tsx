@@ -11,6 +11,7 @@ const serviceSubLinks = [
   { label: "Base de connaissances (RAG)", href: "/services/base-connaissance-ia" },
   { label: "Prototypes & MVP IA", href: "/services/mvp-ia" },
   { label: "Intégrations outils", href: "/services/integrations" },
+  { label: "Calcul de votre ROI", href: "/calcul-roi" },
 ];
 
 const navLinks = [

@@ -20,6 +20,7 @@ import ExempleAuditPME from "./pages/ExempleAuditPME.tsx";
 import Unsubscribe from "./pages/Unsubscribe.tsx";
 
 import SupportIA1 from "./pages/SupportIA1.tsx";
+import CalculRoi from "./pages/CalculRoi.tsx";
 import AssistantIA from "./pages/AssistantIA.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
@@ -49,6 +50,7 @@ const App = () => (
             <Route path="/unsubscribe" element={<Unsubscribe />} />
             
             <Route path="/support-ia-1" element={<SupportIA1 />} />
+            <Route path="/calcul-roi" element={<CalculRoi />} />
             <Route path="/assistant-ia" element={<AssistantIA />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
