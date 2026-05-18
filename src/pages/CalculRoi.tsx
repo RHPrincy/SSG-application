@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
+import QRCode from "qrcode";
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -57,6 +58,8 @@ const CalculRoi = () => {
   const [hourlyCost, setHourlyCost] = useState(65);
   const [automation, setAutomation] = useState(70);
   const [copied, setCopied] = useState(false);
+  const [showQr, setShowQr] = useState(false);
+  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
 
   // Initialise les valeurs depuis l'URL
   useEffect(() => {
@@ -88,6 +91,16 @@ const CalculRoi = () => {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // fallback silencieux
+    }
+  };
+
+  const generateQr = async () => {
+    try {
+      const url = await QRCode.toDataURL(window.location.href, { width: 200, margin: 2 });
+      setQrDataUrl(url);
+      setShowQr(true);
     } catch {
       // fallback silencieux
     }
@@ -265,6 +278,32 @@ const CalculRoi = () => {
                   {copied ? <Check size={18} className="text-emerald-500" /> : <Link size={18} />}
                   {copied ? "Lien copié !" : "Partager ce calcul"}
                 </Button>
+
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="w-full text-base border-border hover:bg-accent"
+                  onClick={generateQr}
+                >
+                  <Link size={18} />
+                  Générer un QR code
+                </Button>
+
+                {showQr && qrDataUrl && (
+                  <div className="bg-white rounded-xl p-4 border border-border flex flex-col items-center gap-2">
+                    <img src={qrDataUrl} alt="QR code du calculateur de ROI" className="w-48 h-48" />
+                    <p className="text-xs text-muted-foreground text-center">
+                      Scannez ce QR code pour ouvrir ce calcul sur mobile
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setShowQr(false)}
+                      className="text-xs text-blue hover:underline"
+                    >
+                      Masquer le QR code
+                    </button>
+                  </div>
+                )}
 
                 <Button
                   size="lg"
