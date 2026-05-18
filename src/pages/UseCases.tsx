@@ -318,13 +318,13 @@ const UseCases = () => {
     {/* Liens discrets démos internes */}
     <section className="py-6 sm:py-8 bg-navy border-t border-navy-light">
       <div className="container max-w-6xl flex flex-col sm:flex-row items-center sm:justify-center gap-4 sm:gap-6">
-        <a href="http://69.62.108.121:3000/" className="text-xs text-gray-500 hover:text-gray-400 transition-colors">
+        <a href="http://69.62.108.121:3000/" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 hover:text-gray-400 transition-colors">
           Tri Email :
         </a>
-        <a href="http://69.62.108.121:3001/" className="text-xs text-gray-500 hover:text-gray-400 transition-colors">
+        <a href="http://69.62.108.121:3001/" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 hover:text-gray-400 transition-colors">
           RH , traitement CV :
         </a>
-        <a href="http://69.62.108.121:3002/" className="text-xs text-gray-500 hover:text-gray-400 transition-colors">
+        <a href="http://69.62.108.121:3002/" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-500 hover:text-gray-400 transition-colors">
           Traitement Facture :
         </a>
       </div>
