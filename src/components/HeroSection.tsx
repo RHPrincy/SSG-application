@@ -22,7 +22,10 @@ const HeroSection = () => (
       <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 animate-fade-in-up" style={{ animationDelay: "0.15s" }}>
         Mak.Agency déploie automatisations, agents IA et workflows pour gagner du temps et booster la productivité.
       </p>
-      <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
+      <div className="flex flex-col sm:flex-row gap-4 justify-center flex-wrap animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
+        <Button variant="hero" size="lg" className="text-base" asChild>
+          <a href="https://www.mak.agency/calcul-roi"><Calculator size={18} /> Calculez votre ROI</a>
+        </Button>
         <Button variant="hero" size="lg" className="text-base" asChild>
           <a href="https://www.mak.agency/audit-ia">Audit IA gratuit <ArrowRight size={18} /></a>
         </Button>
