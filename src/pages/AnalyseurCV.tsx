@@ -632,6 +632,18 @@ Bien cordialement, Camille Lefevre`,
                           {c.questionsEntretien.map((q, i) => <li key={i}>{q}</li>)}
                         </ol>
                       </div>
+
+                      <div className="pt-2">
+                        <Button onClick={() => exportCandidatePdf(c.id)} variant="outline" size="sm">
+                          <FileDown className="w-4 h-4" /> Télécharger la fiche PDF de {c.name}
+                        </Button>
+                      </div>
+                      <div className="bg-primary/5 rounded-lg p-4">
+                        <h3 className="font-semibold mb-2 flex items-center gap-2"><MessageSquare className="w-4 h-4" /> Questions d'entretien suggérées (STAR)</h3>
+                        <ol className="space-y-2 text-sm list-decimal list-inside">
+                          {c.questionsEntretien.map((q, i) => <li key={i}>{q}</li>)}
+                        </ol>
+                      </div>
                     </div>
                   )}
                 </CardContent>
