@@ -88,7 +88,7 @@ Réponds en JSON strict :
       },
       "matching": string[],       // 3-5 points d'adéquation avec la fiche
       "commentaireIA": string,    // 2-3 lignes percutantes
-      "questionsEntretien": string[]  // 4-6 questions STAR ciblées
+      "questionsEntretien": { "situation": string, "tache": string, "action": string, "resultat": string }[]  // 4-6 questions STAR ciblées
     }
   ],
   "scoreMoyen": number,
