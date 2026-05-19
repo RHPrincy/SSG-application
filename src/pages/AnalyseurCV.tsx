@@ -427,7 +427,8 @@ Bien cordialement, Camille Lefevre`,
                 </div>
 
                 <div className="flex flex-wrap gap-2 mt-6 pt-6 border-t">
-                  <Button onClick={exportReport} variant="outline"><FileDown className="w-4 h-4" /> Exporter le rapport</Button>
+                  <Button onClick={exportPdf} variant="hero"><FileDown className="w-4 h-4" /> Télécharger en PDF</Button>
+                  <Button onClick={exportReport} variant="outline"><FileDown className="w-4 h-4" /> Exporter (HTML)</Button>
                   <Button onClick={() => { setResult(null); window.scrollTo({ top: 0, behavior: "smooth" }); }} variant="outline">
                     <RefreshCw className="w-4 h-4" /> Analyser d'autres candidatures
                   </Button>
