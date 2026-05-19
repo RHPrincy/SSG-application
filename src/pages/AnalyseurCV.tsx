@@ -672,38 +672,33 @@ function FileDrop({ label, fileName, hasContent, onFile }: { label: string; file
 }
 
 function buildReportHtml(r: AnalysisResult, jobTitle: string, _jd: string, forPrint = false): string {
-  const css = `body{font-family:Inter,Arial,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#0f172a;line-height:1.5}h1,h2,h3{color:#1e293b}.score{display:inline-block;padding:.2rem .6rem;border-radius:999px;font-weight:bold;border:1px solid}.s-hi{background:#dcfce7;color:#15803d;border-color:#86efac}.s-mid{background:#fef3c7;color:#b45309;border-color:#fcd34d}.s-lo{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}table{width:100%;border-collapse:collapse;margin:1rem 0}td,th{padding:.5rem;border-bottom:1px solid #e2e8f0;text-align:left}.card{border:1px solid #e2e8f0;border-radius:8px;padding:1rem;margin:1rem 0;page-break-inside:avoid}@media print{body{margin:1rem auto}.card{break-inside:avoid}}`;
+  const css = `body{font-family:Inter,Arial,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#0f172a;line-height:1.5}h1,h2,h3{color:#1e293b}.score{display:inline-block;padding:.2rem .6rem;border-radius:999px;font-weight:bold;border:1px solid;font-size:.85rem}.s-hi{background:#dcfce7;color:#15803d;border-color:#86efac}.s-mid{background:#fef3c7;color:#b45309;border-color:#fcd34d}.s-lo{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}table{width:100%;border-collapse:collapse;margin:1rem 0}td,th{padding:.5rem;border-bottom:1px solid #e2e8f0;text-align:left}.card{border:1px solid #e2e8f0;border-radius:8px;padding:1rem;margin:1rem 0;page-break-inside:avoid}.pf{color:#15803d}.pa{color:#b45309}@media print{body{margin:.5rem auto;max-width:100%}.card{break-inside:avoid}}`;
   const cls = (s: number) => s >= 80 ? "s-hi" : s >= 60 ? "s-mid" : "s-lo";
-  return `<!doctype html><html><head><meta charset="utf-8"><title>Rapport candidatures</title><style>${css}</style></head><body>${forPrint ? "" : ""}</body>`.replace("</body>", `
-<h1>Rapport d'analyse des candidatures</h1>
-<p><strong>Poste :</strong> ${jobTitle || "—"}</p>
-<p><strong>Score moyen :</strong> <span class="score ${cls(r.scoreMoyen)}">${r.scoreMoyen}/100</span></p>
-<p>${r.synthese}</p></body>`).replace("</body>", `
-<h2>Classement</h2>
-<table><tr><th>#</th><th>Candidat</th><th>CV</th><th>Lettre</th><th>Global</th></tr>
-${r.candidates.slice().sort((a,b)=>b.scoreGlobal-a.scoreGlobal).map((c,i)=>`<tr><td>${i+1}</td><td>${c.name}</td><td><span class="score ${cls(c.scoreCv)}">${c.scoreCv}</span></td><td><span class="score ${cls(c.scoreCoverLetter)}">${c.scoreCoverLetter}</span></td><td><span class="score ${cls(c.scoreGlobal)}">${c.scoreGlobal}</span></td></tr>`).join("")}
-</table>
-${r.candidates.map(c=>`<div class="card"><h2>${c.name} — <span class="score ${cls(c.scoreGlobal)}">${c.scoreGlobal}/100</span></h2><p>${c.title}</p><p><em>${c.commentaireIA}</em></p>
-<h3>Points forts</h3><ul>${c.cvAnalysis.pointsForts.map(p=>`<li>${p}</li>`).join("")}</ul>
-<h3>Points d'attention</h3><ul>${c.cvAnalysis.pointsFaibles.map(p=>`<li>${p}</li>`).join("")}</ul>
-<h3>Lettre de motivation (${c.scoreCoverLetter}/100)</h3><p>${c.coverLetterAnalysis.synthese}</p>
-<h3>Questions d'entretien</h3><ol>${c.questionsEntretien.map(q=>`<li>${q}</li>`).join("")}</ol></div>`).join("")}
-<hr><p style="font-size:.75rem;color:#64748b">Généré par Mak.Agency — Analyseur Multi-CV IA</p>
-</body>`) + `</html>`;
-
+  const sorted = r.candidates.slice().sort((a, b) => b.scoreGlobal - a.scoreGlobal);
+  const body = `
 <h1>Rapport d'analyse des candidatures</h1>
 <p><strong>Poste :</strong> ${jobTitle || "—"}</p>
 <p><strong>Score moyen :</strong> <span class="score ${cls(r.scoreMoyen)}">${r.scoreMoyen}/100</span></p>
 <p>${r.synthese}</p>
 <h2>Classement</h2>
 <table><tr><th>#</th><th>Candidat</th><th>CV</th><th>Lettre</th><th>Global</th></tr>
-${r.candidates.sort((a,b)=>b.scoreGlobal-a.scoreGlobal).map((c,i)=>`<tr><td>${i+1}</td><td>${c.name}</td><td><span class="score ${cls(c.scoreCv)}">${c.scoreCv}</span></td><td><span class="score ${cls(c.scoreCoverLetter)}">${c.scoreCoverLetter}</span></td><td><span class="score ${cls(c.scoreGlobal)}">${c.scoreGlobal}</span></td></tr>`).join("")}
+${sorted.map((c, i) => `<tr><td>${i + 1}</td><td>${c.name}</td><td><span class="score ${cls(c.scoreCv)}">${c.scoreCv}</span></td><td><span class="score ${cls(c.scoreCoverLetter)}">${c.scoreCoverLetter}</span></td><td><span class="score ${cls(c.scoreGlobal)}">${c.scoreGlobal}</span></td></tr>`).join("")}
 </table>
-${r.candidates.map(c=>`<div class="card"><h2>${c.name} — ${c.scoreGlobal}/100</h2><p>${c.title}</p><p><em>${c.commentaireIA}</em></p>
-<h3>Points forts</h3><ul>${c.cvAnalysis.pointsForts.map(p=>`<li>${p}</li>`).join("")}</ul>
-<h3>Points d'attention</h3><ul>${c.cvAnalysis.pointsFaibles.map(p=>`<li>${p}</li>`).join("")}</ul>
+${sorted.map((c, i) => `<div class="card">
+<h2>#${i + 1} — ${c.name} <span class="score ${cls(c.scoreGlobal)}">${c.scoreGlobal}/100</span></h2>
+<p><strong>${c.title}</strong></p>
+<p><em>${c.commentaireIA}</em></p>
+<p><strong>Scores :</strong> CV <span class="score ${cls(c.scoreCv)}">${c.scoreCv}</span> · Lettre <span class="score ${cls(c.scoreCoverLetter)}">${c.scoreCoverLetter}</span></p>
+<h3 class="pf">Points forts</h3><ul>${c.cvAnalysis.pointsForts.map(p => `<li>${p}</li>`).join("")}</ul>
+<h3 class="pa">Points d'attention</h3><ul>${c.cvAnalysis.pointsFaibles.map(p => `<li>${p}</li>`).join("")}</ul>
 <h3>Lettre de motivation (${c.scoreCoverLetter}/100)</h3><p>${c.coverLetterAnalysis.synthese}</p>
-<h3>Questions d'entretien</h3><ol>${c.questionsEntretien.map(q=>`<li>${q}</li>`).join("")}</ol></div>`).join("")}
-<hr><p style="font-size:.75rem;color:#64748b">Généré par Mak.Agency — Analyseur Multi-CV IA</p>
-</body></html>`;
+<p><strong class="pf">Forts :</strong> ${c.coverLetterAnalysis.pointsForts.join(" · ")}</p>
+<p><strong class="pa">À améliorer :</strong> ${c.coverLetterAnalysis.axesAmelioration.join(" · ")}</p>
+<h3>Matching avec la fiche de poste</h3><ul>${c.matching.map(m => `<li>${m}</li>`).join("")}</ul>
+<h3>Questions d'entretien suggérées</h3><ol>${c.questionsEntretien.map(q => `<li>${q}</li>`).join("")}</ol>
+</div>`).join("")}
+<hr><p style="font-size:.75rem;color:#64748b">Généré par Mak.Agency — Analyseur Multi-CV IA</p>`;
+  const autoPrint = forPrint ? `<script>window.addEventListener("load",()=>setTimeout(()=>window.print(),300));</script>` : "";
+  return `<!doctype html><html><head><meta charset="utf-8"><title>Rapport candidatures</title><style>${css}</style></head><body>${body}${autoPrint}</body></html>`;
 }
+
