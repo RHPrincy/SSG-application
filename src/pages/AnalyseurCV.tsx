@@ -231,13 +231,24 @@ Bien cordialement, Camille Lefevre`,
 
   async function exportPdf() {
     if (!result) return;
+    await renderHtmlToPdf(buildReportHtml(result, jobTitle, jobDescription, false), `rapport-candidatures-${Date.now()}.pdf`);
+  }
+
+  async function exportCandidatePdf(candidateId: string) {
+    if (!result) return;
+    const c = result.candidates.find(x => x.id === candidateId);
+    if (!c) return;
+    const safe = (c.name || "candidat").replace(/[^a-z0-9\-]+/gi, "-").toLowerCase();
+    await renderHtmlToPdf(buildCandidateHtml(c, jobTitle), `fiche-${safe}-${Date.now()}.pdf`);
+  }
+
+  async function renderHtmlToPdf(html: string, filename: string) {
     try {
       setLoading(true);
       const [{ default: jsPDF }, { default: html2canvas }] = await Promise.all([
         import("jspdf"),
         import("html2canvas"),
       ]);
-      const html = buildReportHtml(result, jobTitle, jobDescription, false);
       // Render off-screen
       const container = document.createElement("div");
       container.style.cssText = "position:fixed;left:-10000px;top:0;width:800px;background:#fff;";
@@ -289,7 +300,7 @@ Bien cordialement, Camille Lefevre`,
         pdf.text(`${i + 1} / ${totalPages}`, pageW - margin, pageH - 4, { align: "right" });
       }
 
-      pdf.save(`rapport-candidatures-${Date.now()}.pdf`);
+      pdf.save(filename);
       toast({ title: "PDF généré", description: `${totalPages} page(s) téléchargée(s).` });
     } catch (e: any) {
       toast({ title: "Erreur PDF", description: e?.message ?? String(e), variant: "destructive" });
@@ -621,6 +632,12 @@ Bien cordialement, Camille Lefevre`,
                           {c.questionsEntretien.map((q, i) => <li key={i}>{q}</li>)}
                         </ol>
                       </div>
+
+                      <div className="pt-2">
+                        <Button onClick={() => exportCandidatePdf(c.id)} variant="outline" size="sm">
+                          <FileDown className="w-4 h-4" /> Télécharger la fiche PDF de {c.name}
+                        </Button>
+                      </div>
                     </div>
                   )}
                 </CardContent>
@@ -757,4 +774,80 @@ ${sorted.map((c, i) => `<div class="card">
   const autoPrint = forPrint ? `<script>window.addEventListener("load",()=>setTimeout(()=>window.print(),300));</script>` : "";
   return `<!doctype html><html><head><meta charset="utf-8"><title>Rapport candidatures</title><style>${css}</style></head><body>${body}${autoPrint}</body></html>`;
 }
+
+function buildCandidateHtml(c: AnalysisResult["candidates"][number], jobTitle: string): string {
+  const css = `body{font-family:Inter,Arial,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#0f172a;line-height:1.5}h1,h2,h3{color:#1e293b}.score{display:inline-block;padding:.2rem .6rem;border-radius:999px;font-weight:bold;border:1px solid;font-size:.85rem}.s-hi{background:#dcfce7;color:#15803d;border-color:#86efac}.s-mid{background:#fef3c7;color:#b45309;border-color:#fcd34d}.s-lo{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}.card{border:1px solid #e2e8f0;border-radius:8px;padding:1rem;margin:1rem 0;page-break-inside:avoid}.pf{color:#15803d}.pa{color:#b45309}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.kpi{display:inline-block;background:#f1f5f9;padding:.3rem .6rem;border-radius:6px;margin:.15rem;font-size:.8rem}@media print{body{margin:.5rem auto;max-width:100%}.card{break-inside:avoid}}`;
+  const cls = (s: number) => s >= 80 ? "s-hi" : s >= 60 ? "s-mid" : "s-lo";
+  const body = `
+<h1>Fiche candidat — ${c.name}</h1>
+<p><strong>Poste visé :</strong> ${jobTitle || "—"}</p>
+<p><strong>${c.title}</strong></p>
+<p>
+  Score global <span class="score ${cls(c.scoreGlobal)}">${c.scoreGlobal}/100</span>
+  · CV <span class="score ${cls(c.scoreCv)}">${c.scoreCv}</span>
+  · Lettre <span class="score ${cls(c.scoreCoverLetter)}">${c.scoreCoverLetter}</span>
+</p>
+<p><em>${c.commentaireIA}</em></p>
+
+<div class="card">
+  <h2>Détail du scoring</h2>
+  <span class="kpi">Expérience : ${c.breakdown.experience}/100</span>
+  <span class="kpi">Hard skills : ${c.breakdown.hardSkills}/100</span>
+  <span class="kpi">Soft skills : ${c.breakdown.softSkills}/100</span>
+  <span class="kpi">Lettre : ${c.breakdown.coverLetter}/100</span>
+  <span class="kpi">Adéquation : ${c.breakdown.fit}/100</span>
+</div>
+
+<div class="card">
+  <div class="grid">
+    <div>
+      <h3 class="pf">✓ Points forts</h3>
+      <ul>${c.cvAnalysis.pointsForts.map(p => `<li>${p}</li>`).join("")}</ul>
+    </div>
+    <div>
+      <h3 class="pa">⚠ Points d'attention</h3>
+      <ul>${c.cvAnalysis.pointsFaibles.map(p => `<li>${p}</li>`).join("")}</ul>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Extraction du CV</h2>
+  <p><strong>Expériences :</strong></p>
+  <ul>${c.cvAnalysis.experiences.map(e => `<li>${e}</li>`).join("")}</ul>
+  <p><strong>Formations :</strong></p>
+  <ul>${c.cvAnalysis.formations.map(e => `<li>${e}</li>`).join("")}</ul>
+  <p><strong>Compétences :</strong> ${c.cvAnalysis.competences.join(" • ")}</p>
+</div>
+
+<div class="card">
+  <h2>Lettre de motivation <span class="score ${cls(c.scoreCoverLetter)}">${c.scoreCoverLetter}/100</span></h2>
+  <p>${c.coverLetterAnalysis.synthese}</p>
+  <p>
+    <span class="kpi">Accroche : ${c.coverLetterAnalysis.scoreAccroche}</span>
+    <span class="kpi">Perso. : ${c.coverLetterAnalysis.scorePersonnalisation}</span>
+    <span class="kpi">Motivations : ${c.coverLetterAnalysis.scoreMotivations}</span>
+    <span class="kpi">Rédaction : ${c.coverLetterAnalysis.scoreRedaction}</span>
+    <span class="kpi">Pertinence : ${c.coverLetterAnalysis.scorePertinence}</span>
+  </p>
+  <div class="grid">
+    <div><strong class="pf">Points forts</strong><ul>${c.coverLetterAnalysis.pointsForts.map(p => `<li>${p}</li>`).join("")}</ul></div>
+    <div><strong class="pa">Axes d'amélioration</strong><ul>${c.coverLetterAnalysis.axesAmelioration.map(p => `<li>${p}</li>`).join("")}</ul></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Matching avec la fiche de poste</h2>
+  <ul>${c.matching.map(m => `<li>${m}</li>`).join("")}</ul>
+</div>
+
+<div class="card">
+  <h2>Questions d'entretien suggérées (STAR)</h2>
+  <ol>${c.questionsEntretien.map(q => `<li>${q}</li>`).join("")}</ol>
+</div>
+
+<hr><p style="font-size:.75rem;color:#64748b">Généré par Mak.Agency — Analyseur Multi-CV IA</p>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><title>Fiche ${c.name}</title><style>${css}</style></head><body>${body}</body></html>`;
+}
+
 
