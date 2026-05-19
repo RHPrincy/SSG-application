@@ -34,6 +34,9 @@ type FormState = {
   management: boolean;
   travel: boolean;
   languages: boolean;
+  missions: string;
+  hardSkillsInput: string;
+  softSkillsInput: string;
 };
 
 type Fiche = {
