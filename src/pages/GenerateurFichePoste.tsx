@@ -54,6 +54,7 @@ const empty: FormState = {
   title: "", company: "", location: "", contract: "", experience: "", sector: "",
   romeCode: "", description: "", salaryMin: "", salaryMax: "",
   remote: false, management: false, travel: false, languages: false,
+  missions: "", hardSkillsInput: "", softSkillsInput: "",
 };
 
 const presets: Record<string, Partial<FormState>> = {
