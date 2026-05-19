@@ -22,6 +22,7 @@ import Unsubscribe from "./pages/Unsubscribe.tsx";
 import SupportIA1 from "./pages/SupportIA1.tsx";
 import CalculRoi from "./pages/CalculRoi.tsx";
 import AssistantIA from "./pages/AssistantIA.tsx";
+import GenerateurFichePoste from "./pages/GenerateurFichePoste.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -52,6 +53,7 @@ const App = () => (
             <Route path="/support-ia-1" element={<SupportIA1 />} />
             <Route path="/calcul-roi" element={<CalculRoi />} />
             <Route path="/assistant-ia" element={<AssistantIA />} />
+            <Route path="/generateur-fiche-poste" element={<GenerateurFichePoste />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
