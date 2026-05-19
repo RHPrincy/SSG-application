@@ -41,6 +41,11 @@ Données fournies :
 - Management d'équipe : ${input.management ? "oui" : "non"}
 - Déplacements fréquents : ${input.travel ? "oui" : "non"}
 - Langues étrangères requises : ${input.languages ? "oui" : "non"}
+- Missions principales (saisies par l'utilisateur) : ${input.missions?.trim() || "À déduire de l'intitulé et du contexte."}
+- Compétences techniques requises (saisies) : ${input.hardSkillsInput?.trim() || "À déduire."}
+- Soft skills recherchés (saisis) : ${input.softSkillsInput?.trim() || "À déduire."}
+
+Consigne : si l'utilisateur a saisi des missions / compétences / soft skills, reprends-les fidèlement (en les reformulant proprement) et complète-les pour atteindre le nombre demandé. Sinon, invente des éléments réalistes et cohérents.
 
 Réponds en JSON strict avec EXACTEMENT cette structure :
 {
