@@ -17,6 +17,9 @@ interface JobInput {
   management?: boolean;
   travel?: boolean;
   languages?: boolean;
+  missions?: string;
+  hardSkillsInput?: string;
+  softSkillsInput?: string;
 }
 
 const SYSTEM_PROMPT = `Tu es un expert RH français. Tu rédiges des fiches de poste professionnelles, précises, structurées et conformes aux standards français (référentiel ROME, code du travail). Tu écris dans un français impeccable, en utilisant des verbes d'action à l'infinitif pour les missions. Tu réponds UNIQUEMENT en JSON valide selon le schéma demandé, sans markdown ni texte autour.`;
