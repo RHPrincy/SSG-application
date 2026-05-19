@@ -34,6 +34,9 @@ type FormState = {
   management: boolean;
   travel: boolean;
   languages: boolean;
+  missions: string;
+  hardSkillsInput: string;
+  softSkillsInput: string;
 };
 
 type Fiche = {
@@ -51,6 +54,7 @@ const empty: FormState = {
   title: "", company: "", location: "", contract: "", experience: "", sector: "",
   romeCode: "", description: "", salaryMin: "", salaryMax: "",
   remote: false, management: false, travel: false, languages: false,
+  missions: "", hardSkillsInput: "", softSkillsInput: "",
 };
 
 const presets: Record<string, Partial<FormState>> = {
@@ -258,6 +262,21 @@ export default function GenerateurFichePoste() {
               <Field label="Description / contexte" htmlFor="desc">
                 <Textarea id="desc" rows={4} value={form.description} onChange={(e) => set("description", e.target.value)}
                   placeholder="Décrivez les missions principales, l'environnement, les défis du poste..." />
+              </Field>
+
+              <Field label="Missions principales *" htmlFor="missions">
+                <Textarea id="missions" rows={5} value={form.missions} onChange={(e) => set("missions", e.target.value)}
+                  placeholder={"Décrivez les missions principales du poste, par exemple :\n- Piloter la stratégie marketing digitale\n- Manager une équipe de 3 personnes\n- Définir et suivre les KPIs"} />
+              </Field>
+
+              <Field label="Compétences techniques requises *" htmlFor="hardSkillsInput">
+                <Textarea id="hardSkillsInput" rows={5} value={form.hardSkillsInput} onChange={(e) => set("hardSkillsInput", e.target.value)}
+                  placeholder={"Listez les compétences techniques, par exemple :\n- Maîtrise de Google Analytics et Google Ads\n- SEO / SEA / SEM\n- CRM (Salesforce, HubSpot)"} />
+              </Field>
+
+              <Field label="Soft skills recherchés" htmlFor="softSkillsInput">
+                <Textarea id="softSkillsInput" rows={5} value={form.softSkillsInput} onChange={(e) => set("softSkillsInput", e.target.value)}
+                  placeholder={"Optionnel. Par exemple :\n- Leadership et capacité à fédérer\n- Esprit d'analyse et de synthèse\n- Excellente communication orale et écrite"} />
               </Field>
 
               <div>

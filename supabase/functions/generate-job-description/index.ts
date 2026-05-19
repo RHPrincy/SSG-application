@@ -17,6 +17,9 @@ interface JobInput {
   management?: boolean;
   travel?: boolean;
   languages?: boolean;
+  missions?: string;
+  hardSkillsInput?: string;
+  softSkillsInput?: string;
 }
 
 const SYSTEM_PROMPT = `Tu es un expert RH français. Tu rédiges des fiches de poste professionnelles, précises, structurées et conformes aux standards français (référentiel ROME, code du travail). Tu écris dans un français impeccable, en utilisant des verbes d'action à l'infinitif pour les missions. Tu réponds UNIQUEMENT en JSON valide selon le schéma demandé, sans markdown ni texte autour.`;
@@ -38,6 +41,11 @@ Données fournies :
 - Management d'équipe : ${input.management ? "oui" : "non"}
 - Déplacements fréquents : ${input.travel ? "oui" : "non"}
 - Langues étrangères requises : ${input.languages ? "oui" : "non"}
+- Missions principales (saisies par l'utilisateur) : ${input.missions?.trim() || "À déduire de l'intitulé et du contexte."}
+- Compétences techniques requises (saisies) : ${input.hardSkillsInput?.trim() || "À déduire."}
+- Soft skills recherchés (saisis) : ${input.softSkillsInput?.trim() || "À déduire."}
+
+Consigne : si l'utilisateur a saisi des missions / compétences / soft skills, reprends-les fidèlement (en les reformulant proprement) et complète-les pour atteindre le nombre demandé. Sinon, invente des éléments réalistes et cohérents.
 
 Réponds en JSON strict avec EXACTEMENT cette structure :
 {
