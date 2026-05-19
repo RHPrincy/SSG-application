@@ -320,11 +320,46 @@ export default function GenerateurFichePoste() {
                     <FicheView f={fiche} />
                   </CardContent>
                 </Card>
+
+                {/* Quick edit: regenerate without reloading */}
+                <Card className="shadow-card mt-6 print:hidden">
+                  <CardContent className="p-6 space-y-4">
+                    <div className="flex items-center gap-2 text-navy font-semibold">
+                      <Wand2 className="w-4 h-4 text-blue" />
+                      Affiner la fiche — modifiez puis régénérez
+                    </div>
+                    <div className="grid md:grid-cols-3 gap-4">
+                      <Field label="Missions principales" htmlFor="missions-quick">
+                        <Textarea id="missions-quick" rows={5} value={form.missions}
+                          onChange={(e) => set("missions", e.target.value)}
+                          placeholder="- Piloter…&#10;- Manager…&#10;- Définir les KPIs" />
+                      </Field>
+                      <Field label="Compétences techniques" htmlFor="hard-quick">
+                        <Textarea id="hard-quick" rows={5} value={form.hardSkillsInput}
+                          onChange={(e) => set("hardSkillsInput", e.target.value)}
+                          placeholder="- Google Analytics&#10;- SEO / SEA&#10;- CRM" />
+                      </Field>
+                      <Field label="Soft skills" htmlFor="soft-quick">
+                        <Textarea id="soft-quick" rows={5} value={form.softSkillsInput}
+                          onChange={(e) => set("softSkillsInput", e.target.value)}
+                          placeholder="- Leadership&#10;- Analyse&#10;- Communication" />
+                      </Field>
+                    </div>
+                    <Button onClick={generate} disabled={loading} variant="hero" className="w-full">
+                      {loading ? (
+                        <><Loader2 className="w-4 h-4 animate-spin" /> Régénération en cours...</>
+                      ) : (
+                        <><RefreshCw className="w-4 h-4" /> Régénérer la fiche</>
+                      )}
+                    </Button>
+                  </CardContent>
+                </Card>
+
                 <div className="mt-6 flex flex-wrap gap-3 justify-center print:hidden">
                   <Button onClick={exportPDF} variant="default"><FileDown className="w-4 h-4" /> Exporter en PDF</Button>
                   <Button onClick={exportWord} variant="outline"><FileText className="w-4 h-4" /> Exporter en Word</Button>
                   <Button onClick={() => formRef.current?.scrollIntoView({ behavior: "smooth" })} variant="outline">
-                    <Pencil className="w-4 h-4" /> Modifier
+                    <Pencil className="w-4 h-4" /> Modifier tout le formulaire
                   </Button>
                   <Button onClick={reset} variant="ghost"><RefreshCw className="w-4 h-4" /> Nouvelle génération</Button>
                 </div>
