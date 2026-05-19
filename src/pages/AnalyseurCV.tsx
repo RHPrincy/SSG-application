@@ -757,8 +757,9 @@ function FileDrop({ label, fileName, hasContent, onFile }: { label: string; file
 }
 
 function buildReportHtml(r: AnalysisResult, jobTitle: string, _jd: string, forPrint = false): string {
-  const css = `body{font-family:Inter,Arial,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#0f172a;line-height:1.5}h1,h2,h3{color:#1e293b}.score{display:inline-block;padding:.2rem .6rem;border-radius:999px;font-weight:bold;border:1px solid;font-size:.85rem}.s-hi{background:#dcfce7;color:#15803d;border-color:#86efac}.s-mid{background:#fef3c7;color:#b45309;border-color:#fcd34d}.s-lo{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}table{width:100%;border-collapse:collapse;margin:1rem 0}td,th{padding:.5rem;border-bottom:1px solid #e2e8f0;text-align:left}.card{border:1px solid #e2e8f0;border-radius:8px;padding:1rem;margin:1rem 0;page-break-inside:avoid}.pf{color:#15803d}.pa{color:#b45309}@media print{body{margin:.5rem auto;max-width:100%}.card{break-inside:avoid}}`;
+  const css = `body{font-family:Inter,Arial,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#0f172a;line-height:1.5}h1,h2,h3{color:#1e293b}.score{display:inline-block;padding:.2rem .6rem;border-radius:999px;font-weight:bold;border:1px solid;font-size:.85rem}.s-hi{background:#dcfce7;color:#15803d;border-color:#86efac}.s-mid{background:#fef3c7;color:#b45309;border-color:#fcd34d}.s-lo{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}table{width:100%;border-collapse:collapse;margin:1rem 0}td,th{padding:.5rem;border-bottom:1px solid #e2e8f0;text-align:left}.card{border:1px solid #e2e8f0;border-radius:8px;padding:1rem;margin:1rem 0;page-break-inside:avoid}.pf{color:#15803d}.pa{color:#b45309}.star-q{margin-bottom:1rem}.star-q div{margin:.15rem 0}.star-label{font-weight:bold;color:#1e3a5f}@media print{body{margin:.5rem auto;max-width:100%}.card{break-inside:avoid}}`;
   const cls = (s: number) => s >= 80 ? "s-hi" : s >= 60 ? "s-mid" : "s-lo";
+  const starHtml = (q: AnalysisResult["candidates"][number]["questionsEntretien"][number]) => `<div class="star-q"><div><span class="star-label">Situation :</span> ${q.situation}</div><div><span class="star-label">Tâche :</span> ${q.tache}</div><div><span class="star-label">Action :</span> ${q.action}</div><div><span class="star-label">Résultat :</span> ${q.resultat}</div></div>`;
   const sorted = r.candidates.slice().sort((a, b) => b.scoreGlobal - a.scoreGlobal);
   const body = `
 <h1>Rapport d'analyse des candidatures</h1>
@@ -780,7 +781,8 @@ ${sorted.map((c, i) => `<div class="card">
 <p><strong class="pf">Forts :</strong> ${c.coverLetterAnalysis.pointsForts.join(" · ")}</p>
 <p><strong class="pa">À améliorer :</strong> ${c.coverLetterAnalysis.axesAmelioration.join(" · ")}</p>
 <h3>Matching avec la fiche de poste</h3><ul>${c.matching.map(m => `<li>${m}</li>`).join("")}</ul>
-<h3>Questions d'entretien suggérées</h3><ol>${c.questionsEntretien.map(q => `<li>${q}</li>`).join("")}</ol>
+<h3>Questions d'entretien suggérées (STAR)</h3>
+${c.questionsEntretien.map((q, idx) => `<p><strong>Question ${idx + 1}</strong></p>${starHtml(q)}`).join("")}
 </div>`).join("")}
 <hr><p style="font-size:.75rem;color:#64748b">Généré par Mak.Agency — Analyseur Multi-CV IA</p>`;
   const autoPrint = forPrint ? `<script>window.addEventListener("load",()=>setTimeout(()=>window.print(),300));</script>` : "";
