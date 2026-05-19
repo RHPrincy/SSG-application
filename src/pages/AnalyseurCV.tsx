@@ -247,68 +247,97 @@ Bien cordialement, Camille Lefevre`,
     await renderHtmlToPdf(buildCandidateHtml(c, jobTitle), `fiche-${safe}-${Date.now()}.pdf`);
   }
 
+  async function renderHtmlToPdfBlob(html: string): Promise<Blob> {
+    const [{ default: jsPDF }, { default: html2canvas }] = await Promise.all([
+      import("jspdf"),
+      import("html2canvas"),
+    ]);
+    const container = document.createElement("div");
+    container.style.cssText = "position:fixed;left:-10000px;top:0;width:800px;background:#fff;";
+    container.innerHTML = `<iframe style="border:0;width:800px;height:10px"></iframe>`;
+    document.body.appendChild(container);
+    const iframe = container.querySelector("iframe")!;
+    iframe.srcdoc = html;
+    await new Promise<void>(res => iframe.addEventListener("load", () => res(), { once: true }));
+    const doc = iframe.contentDocument!;
+    const body = doc.body;
+    await new Promise(r => setTimeout(r, 200));
+    iframe.style.height = body.scrollHeight + "px";
+
+    const canvas = await html2canvas(body, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+    document.body.removeChild(container);
+
+    const pdf = new jsPDF({ orientation: "p", unit: "mm", format: "a4" });
+    const pageW = pdf.internal.pageSize.getWidth();
+    const pageH = pdf.internal.pageSize.getHeight();
+    const margin = 10;
+    const footerH = 10;
+    const usableW = pageW - margin * 2;
+    const usableH = pageH - margin - footerH;
+
+    const imgW = usableW;
+    const pxPerMm = canvas.width / usableW;
+    const sliceHpx = usableH * pxPerMm;
+    const totalPages = Math.max(1, Math.ceil(canvas.height / sliceHpx));
+
+    for (let i = 0; i < totalPages; i++) {
+      if (i > 0) pdf.addPage();
+      const sY = i * sliceHpx;
+      const sH = Math.min(sliceHpx, canvas.height - sY);
+      const slice = document.createElement("canvas");
+      slice.width = canvas.width;
+      slice.height = sH;
+      slice.getContext("2d")!.drawImage(canvas, 0, sY, canvas.width, sH, 0, 0, canvas.width, sH);
+      const dataUrl = slice.toDataURL("image/jpeg", 0.92);
+      pdf.addImage(dataUrl, "JPEG", margin, margin, imgW, (sH / pxPerMm));
+      pdf.setFontSize(9);
+      pdf.setTextColor(100);
+      pdf.text(`Mak.Agency — Analyseur Multi-CV IA`, margin, pageH - 4);
+      pdf.text(`${i + 1} / ${totalPages}`, pageW - margin, pageH - 4, { align: "right" });
+    }
+    return pdf.output("blob");
+  }
+
   async function renderHtmlToPdf(html: string, filename: string) {
     try {
       setLoading(true);
-      const [{ default: jsPDF }, { default: html2canvas }] = await Promise.all([
-        import("jspdf"),
-        import("html2canvas"),
-      ]);
-      // Render off-screen
-      const container = document.createElement("div");
-      container.style.cssText = "position:fixed;left:-10000px;top:0;width:800px;background:#fff;";
-      container.innerHTML = `<iframe style="border:0;width:800px;height:10px"></iframe>`;
-      document.body.appendChild(container);
-      const iframe = container.querySelector("iframe")!;
-      iframe.srcdoc = html;
-      await new Promise<void>(res => iframe.addEventListener("load", () => res(), { once: true }));
-      const doc = iframe.contentDocument!;
-      const body = doc.body;
-      // Wait for layout
-      await new Promise(r => setTimeout(r, 200));
-      iframe.style.height = body.scrollHeight + "px";
-
-      const canvas = await html2canvas(body, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
-      document.body.removeChild(container);
-
-      const pdf = new jsPDF({ orientation: "p", unit: "mm", format: "a4" });
-      const pageW = pdf.internal.pageSize.getWidth();
-      const pageH = pdf.internal.pageSize.getHeight();
-      const margin = 10;
-      const footerH = 10;
-      const usableW = pageW - margin * 2;
-      const usableH = pageH - margin - footerH;
-
-      const imgRatio = canvas.height / canvas.width;
-      const imgW = usableW;
-      const imgH = imgW * imgRatio;
-      // Slice canvas page by page
-      const pxPerMm = canvas.width / usableW;
-      const sliceHpx = usableH * pxPerMm;
-      const totalPages = Math.max(1, Math.ceil(canvas.height / sliceHpx));
-
-      for (let i = 0; i < totalPages; i++) {
-        if (i > 0) pdf.addPage();
-        const sY = i * sliceHpx;
-        const sH = Math.min(sliceHpx, canvas.height - sY);
-        const slice = document.createElement("canvas");
-        slice.width = canvas.width;
-        slice.height = sH;
-        slice.getContext("2d")!.drawImage(canvas, 0, sY, canvas.width, sH, 0, 0, canvas.width, sH);
-        const dataUrl = slice.toDataURL("image/jpeg", 0.92);
-        pdf.addImage(dataUrl, "JPEG", margin, margin, imgW, (sH / pxPerMm));
-
-        // Footer with page number
-        pdf.setFontSize(9);
-        pdf.setTextColor(100);
-        pdf.text(`Mak.Agency — Analyseur Multi-CV IA`, margin, pageH - 4);
-        pdf.text(`${i + 1} / ${totalPages}`, pageW - margin, pageH - 4, { align: "right" });
-      }
-
-      pdf.save(filename);
-      toast({ title: "PDF généré", description: `${totalPages} page(s) téléchargée(s).` });
+      const blob = await renderHtmlToPdfBlob(html);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+      toast({ title: "PDF généré", description: filename });
     } catch (e: any) {
       toast({ title: "Erreur PDF", description: e?.message ?? String(e), variant: "destructive" });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function exportAllCandidatesZip() {
+    if (!result) return;
+    try {
+      setLoading(true);
+      const { default: JSZip } = await import("jszip");
+      const zip = new JSZip();
+      // Include the global report too
+      const globalBlob = await renderHtmlToPdfBlob(buildReportHtml(result, jobTitle, jobDescription, false));
+      zip.file(`rapport-global.pdf`, globalBlob);
+      for (const c of result.candidates) {
+        const safe = (c.name || "candidat").replace(/[^a-z0-9\-]+/gi, "-").toLowerCase();
+        const blob = await renderHtmlToPdfBlob(buildCandidateHtml(c, jobTitle));
+        zip.file(`fiche-${safe}.pdf`, blob);
+      }
+      const zipBlob = await zip.generateAsync({ type: "blob" });
+      const url = URL.createObjectURL(zipBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `fiches-candidats-${Date.now()}.zip`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast({ title: "Archive ZIP générée", description: `${result.candidates.length + 1} fiches incluses.` });
+    } catch (e: any) {
+      toast({ title: "Erreur ZIP", description: e?.message ?? String(e), variant: "destructive" });
     } finally {
       setLoading(false);
     }
