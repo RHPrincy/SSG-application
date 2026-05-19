@@ -790,8 +790,9 @@ ${c.questionsEntretien.map((q, idx) => `<p><strong>Question ${idx + 1}</strong><
 }
 
 function buildCandidateHtml(c: AnalysisResult["candidates"][number], jobTitle: string): string {
-  const css = `body{font-family:Inter,Arial,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#0f172a;line-height:1.5}h1,h2,h3{color:#1e293b}.score{display:inline-block;padding:.2rem .6rem;border-radius:999px;font-weight:bold;border:1px solid;font-size:.85rem}.s-hi{background:#dcfce7;color:#15803d;border-color:#86efac}.s-mid{background:#fef3c7;color:#b45309;border-color:#fcd34d}.s-lo{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}.card{border:1px solid #e2e8f0;border-radius:8px;padding:1rem;margin:1rem 0;page-break-inside:avoid}.pf{color:#15803d}.pa{color:#b45309}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.kpi{display:inline-block;background:#f1f5f9;padding:.3rem .6rem;border-radius:6px;margin:.15rem;font-size:.8rem}@media print{body{margin:.5rem auto;max-width:100%}.card{break-inside:avoid}}`;
+  const css = `body{font-family:Inter,Arial,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#0f172a;line-height:1.5}h1,h2,h3{color:#1e293b}.score{display:inline-block;padding:.2rem .6rem;border-radius:999px;font-weight:bold;border:1px solid;font-size:.85rem}.s-hi{background:#dcfce7;color:#15803d;border-color:#86efac}.s-mid{background:#fef3c7;color:#b45309;border-color:#fcd34d}.s-lo{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}.card{border:1px solid #e2e8f0;border-radius:8px;padding:1rem;margin:1rem 0;page-break-inside:avoid}.pf{color:#15803d}.pa{color:#b45309}.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.kpi{display:inline-block;background:#f1f5f9;padding:.3rem .6rem;border-radius:6px;margin:.15rem;font-size:.8rem}.star-q{margin-bottom:1rem}.star-q div{margin:.15rem 0}.star-label{font-weight:bold;color:#1e3a5f}@media print{body{margin:.5rem auto;max-width:100%}.card{break-inside:avoid}}`;
   const cls = (s: number) => s >= 80 ? "s-hi" : s >= 60 ? "s-mid" : "s-lo";
+  const starHtml = (q: AnalysisResult["candidates"][number]["questionsEntretien"][number]) => `<div class="star-q"><div><span class="star-label">Situation :</span> ${q.situation}</div><div><span class="star-label">Tâche :</span> ${q.tache}</div><div><span class="star-label">Action :</span> ${q.action}</div><div><span class="star-label">Résultat :</span> ${q.resultat}</div></div>`;
   const body = `
 <h1>Fiche candidat — ${c.name}</h1>
 <p><strong>Poste visé :</strong> ${jobTitle || "—"}</p>
@@ -857,7 +858,7 @@ function buildCandidateHtml(c: AnalysisResult["candidates"][number], jobTitle: s
 
 <div class="card">
   <h2>Questions d'entretien suggérées (STAR)</h2>
-  <ol>${c.questionsEntretien.map(q => `<li>${q}</li>`).join("")}</ol>
+  ${c.questionsEntretien.map((q, idx) => `<p><strong>Question ${idx + 1}</strong></p>${starHtml(q)}`).join("")}
 </div>
 
 <hr><p style="font-size:.75rem;color:#64748b">Généré par Mak.Agency — Analyseur Multi-CV IA</p>`;
