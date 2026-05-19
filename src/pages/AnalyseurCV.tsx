@@ -63,7 +63,12 @@ type AnalysisResult = {
     };
     matching: string[];
     commentaireIA: string;
-    questionsEntretien: string[];
+    questionsEntretien: Array<{
+      situation: string;
+      tache: string;
+      action: string;
+      resultat: string;
+    }>;
   }>;
   scoreMoyen: number;
   synthese: string;
