@@ -229,6 +229,22 @@ Bien cordialement, Camille Lefevre`,
     a.click(); URL.revokeObjectURL(url);
   }
 
+  function exportPdf() {
+    if (!result) return;
+    const html = buildReportHtml(result, jobTitle, jobDescription, true);
+    const w = window.open("", "_blank");
+    if (!w) {
+      toast({ title: "Pop-up bloquée", description: "Autorisez les pop-ups pour exporter en PDF.", variant: "destructive" });
+      return;
+    }
+    w.document.write(html);
+    w.document.close();
+    w.focus();
+    // Wait for fonts/styles, then trigger print dialog (user choisit "Enregistrer en PDF")
+    setTimeout(() => w.print(), 400);
+  }
+
+
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
