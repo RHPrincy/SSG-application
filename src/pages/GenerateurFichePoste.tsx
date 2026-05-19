@@ -264,6 +264,21 @@ export default function GenerateurFichePoste() {
                   placeholder="Décrivez les missions principales, l'environnement, les défis du poste..." />
               </Field>
 
+              <Field label="Missions principales *" htmlFor="missions">
+                <Textarea id="missions" rows={5} value={form.missions} onChange={(e) => set("missions", e.target.value)}
+                  placeholder={"Décrivez les missions principales du poste, par exemple :\n- Piloter la stratégie marketing digitale\n- Manager une équipe de 3 personnes\n- Définir et suivre les KPIs"} />
+              </Field>
+
+              <Field label="Compétences techniques requises *" htmlFor="hardSkillsInput">
+                <Textarea id="hardSkillsInput" rows={5} value={form.hardSkillsInput} onChange={(e) => set("hardSkillsInput", e.target.value)}
+                  placeholder={"Listez les compétences techniques, par exemple :\n- Maîtrise de Google Analytics et Google Ads\n- SEO / SEA / SEM\n- CRM (Salesforce, HubSpot)"} />
+              </Field>
+
+              <Field label="Soft skills recherchés" htmlFor="softSkillsInput">
+                <Textarea id="softSkillsInput" rows={5} value={form.softSkillsInput} onChange={(e) => set("softSkillsInput", e.target.value)}
+                  placeholder={"Optionnel. Par exemple :\n- Leadership et capacité à fédérer\n- Esprit d'analyse et de synthèse\n- Excellente communication orale et écrite"} />
+              </Field>
+
               <div>
                 <Label className="block mb-3">Options supplémentaires</Label>
                 <div className="grid sm:grid-cols-2 gap-3">
