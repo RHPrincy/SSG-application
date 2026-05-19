@@ -633,8 +633,15 @@ Bien cordialement, Camille Lefevre`,
                       {/* Interview questions */}
                       <div className="bg-primary/5 rounded-lg p-4">
                         <h3 className="font-semibold mb-2 flex items-center gap-2"><MessageSquare className="w-4 h-4" /> Questions d'entretien suggérées (STAR)</h3>
-                        <ol className="space-y-2 text-sm list-decimal list-inside">
-                          {c.questionsEntretien.map((q, i) => <li key={i}>{q}</li>)}
+                        <ol className="space-y-4 text-sm list-decimal list-inside">
+                          {c.questionsEntretien.map((q, i) => (
+                            <li key={i} className="space-y-1">
+                              <div><span className="font-semibold text-primary">Situation :</span> {q.situation}</div>
+                              <div><span className="font-semibold text-primary">Tâche :</span> {q.tache}</div>
+                              <div><span className="font-semibold text-primary">Action :</span> {q.action}</div>
+                              <div><span className="font-semibold text-primary">Résultat :</span> {q.resultat}</div>
+                            </li>
+                          ))}
                         </ol>
                       </div>
 
