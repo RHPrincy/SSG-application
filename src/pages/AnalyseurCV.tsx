@@ -300,7 +300,7 @@ Bien cordialement, Camille Lefevre`,
         pdf.text(`${i + 1} / ${totalPages}`, pageW - margin, pageH - 4, { align: "right" });
       }
 
-      pdf.save(`rapport-candidatures-${Date.now()}.pdf`);
+      pdf.save(filename);
       toast({ title: "PDF généré", description: `${totalPages} page(s) téléchargée(s).` });
     } catch (e: any) {
       toast({ title: "Erreur PDF", description: e?.message ?? String(e), variant: "destructive" });
