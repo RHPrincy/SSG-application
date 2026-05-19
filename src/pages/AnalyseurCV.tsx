@@ -231,13 +231,24 @@ Bien cordialement, Camille Lefevre`,
 
   async function exportPdf() {
     if (!result) return;
+    await renderHtmlToPdf(buildReportHtml(result, jobTitle, jobDescription, false), `rapport-candidatures-${Date.now()}.pdf`);
+  }
+
+  async function exportCandidatePdf(candidateId: string) {
+    if (!result) return;
+    const c = result.candidates.find(x => x.id === candidateId);
+    if (!c) return;
+    const safe = (c.name || "candidat").replace(/[^a-z0-9\-]+/gi, "-").toLowerCase();
+    await renderHtmlToPdf(buildCandidateHtml(c, jobTitle), `fiche-${safe}-${Date.now()}.pdf`);
+  }
+
+  async function renderHtmlToPdf(html: string, filename: string) {
     try {
       setLoading(true);
       const [{ default: jsPDF }, { default: html2canvas }] = await Promise.all([
         import("jspdf"),
         import("html2canvas"),
       ]);
-      const html = buildReportHtml(result, jobTitle, jobDescription, false);
       // Render off-screen
       const container = document.createElement("div");
       container.style.cssText = "position:fixed;left:-10000px;top:0;width:800px;background:#fff;";
