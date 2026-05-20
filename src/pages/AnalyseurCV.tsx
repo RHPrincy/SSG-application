@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Slider } from "@/components/ui/slider";
 import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { parseFileToText } from "@/lib/fileParsers";
@@ -101,6 +102,7 @@ export default function AnalyseurCV() {
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<"global" | "cv" | "lm">("global");
+  const [zipProgress, setZipProgress] = useState<{ current: number; total: number; label: string } | null>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
   const totalWeight = weights.experience + weights.hardSkills + weights.softSkills + weights.coverLetter + weights.fit;
@@ -316,18 +318,29 @@ Bien cordialement, Camille Lefevre`,
 
   async function exportAllCandidatesZip() {
     if (!result) return;
+    const total = result.candidates.length + 1;
     try {
       setLoading(true);
+      setZipProgress({ current: 0, total, label: "Préparation…" });
       const { default: JSZip } = await import("jszip");
       const zip = new JSZip();
-      // Include the global report too
+
+      setZipProgress({ current: 0, total, label: "Rapport global" });
       const globalBlob = await renderHtmlToPdfBlob(buildReportHtml(result, jobTitle, jobDescription, false));
       zip.file(`rapport-global.pdf`, globalBlob);
+      setZipProgress({ current: 1, total, label: "Rapport global" });
+
+      let i = 1;
       for (const c of result.candidates) {
+        setZipProgress({ current: i, total, label: c.name || `Candidat ${i}` });
         const safe = (c.name || "candidat").replace(/[^a-z0-9\-]+/gi, "-").toLowerCase();
         const blob = await renderHtmlToPdfBlob(buildCandidateHtml(c, jobTitle));
         zip.file(`fiche-${safe}.pdf`, blob);
+        i++;
+        setZipProgress({ current: i, total, label: c.name || `Candidat ${i - 1}` });
       }
+
+      setZipProgress({ current: total, total, label: "Compression de l'archive…" });
       const zipBlob = await zip.generateAsync({ type: "blob" });
       const url = URL.createObjectURL(zipBlob);
       const a = document.createElement("a");
@@ -340,6 +353,7 @@ Bien cordialement, Camille Lefevre`,
       toast({ title: "Erreur ZIP", description: e?.message ?? String(e), variant: "destructive" });
     } finally {
       setLoading(false);
+      setZipProgress(null);
     }
   }
 
@@ -536,6 +550,21 @@ Bien cordialement, Camille Lefevre`,
                     <RefreshCw className="w-4 h-4" /> Analyser d'autres candidatures
                   </Button>
                 </div>
+
+                {zipProgress && (
+                  <div className="mt-4 p-4 rounded-lg border bg-muted/30">
+                    <div className="flex items-center justify-between text-sm mb-2">
+                      <span className="flex items-center gap-2 font-medium">
+                        <Loader2 className="w-4 h-4 animate-spin text-primary" />
+                        Génération du ZIP — {zipProgress.label}
+                      </span>
+                      <span className="text-muted-foreground tabular-nums">
+                        {Math.min(zipProgress.current, zipProgress.total)} / {zipProgress.total}
+                      </span>
+                    </div>
+                    <Progress value={(zipProgress.current / zipProgress.total) * 100} />
+                  </div>
+                )}
               </CardContent>
             </Card>
 
