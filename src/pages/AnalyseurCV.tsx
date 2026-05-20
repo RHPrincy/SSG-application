@@ -347,11 +347,18 @@ Bien cordialement, Camille Lefevre`,
       setZipProgress({ current: 1, total, label: "Rapport global" });
 
       let i = 1;
+      const used = new Set<string>(["rapport-global"]);
+      const pad = String(result.candidates.length).length;
       for (const c of result.candidates) {
         setZipProgress({ current: i, total, label: c.name || `Candidat ${i}` });
-        const safe = (c.name || "candidat").replace(/[^a-z0-9\-]+/gi, "-").toLowerCase();
+        const slug = slugifyName(c.name, `candidat-${String(i).padStart(pad, "0")}`);
+        let base = `${String(i).padStart(pad, "0")}-${slug}`;
+        let unique = base;
+        let n = 2;
+        while (used.has(unique)) unique = `${base}-${n++}`;
+        used.add(unique);
         const blob = await renderHtmlToPdfBlob(buildCandidateHtml(c, jobTitle));
-        zip.file(`fiche-${safe}.pdf`, blob);
+        zip.file(`fiche-${unique}.pdf`, blob);
         i++;
         setZipProgress({ current: i, total, label: c.name || `Candidat ${i - 1}` });
       }
