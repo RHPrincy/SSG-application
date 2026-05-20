@@ -101,6 +101,7 @@ export default function AnalyseurCV() {
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState<"global" | "cv" | "lm">("global");
+  const [zipProgress, setZipProgress] = useState<{ current: number; total: number; label: string } | null>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
   const totalWeight = weights.experience + weights.hardSkills + weights.softSkills + weights.coverLetter + weights.fit;
