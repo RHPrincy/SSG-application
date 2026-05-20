@@ -12,6 +12,7 @@ const serviceSubLinks = [
   { label: "Prototypes & MVP IA", href: "/services/mvp-ia" },
   { label: "Intégrations outils", href: "/services/integrations" },
   { label: "Calcul de votre ROI", href: "/calcul-roi" },
+  { label: "Assistant IA Juridique (Lexora)", href: "/assistant-ia-juridique" },
 ];
 
 const navLinks = [
