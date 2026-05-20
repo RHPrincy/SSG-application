@@ -82,7 +82,7 @@ export default function AssistantIAJuridique() {
         </section>
 
         {/* TABS */}
-        <section className="container">
+        <section className="container px-2 sm:px-4 md:px-8">
           <Tabs value={tab} onValueChange={setTab}>
             <TabsList className="flex md:grid w-full md:max-w-2xl md:grid-cols-3 h-auto p-1.5 gap-1 overflow-x-auto md:overflow-visible">
               <TabsTrigger value="chat" className="gap-2 py-2.5 flex-shrink-0 whitespace-nowrap">
@@ -244,9 +244,9 @@ function ChatTab() {
       )}
 
       <div ref={scrollRef} className="h-[520px] overflow-y-auto">
-        <div className="p-6 space-y-5">
+        <div className="p-3 sm:p-6 space-y-5">
           {messages.map((m, i) => (
-            <div key={i} className={`flex gap-3 ${m.role === "user" ? "justify-end" : ""}`}>
+            <div key={i} className={`flex gap-2 sm:gap-3 ${m.role === "user" ? "justify-end" : ""}`}>
               {m.role === "assistant" && (
                 <div className="size-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                   <Scale className="size-4 text-primary" />
@@ -255,8 +255,8 @@ function ChatTab() {
               <div
                 className={
                   m.role === "user"
-                    ? "max-w-[80%] rounded-2xl rounded-tr-sm bg-primary text-primary-foreground px-4 py-2.5 text-sm"
-                    : "max-w-[85%] text-sm"
+                    ? "max-w-[85%] rounded-2xl rounded-tr-sm bg-primary text-primary-foreground px-4 py-2.5 text-sm"
+                    : "max-w-[90%] text-sm min-w-0"
                 }
               >
                 {m.role === "user" ? (
@@ -264,7 +264,7 @@ function ChatTab() {
                 ) : m.content === "" ? (
                   <Loader2 className="size-4 animate-spin text-muted-foreground" />
                 ) : (
-                  <div className="prose prose-sm max-w-none prose-headings:font-semibold prose-p:leading-relaxed prose-table:text-xs prose-th:bg-muted prose-th:font-semibold prose-td:py-1.5 prose-td:px-2 prose-th:py-1.5 prose-th:px-2 prose-table:border prose-table:border-border [&_table]:border-collapse [&_td]:border [&_th]:border [&_td]:border-border [&_th]:border-border">
+                  <div className="prose prose-sm max-w-none break-words prose-headings:font-semibold prose-p:leading-relaxed prose-table:text-xs prose-th:bg-muted prose-th:font-semibold prose-td:py-1.5 prose-td:px-2 prose-th:py-1.5 prose-th:px-2 prose-table:border prose-table:border-border [&_table]:border-collapse [&_td]:border [&_th]:border [&_td]:border-border [&_th]:border-border [&_pre]:overflow-x-auto">
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
                   </div>
                 )}
