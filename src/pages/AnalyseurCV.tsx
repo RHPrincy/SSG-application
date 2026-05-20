@@ -317,18 +317,29 @@ Bien cordialement, Camille Lefevre`,
 
   async function exportAllCandidatesZip() {
     if (!result) return;
+    const total = result.candidates.length + 1;
     try {
       setLoading(true);
+      setZipProgress({ current: 0, total, label: "Préparation…" });
       const { default: JSZip } = await import("jszip");
       const zip = new JSZip();
-      // Include the global report too
+
+      setZipProgress({ current: 0, total, label: "Rapport global" });
       const globalBlob = await renderHtmlToPdfBlob(buildReportHtml(result, jobTitle, jobDescription, false));
       zip.file(`rapport-global.pdf`, globalBlob);
+      setZipProgress({ current: 1, total, label: "Rapport global" });
+
+      let i = 1;
       for (const c of result.candidates) {
+        setZipProgress({ current: i, total, label: c.name || `Candidat ${i}` });
         const safe = (c.name || "candidat").replace(/[^a-z0-9\-]+/gi, "-").toLowerCase();
         const blob = await renderHtmlToPdfBlob(buildCandidateHtml(c, jobTitle));
         zip.file(`fiche-${safe}.pdf`, blob);
+        i++;
+        setZipProgress({ current: i, total, label: c.name || `Candidat ${i - 1}` });
       }
+
+      setZipProgress({ current: total, total, label: "Compression de l'archive…" });
       const zipBlob = await zip.generateAsync({ type: "blob" });
       const url = URL.createObjectURL(zipBlob);
       const a = document.createElement("a");
@@ -341,6 +352,7 @@ Bien cordialement, Camille Lefevre`,
       toast({ title: "Erreur ZIP", description: e?.message ?? String(e), variant: "destructive" });
     } finally {
       setLoading(false);
+      setZipProgress(null);
     }
   }
 
