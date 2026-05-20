@@ -241,11 +241,27 @@ Bien cordialement, Camille Lefevre`,
     await renderHtmlToPdf(buildReportHtml(result, jobTitle, jobDescription, false), `rapport-candidatures-${Date.now()}.pdf`);
   }
 
+  function slugifyName(name?: string, fallback = "candidat"): string {
+    const base = (name || "").trim();
+    if (!base) return fallback;
+    const slug = base
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")           // strip accents
+      .replace(/['’`]/g, "")                       // drop apostrophes
+      .replace(/&/g, "et")
+      .replace(/[^a-zA-Z0-9]+/g, "-")             // non-alnum → dash
+      .replace(/-+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .toLowerCase()
+      .slice(0, 60);
+    return slug || fallback;
+  }
+
   async function exportCandidatePdf(candidateId: string) {
     if (!result) return;
     const c = result.candidates.find(x => x.id === candidateId);
     if (!c) return;
-    const safe = (c.name || "candidat").replace(/[^a-z0-9\-]+/gi, "-").toLowerCase();
+    const safe = slugifyName(c.name);
     await renderHtmlToPdf(buildCandidateHtml(c, jobTitle), `fiche-${safe}-${Date.now()}.pdf`);
   }
 
@@ -331,11 +347,18 @@ Bien cordialement, Camille Lefevre`,
       setZipProgress({ current: 1, total, label: "Rapport global" });
 
       let i = 1;
+      const used = new Set<string>(["rapport-global"]);
+      const pad = String(result.candidates.length).length;
       for (const c of result.candidates) {
         setZipProgress({ current: i, total, label: c.name || `Candidat ${i}` });
-        const safe = (c.name || "candidat").replace(/[^a-z0-9\-]+/gi, "-").toLowerCase();
+        const slug = slugifyName(c.name, `candidat-${String(i).padStart(pad, "0")}`);
+        let base = `${String(i).padStart(pad, "0")}-${slug}`;
+        let unique = base;
+        let n = 2;
+        while (used.has(unique)) unique = `${base}-${n++}`;
+        used.add(unique);
         const blob = await renderHtmlToPdfBlob(buildCandidateHtml(c, jobTitle));
-        zip.file(`fiche-${safe}.pdf`, blob);
+        zip.file(`fiche-${unique}.pdf`, blob);
         i++;
         setZipProgress({ current: i, total, label: c.name || `Candidat ${i - 1}` });
       }
