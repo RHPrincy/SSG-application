@@ -241,11 +241,27 @@ Bien cordialement, Camille Lefevre`,
     await renderHtmlToPdf(buildReportHtml(result, jobTitle, jobDescription, false), `rapport-candidatures-${Date.now()}.pdf`);
   }
 
+  function slugifyName(name?: string, fallback = "candidat"): string {
+    const base = (name || "").trim();
+    if (!base) return fallback;
+    const slug = base
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")           // strip accents
+      .replace(/['’`]/g, "")                       // drop apostrophes
+      .replace(/&/g, "et")
+      .replace(/[^a-zA-Z0-9]+/g, "-")             // non-alnum → dash
+      .replace(/-+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .toLowerCase()
+      .slice(0, 60);
+    return slug || fallback;
+  }
+
   async function exportCandidatePdf(candidateId: string) {
     if (!result) return;
     const c = result.candidates.find(x => x.id === candidateId);
     if (!c) return;
-    const safe = (c.name || "candidat").replace(/[^a-z0-9\-]+/gi, "-").toLowerCase();
+    const safe = slugifyName(c.name);
     await renderHtmlToPdf(buildCandidateHtml(c, jobTitle), `fiche-${safe}-${Date.now()}.pdf`);
   }
 
