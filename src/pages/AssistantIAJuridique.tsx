@@ -84,15 +84,15 @@ export default function AssistantIAJuridique() {
         {/* TABS */}
         <section className="container">
           <Tabs value={tab} onValueChange={setTab}>
-            <TabsList className="grid w-full max-w-2xl grid-cols-3 h-auto p-1.5">
-              <TabsTrigger value="chat" className="gap-2 py-2.5">
-                <MessageSquare className="size-4" /> Chat expert
+            <TabsList className="flex md:grid w-full md:max-w-2xl md:grid-cols-3 h-auto p-1.5 gap-1 overflow-x-auto md:overflow-visible">
+              <TabsTrigger value="chat" className="gap-2 py-2.5 flex-shrink-0 whitespace-nowrap">
+                <MessageSquare className="size-4 shrink-0" /> Chat expert
               </TabsTrigger>
-              <TabsTrigger value="analyse" className="gap-2 py-2.5">
-                <FileSearch className="size-4" /> Analyse de contrat
+              <TabsTrigger value="analyse" className="gap-2 py-2.5 flex-shrink-0 whitespace-nowrap">
+                <FileSearch className="size-4 shrink-0" /> Analyse de contrat
               </TabsTrigger>
-              <TabsTrigger value="generation" className="gap-2 py-2.5">
-                <FilePlus2 className="size-4" /> Génération
+              <TabsTrigger value="generation" className="gap-2 py-2.5 flex-shrink-0 whitespace-nowrap">
+                <FilePlus2 className="size-4 shrink-0" /> Génération
               </TabsTrigger>
             </TabsList>
 
