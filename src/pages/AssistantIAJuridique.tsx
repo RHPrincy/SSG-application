@@ -243,7 +243,7 @@ function ChatTab() {
         </div>
       )}
 
-      <ScrollArea className="h-[520px]" ref={scrollRef as any}>
+      <div ref={scrollRef} className="h-[520px] overflow-y-auto">
         <div className="p-6 space-y-5">
           {messages.map((m, i) => (
             <div key={i} className={`flex gap-3 ${m.role === "user" ? "justify-end" : ""}`}>
@@ -272,7 +272,7 @@ function ChatTab() {
             </div>
           ))}
         </div>
-      </ScrollArea>
+      </div>
 
       <form onSubmit={send} className="border-t bg-background p-3">
         <div className="flex items-end gap-2">
