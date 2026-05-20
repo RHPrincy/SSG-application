@@ -82,7 +82,7 @@ export default function AssistantIAJuridique() {
         </section>
 
         {/* TABS */}
-        <section className="container">
+        <section className="container px-2 sm:px-4 md:px-8">
           <Tabs value={tab} onValueChange={setTab}>
             <TabsList className="flex md:grid w-full md:max-w-2xl md:grid-cols-3 h-auto p-1.5 gap-1 overflow-x-auto md:overflow-visible">
               <TabsTrigger value="chat" className="gap-2 py-2.5 flex-shrink-0 whitespace-nowrap">
