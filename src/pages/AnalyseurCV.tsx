@@ -550,6 +550,21 @@ Bien cordialement, Camille Lefevre`,
                     <RefreshCw className="w-4 h-4" /> Analyser d'autres candidatures
                   </Button>
                 </div>
+
+                {zipProgress && (
+                  <div className="mt-4 p-4 rounded-lg border bg-muted/30">
+                    <div className="flex items-center justify-between text-sm mb-2">
+                      <span className="flex items-center gap-2 font-medium">
+                        <Loader2 className="w-4 h-4 animate-spin text-primary" />
+                        Génération du ZIP — {zipProgress.label}
+                      </span>
+                      <span className="text-muted-foreground tabular-nums">
+                        {Math.min(zipProgress.current, zipProgress.total)} / {zipProgress.total}
+                      </span>
+                    </div>
+                    <Progress value={(zipProgress.current / zipProgress.total) * 100} />
+                  </div>
+                )}
               </CardContent>
             </Card>
 
