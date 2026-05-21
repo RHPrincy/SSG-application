@@ -244,17 +244,7 @@ export default function EvaluateurCV() {
       <main className="pt-24 pb-16 print:pt-0">
         <div className="container mx-auto px-4 max-w-6xl">
           {/* Suite nav */}
-          <div className="flex flex-wrap gap-2 mb-6 print:hidden">
-            <Link to="/generateur-questions-entretien">
-              <Button variant="outline" size="sm"><ClipboardList className="mr-2 h-4 w-4" />Générateur de questions</Button>
-            </Link>
-            <Link to="/compte-rendu-entretien">
-              <Button variant="outline" size="sm"><FileText className="mr-2 h-4 w-4" />Compte-rendu d'entretien</Button>
-            </Link>
-            <Button variant="default" size="sm" className="pointer-events-none">
-              <Users className="mr-2 h-4 w-4" />Évaluateur de CV
-            </Button>
-          </div>
+          <SuiteNav className="mb-6" />
 
           <header className="mb-8 print:hidden">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium mb-3">
