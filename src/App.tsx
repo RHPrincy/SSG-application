@@ -58,6 +58,7 @@ const App = () => (
             <Route path="/assistant-ia" element={<AssistantIA />} />
             <Route path="/generateur-fiche-poste" element={<GenerateurFichePoste />} />
             <Route path="/analyseur-cv" element={<AnalyseurCV />} />
+            <Route path="/generateur-questions-entretien" element={<GenerateurQuestionsEntretien />} />
             <Route path="/assistant-ia-juridique" element={<AssistantIAJuridique />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
