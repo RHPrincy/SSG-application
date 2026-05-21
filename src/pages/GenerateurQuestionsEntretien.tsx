@@ -210,24 +210,14 @@ export default function GenerateurQuestionsEntretien() {
 
       {/* Nav entre outils STAR */}
       <div className="container mx-auto px-4 pt-20 print:hidden">
-        <div className="flex flex-wrap gap-2 max-w-4xl mx-auto">
-          <Button variant="default" size="sm" className="pointer-events-none">Générateur de questions</Button>
-          <Link to="/compte-rendu-entretien">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                try {
-                  sessionStorage.setItem("starInterviewContext", JSON.stringify({ jobDescription, candidateProfile, seniority }));
-                } catch { /* ignore */ }
-              }}
-            >
-              Compte-rendu d'entretien
-            </Button>
-          </Link>
-          <Link to="/evaluateur-cv">
-            <Button variant="outline" size="sm">Évaluateur de CV</Button>
-          </Link>
+        <div className="max-w-4xl mx-auto">
+          <SuiteNav
+            onNavigate={() => {
+              try {
+                sessionStorage.setItem("starInterviewContext", JSON.stringify({ jobDescription, candidateProfile, seniority }));
+              } catch { /* ignore */ }
+            }}
+          />
         </div>
       </div>
 
