@@ -93,6 +93,66 @@ function newCandidate(): Candidate {
   return { id: crypto.randomUUID(), cv: "", coverLetter: "" };
 }
 
+const n = (v: unknown, d = 0): number => {
+  const x = typeof v === "number" ? v : Number(v);
+  return Number.isFinite(x) ? Math.round(x) : d;
+};
+const arr = <T,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
+const str = (v: unknown, d = ""): string => (typeof v === "string" ? v : d);
+
+function normalizeResult(raw: any): AnalysisResult {
+  const candidates = arr<any>(raw?.candidates).map((c: any) => {
+    const cv = c?.cvAnalysis ?? {};
+    const lm = c?.coverLetterAnalysis ?? {};
+    const bd = c?.breakdown ?? {};
+    return {
+      id: str(c?.id, crypto.randomUUID()),
+      name: str(c?.name, "Candidat"),
+      title: str(c?.title, "—"),
+      scoreCv: n(c?.scoreCv),
+      scoreCoverLetter: n(c?.scoreCoverLetter),
+      scoreGlobal: n(c?.scoreGlobal),
+      breakdown: {
+        experience: n(bd.experience),
+        hardSkills: n(bd.hardSkills),
+        softSkills: n(bd.softSkills),
+        coverLetter: n(bd.coverLetter),
+        fit: n(bd.fit),
+      },
+      cvAnalysis: {
+        experiences: arr<string>(cv.experiences),
+        formations: arr<string>(cv.formations),
+        competences: arr<string>(cv.competences),
+        pointsForts: arr<string>(cv.pointsForts),
+        pointsFaibles: arr<string>(cv.pointsFaibles),
+      },
+      coverLetterAnalysis: {
+        scoreAccroche: n(lm.scoreAccroche),
+        scorePersonnalisation: n(lm.scorePersonnalisation),
+        scoreMotivations: n(lm.scoreMotivations),
+        scoreRedaction: n(lm.scoreRedaction),
+        scorePertinence: n(lm.scorePertinence),
+        pointsForts: arr<string>(lm.pointsForts),
+        axesAmelioration: arr<string>(lm.axesAmelioration),
+        synthese: str(lm.synthese),
+      },
+      matching: arr<string>(c?.matching),
+      commentaireIA: str(c?.commentaireIA),
+      questionsEntretien: arr<any>(c?.questionsEntretien).map((q: any) => ({
+        situation: str(q?.situation),
+        tache: str(q?.tache),
+        action: str(q?.action),
+        resultat: str(q?.resultat),
+      })),
+    };
+  });
+  return {
+    candidates,
+    scoreMoyen: n(raw?.scoreMoyen),
+    synthese: str(raw?.synthese),
+  };
+}
+
 export default function AnalyseurCV() {
   const [jobDescription, setJobDescription] = useState("");
   const [jobTitle, setJobTitle] = useState("");
