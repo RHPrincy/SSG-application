@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import SuiteNav from "@/components/SuiteNav";
 import {
   Loader2, Sparkles, FileDown, FileSpreadsheet, Copy, Plus, Trash2,
   CheckCircle2, AlertTriangle, XCircle, ClipboardList, FileText,
