@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import SuiteNav from "@/components/SuiteNav";
+import PrivacyBanner from "@/components/PrivacyBanner";
 import {
   Loader2, Sparkles, FileDown, FileText, Copy, Plus, CheckCircle2,
   AlertTriangle, XCircle, ListChecks, Star, ClipboardList, Edit3, Share2,
@@ -270,6 +271,8 @@ ${r.missingFollowUpQuestions.map(x => "• " + x).join("\n")}
               Saisissez vos notes brutes — l'IA génère un compte-rendu professionnel, structuré et objectif basé sur la méthode STAR.
             </p>
           </header>
+
+          <PrivacyBanner variant="compact" className="mb-6 print:hidden" />
 
           {!report && (
             <div className="grid gap-6 lg:grid-cols-3 print:hidden">
