@@ -258,19 +258,7 @@ ${r.missingFollowUpQuestions.map(x => "• " + x).join("\n")}
       <main className="pt-24 pb-16 print:pt-0">
         <div className="container mx-auto px-4 max-w-6xl">
           {/* Tabs nav entre les deux outils */}
-          <div className="flex flex-wrap gap-2 mb-6 print:hidden">
-            <Link to="/generateur-questions-entretien">
-              <Button variant="outline" size="sm">
-                <ClipboardList className="mr-2 h-4 w-4" />Générateur de questions
-              </Button>
-            </Link>
-            <Button variant="default" size="sm" className="pointer-events-none">
-              <FileText className="mr-2 h-4 w-4" />Compte-rendu d'entretien
-            </Button>
-            <Link to="/evaluateur-cv">
-              <Button variant="outline" size="sm">Évaluateur de CV</Button>
-            </Link>
-          </div>
+          <SuiteNav className="mb-6" />
 
           <header className="mb-8 print:hidden">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium mb-3">
