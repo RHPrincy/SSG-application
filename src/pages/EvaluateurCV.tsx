@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import SuiteNav from "@/components/SuiteNav";
+import PrivacyBanner from "@/components/PrivacyBanner";
 import {
   Loader2, Sparkles, FileDown, FileSpreadsheet, Copy, Plus, Trash2,
   CheckCircle2, AlertTriangle, XCircle, ClipboardList, FileText,
@@ -256,6 +257,8 @@ export default function EvaluateurCV() {
               Déposez une fiche de poste et plusieurs CV — obtenez un scoring objectif pondéré (expérience 40% · hard skills 30% · séniorité 15% · formation 10% · stabilité 5%) et un classement clair.
             </p>
           </header>
+
+          <PrivacyBanner className="mb-6 print:hidden" />
 
           {/* Quick examples */}
           <div className="flex flex-wrap gap-2 mb-6 print:hidden">

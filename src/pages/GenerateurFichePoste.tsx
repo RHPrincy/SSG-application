@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import SuiteNav from "@/components/SuiteNav";
+import PrivacyBanner from "@/components/PrivacyBanner";
 import { Loader2, Sparkles, FileDown, FileText, Pencil, RefreshCw, Wand2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -167,6 +168,7 @@ export default function GenerateurFichePoste() {
       <div className="container mx-auto px-4 pt-20 print:hidden">
         <div className="max-w-4xl mx-auto">
           <SuiteNav />
+          <PrivacyBanner variant="compact" className="mt-4" />
         </div>
       </div>
 

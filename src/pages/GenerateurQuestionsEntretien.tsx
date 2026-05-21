@@ -19,6 +19,7 @@ import { Progress } from "@/components/ui/progress";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import SuiteNav from "@/components/SuiteNav";
+import PrivacyBanner from "@/components/PrivacyBanner";
 
 type CategoryType = "technique" | "comportementale" | "points_a_creuser";
 
@@ -219,6 +220,7 @@ export default function GenerateurQuestionsEntretien() {
               } catch { /* ignore */ }
             }}
           />
+          <PrivacyBanner variant="compact" className="mt-4" />
         </div>
       </div>
 
