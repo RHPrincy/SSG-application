@@ -222,8 +222,11 @@ export default function GenerateurQuestionsEntretien() {
                 } catch { /* ignore */ }
               }}
             >
-              Compte-rendu d'entretien →
+              Compte-rendu d'entretien
             </Button>
+          </Link>
+          <Link to="/evaluateur-cv">
+            <Button variant="outline" size="sm">Évaluateur de CV</Button>
           </Link>
         </div>
       </div>
