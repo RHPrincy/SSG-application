@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import SuiteNav from "@/components/SuiteNav";
 import {
   Loader2, Sparkles, Upload, X, FileText, ChevronDown, ChevronUp,
   Trophy, TrendingUp, FileDown, RefreshCw, Shield, MessageSquare,
@@ -392,6 +393,7 @@ Bien cordialement, Camille Lefevre`,
       <Navbar />
 
       <main className="container mx-auto px-4 pt-28 pb-16">
+        <SuiteNav className="mb-8 justify-center" />
         {/* Hero */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <Badge className="mb-4" variant="secondary">

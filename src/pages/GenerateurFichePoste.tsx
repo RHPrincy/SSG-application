@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import SuiteNav from "@/components/SuiteNav";
 import { Loader2, Sparkles, FileDown, FileText, Pencil, RefreshCw, Wand2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -161,6 +162,13 @@ export default function GenerateurFichePoste() {
       </Helmet>
 
       <Navbar />
+
+      {/* Nav entre outils RH */}
+      <div className="container mx-auto px-4 pt-20 print:hidden">
+        <div className="max-w-4xl mx-auto">
+          <SuiteNav />
+        </div>
+      </div>
 
       {/* Hero */}
       <section className="gradient-hero text-primary-foreground py-16 md:py-20 print:hidden">
