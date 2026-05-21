@@ -108,7 +108,11 @@ export default function GenerateurQuestionsEntretien() {
       });
       if (error) throw error;
       if ((data as any)?.error) throw new Error((data as any).error);
-      setGuide((data as any).guide as Guide);
+      const raw = (data as any)?.guide;
+      if (!raw || !Array.isArray(raw.categories)) {
+        throw new Error("Réponse IA invalide : aucune catégorie générée.");
+      }
+      setGuide(normalizeGuide(raw));
       setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 200);
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Une erreur est survenue.";
@@ -116,6 +120,38 @@ export default function GenerateurQuestionsEntretien() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const normalizeGuide = (raw: any): Guide => {
+    const defaultLabels = ["Insuffisant", "À développer", "Conforme", "Très bon", "Excellent"];
+    const labelByType: Record<CategoryType, string> = {
+      technique: "Questions Techniques",
+      comportementale: "Questions Comportementales",
+      points_a_creuser: "Points à creuser",
+    };
+    const validTypes: CategoryType[] = ["technique", "comportementale", "points_a_creuser"];
+    const categories: Category[] = (Array.isArray(raw.categories) ? raw.categories : []).map((c: any) => {
+      const type: CategoryType = validTypes.includes(c?.type) ? c.type : "technique";
+      return {
+        type,
+        label: typeof c?.label === "string" && c.label ? c.label : labelByType[type],
+        questions: (Array.isArray(c?.questions) ? c.questions : []).map((q: any): Question => ({
+          question: typeof q?.question === "string" ? q.question : "",
+          relances: {
+            situation: q?.relances?.situation ?? "",
+            tache: q?.relances?.tache ?? "",
+            action: q?.relances?.action ?? "",
+            resultat: q?.relances?.resultat ?? "",
+          },
+          evaluation: Array.isArray(q?.evaluation) ? q.evaluation.filter((x: any) => typeof x === "string") : [],
+          noteLabels: Array.isArray(q?.noteLabels) && q.noteLabels.length === 5 ? q.noteLabels : defaultLabels,
+        })),
+      };
+    });
+    return {
+      summary: typeof raw.summary === "string" ? raw.summary : "",
+      categories,
+    };
   };
 
   const updateQuestion = (catIdx: number, qIdx: number, patch: Partial<Question>) => {
