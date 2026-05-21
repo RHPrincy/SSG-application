@@ -24,6 +24,7 @@ import CalculRoi from "./pages/CalculRoi.tsx";
 import AssistantIA from "./pages/AssistantIA.tsx";
 import GenerateurFichePoste from "./pages/GenerateurFichePoste.tsx";
 import AnalyseurCV from "./pages/AnalyseurCV.tsx";
+import GenerateurQuestionsEntretien from "./pages/GenerateurQuestionsEntretien.tsx";
 import AssistantIAJuridique from "./pages/AssistantIAJuridique.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
