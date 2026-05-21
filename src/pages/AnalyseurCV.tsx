@@ -161,7 +161,11 @@ export default function AnalyseurCV() {
       });
       if (error) throw error;
       if ((data as any)?.error) throw new Error((data as any).error);
-      setResult((data as any).result as AnalysisResult);
+      const raw = (data as any)?.result;
+      if (!raw || !Array.isArray(raw.candidates)) {
+        throw new Error("Réponse IA invalide : aucun candidat analysé.");
+      }
+      setResult(normalizeResult(raw));
       setTimeout(() => resultsRef.current?.scrollIntoView({ behavior: "smooth" }), 100);
     } catch (e: any) {
       toast({ title: "Erreur d'analyse", description: e?.message ?? String(e), variant: "destructive" });
