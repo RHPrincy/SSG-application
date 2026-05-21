@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
 import {
   Loader2, Sparkles, FileDown, FileText, Copy, Plus, Trash2,
   Wand2, Settings, Users, Search, ShieldAlert, ArrowUp, ArrowDown,
@@ -206,6 +207,27 @@ export default function GenerateurQuestionsEntretien() {
       </Helmet>
 
       <Navbar />
+
+      {/* Nav entre outils STAR */}
+      <div className="container mx-auto px-4 pt-20 print:hidden">
+        <div className="flex flex-wrap gap-2 max-w-4xl mx-auto">
+          <Button variant="default" size="sm" className="pointer-events-none">Générateur de questions</Button>
+          <Link to="/compte-rendu-entretien">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                try {
+                  sessionStorage.setItem("starInterviewContext", JSON.stringify({ jobDescription, candidateProfile, seniority }));
+                } catch { /* ignore */ }
+              }}
+            >
+              Compte-rendu d'entretien →
+            </Button>
+          </Link>
+        </div>
+      </div>
+
 
       {/* Hero */}
       <section className="gradient-hero text-primary-foreground py-16 md:py-20 print:hidden">
