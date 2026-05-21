@@ -18,6 +18,7 @@ import {
 import { Progress } from "@/components/ui/progress";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import SuiteNav from "@/components/SuiteNav";
 
 type CategoryType = "technique" | "comportementale" | "points_a_creuser";
 
