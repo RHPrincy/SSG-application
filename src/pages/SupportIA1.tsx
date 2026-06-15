@@ -184,7 +184,7 @@ const SupportIA1 = () => {
 
       {/* Demo Section – cadre vide sans chatbot */}
       <section id="demo" className="py-20 bg-gray-50/70">
-        <div className="container max-w-5xl mx-auto">
+        <div className="container max-w-5xl mx-auto !px-2 sm:!px-6">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -223,7 +223,7 @@ const SupportIA1 = () => {
                 <span className="text-white/80 text-xs">En ligne</span>
               </div>
             </div>
-            <div className="p-4 sm:p-8 md:p-10">
+            <div className="p-2 sm:p-8 md:p-10">
               <h3 className="text-xl font-bold text-gray-900 mb-4">
                 Un agent conversationnel conçu comme un conseiller beauté digital pour Luminéa Beauty
               </h3>
