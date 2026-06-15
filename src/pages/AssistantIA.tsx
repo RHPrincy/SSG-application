@@ -182,7 +182,7 @@ const AssistantIA = () => {
 
       {/* Demo Section */}
       <section id="demo" className="py-20 bg-gray-50/70">
-        <div className="container max-w-5xl mx-auto">
+        <div className="container max-w-5xl mx-auto !px-2 sm:!px-6">
           <motion.div
             initial="hidden"
             whileInView="visible"
