@@ -211,8 +211,6 @@ const SupportIA1 = () => {
             className="bg-white rounded-2xl shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden max-w-3xl mx-auto"
           >
             <div className="bg-gradient-to-r from-blue-600 to-teal-500 px-6 py-4 flex items-center gap-3">
-          >
-            <div className="bg-gradient-to-r from-blue-600 to-teal-500 px-6 py-4 flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
                 <MessageSquare className="text-white" size={16} />
               </div>
