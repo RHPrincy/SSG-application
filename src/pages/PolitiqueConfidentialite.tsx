@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Separator } from "@/components/ui/separator";
-import { Shield, UserCheck, Database, Target, Scale, Lock, Clock, FileKey, Mail, FileText } from "lucide-react";
+import { Shield, UserCheck, Database, Target, Scale, Lock, Clock, FileKey, Mail, FileText, Cookie } from "lucide-react";
 
 const sections = [
   {
