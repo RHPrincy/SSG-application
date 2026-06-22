@@ -25,6 +25,8 @@ const entries: SitemapEntry[] = [
   { path: "/audit-ia", changefreq: "weekly", priority: "0.9" },
   { path: "/support-ia-1", changefreq: "monthly", priority: "0.7" },
   { path: "/assistant-ia", changefreq: "monthly", priority: "0.7" },
+  { path: "/mentions-legales", changefreq: "yearly", priority: "0.5" },
+  { path: "/politique-confidentialite", changefreq: "yearly", priority: "0.5" },
 ];
 
 function generateSitemap(entries: SitemapEntry[]) {
