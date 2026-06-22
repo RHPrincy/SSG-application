@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Separator } from "@/components/ui/separator";
-import { Shield, UserCheck, Database, Target, Scale, Lock, Clock, FileKey, Mail, FileText } from "lucide-react";
+import { Shield, UserCheck, Database, Target, Scale, Lock, Clock, FileKey, Mail, FileText, Cookie } from "lucide-react";
 
 const sections = [
   {
@@ -167,6 +167,85 @@ const sections = [
       <p className="text-muted-foreground">
         La présente politique peut être modifiée à tout moment afin de tenir compte des évolutions légales ou techniques.
       </p>
+    ),
+  },
+  {
+    id: "cookies",
+    icon: Cookie,
+    title: "11. Cookies et traçage",
+    content: (
+      <>
+        <p className="text-muted-foreground mb-4">
+          Lors de votre navigation sur{" "}
+          <a href="https://www.mak.agency" target="_blank" rel="noopener noreferrer" className="text-blue hover:underline">
+            www.mak.agency
+          </a>
+          , des cookies et technologies similaires peuvent être déposés sur votre terminal (ordinateur, tablette, smartphone).
+        </p>
+
+        <h3 className="text-base font-semibold text-foreground mb-3">11.1 Qu'est-ce qu'un cookie ?</h3>
+        <p className="text-muted-foreground mb-4">
+          Un cookie est un petit fichier texte déposé sur votre navigateur lors de la visite d'un site. Il permet de mémoriser des informations relatives à votre navigation et de personnaliser votre expérience.
+        </p>
+
+        <h3 className="text-base font-semibold text-foreground mb-3">11.2 Catégories de cookies utilisés</h3>
+        <div className="space-y-3 mb-4">
+          <div className="bg-card border border-border rounded-xl p-4">
+            <p className="font-semibold text-foreground">Cookies nécessaires</p>
+            <p className="text-sm text-muted-foreground">
+              Indispensables au fonctionnement du site (sécurité, navigation, authentification). Ils ne nécessitent pas de consentement et ne peuvent pas être désactivés.
+            </p>
+          </div>
+          <div className="bg-card border border-border rounded-xl p-4">
+            <p className="font-semibold text-foreground">Cookies de préférences</p>
+            <p className="text-sm text-muted-foreground">
+              Permettent de mémoriser vos choix de langue, de thème et d'affichage afin de personnaliser votre expérience.
+            </p>
+          </div>
+          <div className="bg-card border border-border rounded-xl p-4">
+            <p className="font-semibold text-foreground">Cookies analytiques (statistiques)</p>
+            <p className="text-sm text-muted-foreground">
+              Aident à comprendre comment le site est utilisé grâce à des données anonymisées : pages visitées, temps de passage, interactions.
+            </p>
+          </div>
+          <div className="bg-card border border-border rounded-xl p-4">
+            <p className="font-semibold text-foreground">Cookies marketing</p>
+            <p className="text-sm text-muted-foreground">
+              Utilisés pour proposer des contenus et communications adaptés à vos intérêts. Ces cookies ne sont déposés qu'après votre consentement.
+            </p>
+          </div>
+        </div>
+
+        <h3 className="text-base font-semibold text-foreground mb-3">11.3 Gestion du consentement</h3>
+        <p className="text-muted-foreground mb-4">
+          Lors de votre première visite, une bannière vous informe de l'utilisation des cookies et vous invite à exprimer votre choix. Vous pouvez :
+        </p>
+        <ul className="list-disc pl-5 space-y-1 text-muted-foreground mb-4">
+          <li>accepter l'ensemble des cookies ;</li>
+          <li>refuser tous les cookies optionnels ;</li>
+          <li>personnaliser vos préférences catégorie par catégorie.</li>
+        </ul>
+        <p className="text-muted-foreground mb-4">
+          Votre consentement est valable pour une durée de 6 mois. Passé ce délai, nous vous solliciterons à nouveau.
+        </p>
+
+        <h3 className="text-base font-semibold text-foreground mb-3">11.4 Comment modifier vos préférences</h3>
+        <p className="text-muted-foreground mb-4">
+          Vous pouvez modifier ou retirer votre consentement à tout moment via la bannière de gestion des cookies affichée en bas de votre écran lors de votre première visite, ou en effaçant les cookies de votre navigateur.
+        </p>
+        <p className="text-muted-foreground mb-4">
+          La plupart des navigateurs permettent de gérer les cookies dans leurs paramètres (Chrome, Firefox, Safari, Edge, etc.). Vous pouvez ainsi bloquer certains cookies ou être alerté(e) lors de leur dépôt.
+        </p>
+
+        <h3 className="text-base font-semibold text-foreground mb-3">11.5 Responsable du dépôt des cookies</h3>
+        <p className="text-muted-foreground">
+          Le responsable du traitement des données issues des cookies est Mak Agency SARLU. Pour toute question, contactez{" "}
+          <a href="mailto:contact@mak.agency" className="text-blue hover:underline">
+            contact@mak.agency
+          </a>
+          .
+        </p>
+      </>
     ),
   },
 ];
