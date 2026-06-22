@@ -11,6 +11,10 @@ const Footer = () => (
           Mentions légales
         </Link>
         <span className="hidden md:inline text-navy-light">|</span>
+        <Link to="/politique-confidentialite" className="hover:text-primary-foreground transition-colors">
+          Politique de confidentialité
+        </Link>
+        <span className="hidden md:inline text-navy-light">|</span>
         <span>© {new Date().getFullYear()} Mak.Agency — Tous droits réservés</span>
       </div>
     </div>
