@@ -20,6 +20,7 @@ import ExempleAuditPME from "./pages/ExempleAuditPME.tsx";
 import Unsubscribe from "./pages/Unsubscribe.tsx";
 import MentionsLegales from "./pages/MentionsLegales.tsx";
 import PolitiqueConfidentialite from "./pages/PolitiqueConfidentialite.tsx";
+import CGV from "./pages/CGV.tsx";
 
 import SupportIA1 from "./pages/SupportIA1.tsx";
 import CalculRoi from "./pages/CalculRoi.tsx";
