@@ -31,6 +31,7 @@ import CompteRenduEntretien from "./pages/CompteRenduEntretien.tsx";
 import EvaluateurCV from "./pages/EvaluateurCV.tsx";
 import AssistantIAJuridique from "./pages/AssistantIAJuridique.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import CookieConsent from "./components/CookieConsent";
 
 const queryClient = new QueryClient();
 
