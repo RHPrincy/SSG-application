@@ -61,6 +61,7 @@ const App = () => (
             <Route path="/unsubscribe" element={<Unsubscribe />} />
             <Route path="/mentions-legales" element={<MentionsLegales />} />
             <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
+            <Route path="/cgv" element={<CGV />} />
             
             <Route path="/support-ia-1" element={<SupportIA1 />} />
             <Route path="/calcul-roi" element={<CalculRoi />} />
