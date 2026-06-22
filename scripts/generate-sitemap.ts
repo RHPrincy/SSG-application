@@ -28,6 +28,7 @@ const entries: SitemapEntry[] = [
   { path: "/mentions-legales", changefreq: "yearly", priority: "0.5" },
   { path: "/politique-confidentialite", changefreq: "yearly", priority: "0.5" },
   { path: "/cgv", changefreq: "yearly", priority: "0.5" },
+  { path: "/cgu", changefreq: "yearly", priority: "0.5" },
 ];
 
 function generateSitemap(entries: SitemapEntry[]) {

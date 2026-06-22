@@ -21,6 +21,7 @@ import Unsubscribe from "./pages/Unsubscribe.tsx";
 import MentionsLegales from "./pages/MentionsLegales.tsx";
 import PolitiqueConfidentialite from "./pages/PolitiqueConfidentialite.tsx";
 import CGV from "./pages/CGV.tsx";
+import CGU from "./pages/CGU.tsx";
 
 import SupportIA1 from "./pages/SupportIA1.tsx";
 import CalculRoi from "./pages/CalculRoi.tsx";
@@ -62,6 +63,7 @@ const App = () => (
             <Route path="/mentions-legales" element={<MentionsLegales />} />
             <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
             <Route path="/cgv" element={<CGV />} />
+            <Route path="/cgu" element={<CGU />} />
             
             <Route path="/support-ia-1" element={<SupportIA1 />} />
             <Route path="/calcul-roi" element={<CalculRoi />} />
