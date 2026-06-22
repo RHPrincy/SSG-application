@@ -18,6 +18,7 @@ import OnboardIA from "./pages/OnboardIA.tsx";
 import ServiceAuditIA from "./pages/ServiceAuditIA.tsx";
 import ExempleAuditPME from "./pages/ExempleAuditPME.tsx";
 import Unsubscribe from "./pages/Unsubscribe.tsx";
+import MentionsLegales from "./pages/MentionsLegales.tsx";
 
 import SupportIA1 from "./pages/SupportIA1.tsx";
 import CalculRoi from "./pages/CalculRoi.tsx";
@@ -54,6 +55,7 @@ const App = () => (
             <Route path="/onboardia" element={<OnboardIA />} />
             <Route path="/audit-ia" element={<AuditIA />} />
             <Route path="/unsubscribe" element={<Unsubscribe />} />
+            <Route path="/mentions-legales" element={<MentionsLegales />} />
             
             <Route path="/support-ia-1" element={<SupportIA1 />} />
             <Route path="/calcul-roi" element={<CalculRoi />} />
