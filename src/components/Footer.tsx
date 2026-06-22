@@ -15,6 +15,10 @@ const Footer = () => (
           Politique de confidentialité
         </Link>
         <span className="hidden md:inline text-navy-light">|</span>
+        <Link to="/cgv" className="hover:text-primary-foreground transition-colors">
+          CGV
+        </Link>
+        <span className="hidden md:inline text-navy-light">|</span>
         <span>© {new Date().getFullYear()} Mak.Agency — Tous droits réservés</span>
       </div>
     </div>
