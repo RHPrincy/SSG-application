@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import SeoBreadcrumbs from "@/components/SeoBreadcrumbs";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -253,6 +254,7 @@ const sections = [
 const PolitiqueConfidentialite = () => (
   <div className="min-h-screen bg-background">
     <Navbar />
+    <SeoBreadcrumbs items={[{ name: "Accueil", path: "/" }, { name: "Politique de confidentialité", path: "/politique-confidentialite" }]} />
 
     <Helmet>
       <title>Politique de confidentialité | Mak.Agency</title>

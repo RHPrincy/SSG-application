@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import SeoBreadcrumbs from "@/components/SeoBreadcrumbs";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -140,6 +141,7 @@ const sections = [
 const CGU = () => (
   <div className="min-h-screen bg-background">
     <Navbar />
+    <SeoBreadcrumbs items={[{ name: "Accueil", path: "/" }, { name: "CGU", path: "/cgu" }]} />
 
     <Helmet>
       <title>Conditions Générales d'Utilisation | Mak.Agency</title>
