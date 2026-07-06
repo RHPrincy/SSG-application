@@ -253,6 +253,7 @@ const sections = [
 const PolitiqueConfidentialite = () => (
   <div className="min-h-screen bg-background">
     <Navbar />
+    <SeoBreadcrumbs items={[{ name: "Accueil", path: "/" }, { name: "Politique de confidentialité", path: "/politique-confidentialite" }]} />
 
     <Helmet>
       <title>Politique de confidentialité | Mak.Agency</title>

@@ -201,6 +201,7 @@ const sections = [
 const CGV = () => (
   <div className="min-h-screen bg-background">
     <Navbar />
+    <SeoBreadcrumbs items={[{ name: "Accueil", path: "/" }, { name: "CGV", path: "/cgv" }]} />
 
     <Helmet>
       <title>Conditions Générales de Vente | Mak.Agency</title>

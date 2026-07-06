@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SeoBreadcrumbs from "@/components/SeoBreadcrumbs";
 import { Separator } from "@/components/ui/separator";
 import { Scale, Building2, Server, Copyright, Shield, ExternalLink, Mail, Cookie, Briefcase, Gavel } from "lucide-react";
 
@@ -232,6 +233,7 @@ const sections = [
 const MentionsLegales = () => (
   <div className="min-h-screen bg-background">
     <Navbar />
+    <SeoBreadcrumbs items={[{ name: "Accueil", path: "/" }, { name: "Mentions légales", path: "/mentions-legales" }]} />
 
     <Helmet>
       <title>Mentions légales | Mak.Agency</title>
