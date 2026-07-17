@@ -43,12 +43,13 @@ const Services = () => (
             <Link
               key={title}
               to={link}
+              aria-label={`${title} — En savoir plus`}
               className="group p-7 rounded-2xl bg-card shadow-card border border-border hover:shadow-card-hover hover:border-blue/20 transition-all duration-300"
             >
               <div className="w-12 h-12 rounded-xl gradient-blue flex items-center justify-center mb-5">
                 <Icon size={22} className="text-primary-foreground" />
               </div>
-              <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-blue transition-colors">{title}</h3>
+              <h2 className="text-lg font-semibold text-foreground mb-2 group-hover:text-blue transition-colors">{title}</h2>
               <p className="text-sm text-muted-foreground leading-relaxed mb-4">{desc}</p>
               <span className="inline-flex items-center gap-1 text-sm font-medium text-blue group-hover:gap-2 transition-all">
                 En savoir plus <ArrowRight size={14} />

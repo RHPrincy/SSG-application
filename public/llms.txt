@@ -1,0 +1,33 @@
+# Mak.Agency
+
+> Mak.Agency Madagascar accompagne les PME et entreprises dans l'automatisation et l'intégration de l'IA : agents IA, workflows, chatbots et outils RH sur mesure.
+
+## Pages
+
+- [Accueil](/): Présentation de l'agence, positionnement et offre IA pragmatique.
+- [Services](/services): Vue d'ensemble des prestations Mak.Agency.
+- [Audit IA](/audit-ia): Diagnostic IA interactif pour identifier les gains d'automatisation.
+- [Exemple d'audit PME](/services/audit-ia/exemple-pme): Étude de cas d'audit IA appliqué à une PME.
+- [Architecture digitale IA](/services/architecture-digitale-ia): Conception d'architectures IA sur mesure.
+- [Automatisation de processus](/services/automatisation-processus): Automatisation des flux métier.
+- [Agents IA](/services/agents-ia): Conception d'agents autonomes.
+- [Base de connaissance IA (RAG)](/services/base-connaissance-ia): Bases documentaires interrogeables par IA.
+- [MVP IA](/services/mvp-ia): Prototypage rapide de produits IA.
+- [Intégrations IA](/services/integrations): Connecteurs et intégrations IA aux outils existants.
+- [Cas d'usage](/cas-usage): Exemples concrets d'IA déployée en entreprise.
+- [OnboardIA](/onboardia): Programme d'accompagnement à l'adoption de l'IA.
+- [Support IA (démo)](/support-ia-1): Démo de chatbot support client.
+- [Assistant IA (démo)](/assistant-ia): Démo d'assistant conversationnel.
+- [Calcul ROI](/calcul-roi): Calculateur de retour sur investissement IA.
+- [Générateur de fiche de poste](/generateur-fiche-poste): Outil RH — génération de fiches de poste.
+- [Évaluateur de CV](/evaluateur-cv): Scoring pondéré de CV.
+- [Analyseur multi-CV](/analyseur-cv): Comparaison et classement de CV.
+- [Générateur de questions d'entretien](/generateur-questions-entretien): Questions STAR par candidat.
+- [Compte-rendu d'entretien](/compte-rendu-entretien): Synthèse STAR à partir de notes brutes.
+
+## Optional
+
+- [Mentions légales](/mentions-legales)
+- [Politique de confidentialité](/politique-confidentialite)
+- [CGV](/cgv)
+- [CGU](/cgu)

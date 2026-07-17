@@ -47,10 +47,10 @@ export default function AssistantIAJuridique() {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Lexora — Assistant IA Juridique pour avocats & juristes | Mak.Agency</title>
+        <title>Lexora — Assistant IA Juridique | Mak.Agency</title>
         <meta
           name="description"
-          content="Lexora, l'assistant IA juridique français : chat expert, analyse de contrats (PDF/DOCX), génération de documents (CGV, NDA, mentions légales). Droit des affaires, numérique, RGPD."
+          content="Lexora, assistant IA juridique : chat expert, analyse de contrats et génération de documents (CGV, NDA, mentions légales, RGPD)."
         />
         <link rel="canonical" href="https://www.mak.agency/assistant-ia-juridique" />
       </Helmet>
