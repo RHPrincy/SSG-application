@@ -1,24 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.mak.agency/blog</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.mak.agency/blog/audit-ia-pme-par-ou-commencer</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.mak.agency/og/blog-audit.jpg</image:loc>
+      <image:title>Audit IA pour PME : par où commencer ?</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mak.agency/blog/automatisation-pme-5-flux-de-travail</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.mak.agency/og/blog-automatisation.jpg</image:loc>
+      <image:title>Automatisation : 5 flux de travail à simplifier dans votre PME</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mak.agency/blog/agents-ia-pme-connecter-vos-outils</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.mak.agency/og/blog-agents.jpg</image:loc>
+      <image:title>Des assistants aux agents IA : connecter vos outils métier</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.mak.agency/</loc>
@@ -142,16 +158,6 @@
   </url>
   <url>
     <loc>https://www.mak.agency/politique-confidentialite</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.mak.agency/cgv</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://www.mak.agency/cgu</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>

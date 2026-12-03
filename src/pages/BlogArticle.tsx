@@ -10,6 +10,7 @@ import SeoBreadcrumbs from "@/components/SeoBreadcrumbs";
 import BlogCard from "@/components/BlogCard";
 import { Button } from "@/components/ui/button";
 import { articles, formatBlogDate, headingId } from "@/lib/blog";
+import { blogImageUrl } from "@/lib/blogHead";
 
 export default function BlogArticle() {
   const { slug } = useParams();
@@ -32,12 +33,13 @@ export default function BlogArticle() {
   if (!article) return <div className="min-h-screen bg-background"><Helmet><title>Article introuvable | Mak.Agency</title><meta name="robots" content="noindex" /></Helmet><Navbar /><main className="container py-32"><h1 className="text-3xl font-bold">Article introuvable</h1><Button asChild className="mt-6"><Link to="/blog"><ArrowLeft />Retour au blog</Link></Button></main><Footer /></div>;
   const headings = Array.from(article.content.matchAll(/^## (.+)$/gm), (match) => ({ text: match[1], id: headingId(match[1]) }));
   const url = `https://www.mak.agency/blog/${article.slug}`;
+  const shareImage = blogImageUrl(article.imageKey);
   const schema = {
     "@context": "https://schema.org", "@type": "BlogPosting", headline: article.title,
     description: article.description, datePublished: article.date, dateModified: article.date,
     author: { "@type": "Organization", name: "Mak.Agency", url: "https://www.mak.agency" },
     publisher: { "@type": "Organization", name: "Mak.Agency", url: "https://www.mak.agency" },
-    mainEntityOfPage: url, inLanguage: "fr-FR", articleSection: article.category,
+    mainEntityOfPage: url, image: shareImage, inLanguage: "fr-FR", articleSection: article.category,
   };
   return <div className="min-h-screen bg-background">
     <Helmet>
@@ -46,6 +48,8 @@ export default function BlogArticle() {
       <meta property="og:title" content={article.title} /><meta property="og:description" content={article.description} />
       <meta property="og:url" content={url} /><meta property="og:type" content="article" />
       <meta property="article:published_time" content={article.date} /><meta name="twitter:card" content="summary_large_image" />
+      <meta property="og:image" content={shareImage} /><meta name="twitter:image" content={shareImage} />
+      <meta name="twitter:title" content={article.title} /><meta name="twitter:description" content={article.description} />
       <script type="application/ld+json">{JSON.stringify(schema)}</script>
     </Helmet>
     <SeoBreadcrumbs items={[{ name: "Accueil", path: "/" }, { name: "Blog", path: "/blog" }, { name: article.title, path: `/blog/${article.slug}` }]} />
