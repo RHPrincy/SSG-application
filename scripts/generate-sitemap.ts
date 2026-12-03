@@ -1,5 +1,6 @@
 import { writeFileSync } from "fs";
 import { resolve } from "path";
+import { blogPosts } from "../src/data/blogPosts";
 
 const BASE_URL = "https://www.mak.agency";
 
@@ -10,6 +11,8 @@ interface SitemapEntry {
 }
 
 const entries: SitemapEntry[] = [
+  { path: "/blog", changefreq: "weekly", priority: "0.8" },
+  ...blogPosts.map((post): SitemapEntry => ({ path: `/blog/${post.slug}`, changefreq: "monthly", priority: "0.7" })),
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/services", changefreq: "monthly", priority: "0.9" },
   { path: "/services/architecture-digitale-ia", changefreq: "monthly", priority: "0.8" },

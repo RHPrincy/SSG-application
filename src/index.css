@@ -79,6 +79,19 @@
 }
 
 @layer utilities {
+  .blog-reading-progress {
+    appearance: none;
+    border: 0;
+    background: hsl(var(--secondary));
+    color: hsl(var(--primary));
+  }
+  .blog-reading-progress::-webkit-progress-bar { background: hsl(var(--secondary)); }
+  .blog-reading-progress::-webkit-progress-value { background: hsl(var(--primary)); }
+  .blog-reading-progress::-moz-progress-bar { background: hsl(var(--primary)); }
+  .blog-prose { --tw-prose-body: hsl(var(--foreground)); }
+  .blog-prose h2 { font-size: 1.5rem; line-height: 1.4; }
+  .blog-prose :where(p, li) { overflow-wrap: anywhere; }
+  .blog-prose th, .blog-prose td { border-color: hsl(var(--border)); }
   .gradient-hero {
     background: var(--gradient-hero);
   }

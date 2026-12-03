@@ -17,6 +17,7 @@ const serviceSubLinks = [
 const navLinks = [
   { label: "Accueil", href: "/", isRoute: true },
   { label: "Cas d'usage", href: "/cas-usage", isRoute: true },
+  { label: "Blog", href: "/blog", isRoute: true },
   { label: "Méthode", href: "/#methode" },
   { label: "Contact", href: "/#contact" },
 ];

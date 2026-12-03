@@ -34,6 +34,8 @@ import EvaluateurCV from "./pages/EvaluateurCV.tsx";
 import AssistantIAJuridique from "./pages/AssistantIAJuridique.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import CookieConsent from "./components/CookieConsent";
+import Blog from "./pages/Blog";
+import BlogArticle from "./pages/BlogArticle";
 
 const queryClient = new QueryClient();
 
@@ -64,6 +66,8 @@ const App = () => (
             <Route path="/politique-confidentialite" element={<PolitiqueConfidentialite />} />
             <Route path="/cgv" element={<CGV />} />
             <Route path="/cgu" element={<CGU />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogArticle />} />
             
             <Route path="/support-ia-1" element={<SupportIA1 />} />
             <Route path="/calcul-roi" element={<CalculRoi />} />

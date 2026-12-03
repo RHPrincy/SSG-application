@@ -7,6 +7,8 @@ const Footer = () => (
         Mak<span className="text-blue">.</span>Agency Madagascar
       </span>
       <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4 text-center md:text-left">
+        <Link to="/blog" className="hover:text-primary-foreground transition-colors">Blog</Link>
+        <span className="hidden md:inline text-navy-light">|</span>
         <Link to="/mentions-legales" className="hover:text-primary-foreground transition-colors">
           Mentions légales
         </Link>
