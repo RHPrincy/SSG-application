@@ -1,73 +1,63 @@
-# Welcome to your Lovable project
+# Mak.Agency EN LIGNE
 
-## Project info
+Site B2B français Mak.Agency — automatisations IA & agents.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Design: tech clean, palette #0f172a/#3b82f6/blanc/gris, police Inter, responsive, ombres légères.
 
-## How can I edit this code?
+Homepage :
 
-There are several ways of editing your application.
+Hero  
+"Automatisez votre entreprise avec des systèmes IA concrets"  
+"Mak.Agency déploie automatisations, agents IA et workflows pour gagner du temps et booster la productivité"  
+CTA: "Audit IA" (bleu) • "Cas d’usage" (outline)
 
-**Use Lovable**
+Problème  
+"Tâches répétitives qui freinent votre croissance"  
+Liste: emails • qualification prospects • recherche infos • questions récurrentes • rédaction docs • admin
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+Solution  
+"L’IA les supprime"  
+Liste: réponses auto • qualif leads • analyse docs • rapports • assistance interne • workflows métiers
 
-Changes made via Lovable will be committed automatically to this repo.
+Services grid  
+Automatisation processus • Agents IA • Base RAG • MVP rapide • Intégrations outils
 
-**Use your preferred IDE**
+Exemples  
+Agent support • Assistant commercial • Analyse documentaire • Assistant RH • Admin auto
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+Méthode 4 étapes  
+1. Audit  2. Conception  3. Prototype  4. Déploiement
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+Crédibilité  
+"IA pragmatique : simple, rapide, résultats mesurables"
 
-Follow these steps:
+CTA final  
+"Transformez vos processus dès maintenant"  
+Boutons : Audit IA • Prendre RDV
+
+Nav: Accueil • Services • Solutions • Cas • Blog • Méthode • Démos • À propos • Contact
+
+Crée cette homepage pro maintenant.
+
+This project was built with [Lovable](https://lovable.dev).
+
+**Live app**: https://mak-agency-final.lovable.app
+
+## Build with Lovable
+
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/990951a8-5a19-471d-8eff-6e24fc753bca).
+
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+
+## Development
+
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
+git clone <this-repository-url>
+cd <repository-name>
 npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
 npm run dev
 ```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
