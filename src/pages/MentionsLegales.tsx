@@ -175,22 +175,27 @@ const sections = [
   {
     id: "services",
     icon: Briefcase,
-    title: "Services proposés",
+    title: "Activités et prestations",
     content: (
       <>
         <p className="text-muted-foreground mb-4">
-          Mak Agency SARLU accompagne les entreprises dans leur transformation numérique et le déploiement de solutions d'intelligence artificielle, notamment :
+          Mak Agency SARLU est une agence spécialisée dans le conseil, la conception, le développement et l'intégration de solutions d'intelligence artificielle et de technologies numériques à destination des entreprises, des institutions et des organisations.
         </p>
+        <p className="text-muted-foreground mb-4">Ses domaines d'intervention comprennent notamment :</p>
         <ul className="list-disc pl-5 space-y-1 text-muted-foreground mb-4">
-          <li>agents IA ;</li>
-          <li>chatbots et assistants virtuels ;</li>
-          <li>automatisation de processus ;</li>
-          <li>intégrations et workflows ;</li>
-          <li>conseil et accompagnement stratégique ;</li>
-          <li>développement de solutions numériques sur mesure.</li>
+          <li>Agents IA métiers : conception et déploiement d'agents intelligents adaptés aux besoins spécifiques des organisations ;</li>
+          <li>Assistants conversationnels : chatbots, assistants virtuels et solutions d'interaction multicanale ;</li>
+          <li>Automatisation intelligente : optimisation des processus métiers, intégration de systèmes et orchestration de workflows ;</li>
+          <li>Intelligence décisionnelle et analyse de données : tableaux de bord, outils d'aide à la décision, analyse prédictive et valorisation des données ;</li>
+          <li>Intelligence documentaire : exploitation, recherche, analyse et traitement intelligent des documents et des bases de connaissances ;</li>
+          <li>Applications intelligentes et solutions SaaS : conception, développement et intégration de solutions numériques sur mesure intégrant l'intelligence artificielle ;</li>
+          <li>Conseil et accompagnement stratégique : audit, identification des cas d'usage, stratégie d'adoption de l'intelligence artificielle, gouvernance et accompagnement technique à la conformité des systèmes IA.</li>
         </ul>
+        <p className="text-muted-foreground mb-4">
+          Mak Agency SARLU accompagne ses clients à Madagascar et à l'international dans l'adoption et l'intégration de solutions technologiques adaptées à leurs enjeux opérationnels et stratégiques.
+        </p>
         <p className="text-muted-foreground">
-          Les informations présentées sur le site sont fournies à titre indicatif et ne constituent pas un engagement contractuel.
+          Les informations, services et solutions présentés sur le présent site sont fournis à titre informatif et indicatif. Ils ne constituent ni une offre contractuelle ferme ni un engagement de résultat. Toute prestation fait l'objet de conditions contractuelles spécifiques convenues entre les parties.
         </p>
       </>
     ),
