@@ -1,0 +1,32 @@
+export const blogPosts = [
+  {
+    slug: "audit-ia-pme-par-ou-commencer",
+    title: "Audit IA pour PME : par où commencer ?",
+    description: "Cartographiez les tâches chronophages, évaluez vos données et choisissez un premier pilote IA avec des gains mesurables et des risques maîtrisés.",
+    category: "Audit & Stratégie IA",
+    date: "2026-12-03",
+    author: "Équipe Mak.Agency",
+    imageKey: "audit",
+    imageAlt: "Illustration de l’audit IA pour les entreprises",
+  },
+  {
+    slug: "automatisation-pme-5-flux-de-travail",
+    title: "Automatisation : 5 flux de travail à simplifier dans votre PME",
+    description: "Demandes commerciales, factures, réunions, support et reporting : cinq pistes concrètes d’automatisation avec les contrôles humains à conserver.",
+    category: "Automatisation",
+    date: "2026-12-03",
+    author: "Équipe Mak.Agency",
+    imageKey: "automatisation",
+    imageAlt: "Illustration des processus et de la productivité en PME",
+  },
+  {
+    slug: "agents-ia-pme-connecter-vos-outils",
+    title: "Des assistants aux agents IA : connecter vos outils métier",
+    description: "Reliez CRM, messagerie et documentation pour une IA utile au quotidien, avec des accès maîtrisés, des validations et un déploiement progressif.",
+    category: "Agents & Intégrations",
+    date: "2026-12-03",
+    author: "Équipe Mak.Agency",
+    imageKey: "agents",
+    imageAlt: "Illustration des outils IA au service des équipes",
+  },
+] as const;
